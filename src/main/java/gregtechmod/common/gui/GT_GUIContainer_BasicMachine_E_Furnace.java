@@ -5,7 +5,11 @@ import gregtechmod.api.interfaces.IGregTechTileEntity;
 import net.minecraft.entity.player.InventoryPlayer;
 
 public class GT_GUIContainer_BasicMachine_E_Furnace extends GT_GUIContainer_BasicMachine {
-    public GT_GUIContainer_BasicMachine_E_Furnace(InventoryPlayer aInventoryPlayer, IGregTechTileEntity aTileEntity, String aName, String aTextureFile) {
-        super(aInventoryPlayer, aTileEntity, aName, aTextureFile);
-    }
+  public GT_GUIContainer_BasicMachine_E_Furnace(
+      InventoryPlayer aInventoryPlayer,
+      IGregTechTileEntity aTileEntity,
+      String aName,
+      String aTextureFile) {
+    super(aInventoryPlayer, aTileEntity, aName, aTextureFile);
+  }
 }
