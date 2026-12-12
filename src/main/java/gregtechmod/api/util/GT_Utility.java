@@ -138,7 +138,7 @@ public class GT_Utility {
   // --- GT_ScannerUtil delegate ---
 
   public static int getCoordinateScan(
-      java.util.ArrayList<String> aList,
+      java.util.ArrayList<net.minecraft.util.IChatComponent> aList,
       net.minecraft.entity.player.EntityPlayer aPlayer,
       net.minecraft.world.World aWorld,
       int aScanLevel,

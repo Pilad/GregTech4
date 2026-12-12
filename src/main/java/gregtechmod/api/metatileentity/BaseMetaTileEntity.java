@@ -867,9 +867,11 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
       tList.add("Working is " + (mWorks ? "enabled" : "disabled"));
       if (mNeedsBatteryUpgrade && isBatteryUpgradable(10000, (byte) 1))
         tList.add("WARNING: Requires more Energy Capacity to work! Add Battery Upgrades!");
-      if (!mHasEnoughEnergy)
+      if (!mHasEnoughEnergy) {
         tList.add(
-            "ATTENTION: This Device consumes Energy at a higher Rate than you input. You could insert more to speed up the process.");
+            "ATTENTION: This Device consumes Energy at a higher Rate than you input.");
+        tList.add("You could insert more to speed up the process.");
+      }
     }
 
     return aLogLevel > 2 ? mMetaTileEntity.getSpecialDebugInfo(aPlayer, aLogLevel, tList) : tList;

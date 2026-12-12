@@ -17,6 +17,7 @@ import gregtechmod.integration.nei.handlers.AlloySmelterRecipeHandler;
 import gregtechmod.integration.nei.handlers.AssemblerRecipeHandler;
 import gregtechmod.integration.nei.handlers.BenderRecipeHandler;
 import gregtechmod.integration.nei.handlers.BlastRecipeHandler;
+import gregtechmod.integration.nei.handlers.CauldronRecipeHandler;
 import gregtechmod.integration.nei.handlers.BronzeBlastRecipeHandler;
 import gregtechmod.integration.nei.handlers.CannerRecipeHandler;
 import gregtechmod.integration.nei.handlers.CentrifugeRecipeHandler;
@@ -59,6 +60,7 @@ public class NEI_GregTech_Config implements IConfigureNEI {
     new LatheRecipeHandler();
     new CutterRecipeHandler();
     new ExtruderRecipeHandler();
+    new CauldronRecipeHandler();
 
     new GeneratorHandler(
         RecipeMaps.HOT_FUELS, "thermal_generator", GT_GUIContainer_ThermalGenerator.class);

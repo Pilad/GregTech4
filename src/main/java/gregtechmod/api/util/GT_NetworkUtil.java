@@ -23,6 +23,14 @@ public class GT_NetworkUtil {
     }
   }
 
+  /**
+   * Sends a chat message by lang key; the client translates it in its own locale, so dedicated
+   * server players see their own language.
+   */
+  public static void sendChatTrans(EntityPlayer aPlayer, String aKey, Object... aArgs) {
+    sendChatToPlayer(aPlayer, GT_LanguageUtil.trComp(aKey, aArgs));
+  }
+
   public static void sendPacketToAllPlayersInRange(
       World aWorld, GT_Packet aPacket, int aX, int aZ) {
     for (Object tObject : aWorld.playerEntities) {
