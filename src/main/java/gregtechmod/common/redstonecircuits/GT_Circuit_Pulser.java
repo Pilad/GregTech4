@@ -2,6 +2,7 @@ package gregtechmod.common.redstonecircuits;
 
 import gregtechmod.api.interfaces.IRedstoneCircuitBlock;
 import gregtechmod.api.util.GT_CircuitryBehavior;
+import net.minecraft.util.StatCollector;
 
 public class GT_Circuit_Pulser extends GT_CircuitryBehavior {
 
@@ -44,21 +45,21 @@ public class GT_Circuit_Pulser extends GT_CircuitryBehavior {
 
   @Override
   public String getName() {
-    return "Pulser";
+    return StatCollector.translateToLocalFormatted("gt.circuit.pulser.name");
   }
 
   @Override
   public String getDescription() {
-    return "Limits&Enlengths";
+    return StatCollector.translateToLocalFormatted("gt.circuit.pulser.description");
   }
 
   @Override
   public String getDataDescription(int[] aCircuitData, int aCircuitDataIndex) {
     switch (aCircuitDataIndex) {
       case 0:
-        return "Length";
+        return StatCollector.translateToLocalFormatted("gt.circuit.data.length");
       case 1:
-        return "RS Out";
+        return StatCollector.translateToLocalFormatted("gt.circuit.data.rs_out");
     }
     return "";
   }

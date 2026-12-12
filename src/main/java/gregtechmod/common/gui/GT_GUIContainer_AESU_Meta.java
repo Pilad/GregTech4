@@ -5,8 +5,8 @@ import gregtechmod.api.gui.GT_GUIContainerMetaTile_Machine;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.common.containers.GT_Container_AESU_Meta;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.util.StatCollector;
 
 public class GT_GUIContainer_AESU_Meta extends GT_GUIContainerMetaTile_Machine {
 
@@ -20,34 +20,34 @@ public class GT_GUIContainer_AESU_Meta extends GT_GUIContainerMetaTile_Machine {
   @Override
   protected void drawGuiContainerForegroundLayer(int par1, int par2) {
     fontRenderer.drawString(
-        I18n.format("tile.BlockMetaID_Machine.Adjustable_Energystorageunit.UI.name"),
+        StatCollector.translateToLocalFormatted("tile.BlockMetaID_Machine.Adjustable_Energystorageunit.UI.name"),
         11,
         8,
         16448255);
     if (mContainer != null) {
       fontRenderer.drawString(
-          I18n.format(
+          StatCollector.translateToLocalFormatted(
               "metatileentity.STORAGE_EU",
               GT_Utility.parseNumberToString(mContainer.mEnergy.get())),
           11,
           16,
           16448255);
       fontRenderer.drawString(
-          I18n.format(
+          StatCollector.translateToLocalFormatted(
               "metatileentity.STORAGE_EU_MAX",
               GT_Utility.parseNumberToString(mContainer.mStorage.get())),
           11,
           24,
           16448255);
       fontRenderer.drawString(
-          I18n.format(
+          StatCollector.translateToLocalFormatted(
               "metatileentity.STORAGE_EU_T_IN",
               GT_Utility.parseNumberToString(mContainer.mInput.get())),
           11,
           32,
           16448255);
       fontRenderer.drawString(
-          I18n.format(
+          StatCollector.translateToLocalFormatted(
               "metatileentity.STORAGE_EU_T_OUT",
               GT_Utility.parseNumberToString(mContainer.mOutput.get())),
           11,

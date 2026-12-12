@@ -15,7 +15,7 @@ public class GT_TileEntity_PlayerDetector extends GT_TileEntityMetaID_Machine {
   }
 
   public String getDescription() {
-    return "Place and Wrench to get the Functioning Version.";
+    return "metatileentity.GT_PlayerDetector.tooltip";
   }
 
   public int getTexture(int aSide, int aMeta) {

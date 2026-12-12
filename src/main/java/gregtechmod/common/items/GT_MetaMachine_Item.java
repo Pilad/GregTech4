@@ -9,13 +9,13 @@ import gregtechmod.api.util.GT_Log;
 import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
+import net.minecraft.util.StatCollector;
 
 public class GT_MetaMachine_Item extends ItemBlock {
   public String[] mString0 = new String[GregTech_API.MAXIMUM_METATILE_IDS],
@@ -68,33 +68,33 @@ public class GT_MetaMachine_Item extends ItemBlock {
               IGregTechTileEntity tTileEntity = (IGregTechTileEntity) temp;
               tTileEntity.setInitialValuesAsNBT(new NBTTagCompound(), (short) tDamage);
               if (tTileEntity.getDescription() != null)
-                mString0[tDamage] = I18n.format(tTileEntity.getDescription());
+                mString0[tDamage] = StatCollector.translateToLocalFormatted(tTileEntity.getDescription());
               if (tTileEntity.getInputVoltage() > 0)
                 mString1[tDamage] =
-                    I18n.format(
+                    StatCollector.translateToLocalFormatted(
                         "metatileentity.TileEntity_EUp_IN.tooltip", tTileEntity.getInputVoltage());
               else mString1[tDamage] = "";
               if (tTileEntity.getMetaTileEntity() == null
                   || tTileEntity.getMetaTileEntity().getSpecialVoltageToolTip() == null) {
                 if (tTileEntity.getOutputVoltage() > 0)
                   mString2[tDamage] =
-                      I18n.format(
+                      StatCollector.translateToLocalFormatted(
                           "metatileentity.TileEntity_EUp_OUT.tooltip",
                           tTileEntity.getOutputVoltage());
                 else mString2[tDamage] = "";
               } else {
                 mString2[tDamage] =
-                    I18n.format(tTileEntity.getMetaTileEntity().getSpecialVoltageToolTip());
+                    StatCollector.translateToLocalFormatted(tTileEntity.getMetaTileEntity().getSpecialVoltageToolTip());
               }
               if (tTileEntity.getOutputAmperage() > 1)
                 mString3[tDamage] =
-                    I18n.format(
+                    StatCollector.translateToLocalFormatted(
                         "metatileentity.TileEntity_EUp_AMOUNT.tooltip",
                         tTileEntity.getOutputAmperage());
               else mString3[tDamage] = "";
               if (tTileEntity.getEUCapacity() > 10000)
                 mString4[tDamage] =
-                    I18n.format(
+                    StatCollector.translateToLocalFormatted(
                         "metatileentity.TileEntity_EUp_STORE.tooltip", tTileEntity.getEUCapacity());
               else mString4[tDamage] = "";
               mString5[tDamage] =
@@ -105,7 +105,7 @@ public class GT_MetaMachine_Item extends ItemBlock {
                       + (tTileEntity.isSteamEngineUpgradable() ? "S " : "");
               if (!mString5[tDamage].equals(""))
                 mString5[tDamage] =
-                    I18n.format("metatileentity.TileEntity_UPGRADES.tooltip")
+                    StatCollector.translateToLocalFormatted("metatileentity.TileEntity_UPGRADES.tooltip")
                         + " "
                         + (tTileEntity.isOverclockerUpgradable() ? "O " : "")
                         + (tTileEntity.isTransformerUpgradable() ? "T " : "")
@@ -130,9 +130,9 @@ public class GT_MetaMachine_Item extends ItemBlock {
 
       if (aNBT != null) {
         if (aNBT.getBoolean("mMJConverter"))
-          aList.add(I18n.format("metatileentity.MJCONVERTER.tooltip"));
+          aList.add(StatCollector.translateToLocalFormatted("metatileentity.MJCONVERTER.tooltip"));
         if (aNBT.getBoolean("mSteamConverter"))
-          aList.add(I18n.format("metatileentity.STEAMCONVERTER.tooltip"));
+          aList.add(StatCollector.translateToLocalFormatted("metatileentity.STEAMCONVERTER.tooltip"));
         //				if (aNBT.getBoolean("mMJConverter"))
         // aList.add(GT_LanguageManager.addStringLocalization("TileEntity_MJCONVERTER", "has
         // MJ-Converter"));
@@ -141,15 +141,15 @@ public class GT_MetaMachine_Item extends ItemBlock {
         // Steam Upgrade"));
         int tAmount = 0;
         if ((tAmount = aNBT.getByte("mOverclockers")) > 0)
-          aList.add(I18n.format("metatileentity.OVERCLOCKERS.tooltip", tAmount));
+          aList.add(StatCollector.translateToLocalFormatted("metatileentity.OVERCLOCKERS.tooltip", tAmount));
         if ((tAmount = aNBT.getByte("mTransformers")) > 0)
-          aList.add(I18n.format("metatileentity.TRANSFORMERS.tooltip", tAmount));
+          aList.add(StatCollector.translateToLocalFormatted("metatileentity.TRANSFORMERS.tooltip", tAmount));
         if ((tAmount = aNBT.getByte("mRSEnergyCells")) > 0)
-          aList.add(I18n.format("metatileentity.ENERGYCELLS.tooltip", tAmount));
+          aList.add(StatCollector.translateToLocalFormatted("metatileentity.ENERGYCELLS.tooltip", tAmount));
         if ((tAmount = aNBT.getByte("mSteamTanks")) > 0)
-          aList.add(I18n.format("metatileentity.STEAMTANKS.tooltip", tAmount));
+          aList.add(StatCollector.translateToLocalFormatted("metatileentity.STEAMTANKS.tooltip", tAmount));
         if ((tAmount = aNBT.getInteger("mUpgradedStorage")) > 0)
-          aList.add(I18n.format("metatileentity.EUSTORAGES.tooltip", tAmount));
+          aList.add(StatCollector.translateToLocalFormatted("metatileentity.EUSTORAGES.tooltip", tAmount));
         //				if ((tAmount = aNBT.getByte("mOverclockers")) 		> 0) aList.add(tAmount + " " +
         // GT_LanguageManager.addStringLocalization("TileEntity_OVERCLOCKERS", "Overclocker
         // Upgrades"));

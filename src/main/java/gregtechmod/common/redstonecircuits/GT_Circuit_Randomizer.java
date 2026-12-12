@@ -2,6 +2,7 @@ package gregtechmod.common.redstonecircuits;
 
 import gregtechmod.api.interfaces.IRedstoneCircuitBlock;
 import gregtechmod.api.util.GT_CircuitryBehavior;
+import net.minecraft.util.StatCollector;
 
 public class GT_Circuit_Randomizer extends GT_CircuitryBehavior {
 
@@ -48,23 +49,23 @@ public class GT_Circuit_Randomizer extends GT_CircuitryBehavior {
 
   @Override
   public String getName() {
-    return "Randomizer";
+    return StatCollector.translateToLocalFormatted("gt.circuit.randomizer.name");
   }
 
   @Override
   public String getDescription() {
-    return "Randomizes Redstone";
+    return StatCollector.translateToLocalFormatted("gt.circuit.randomizer.description");
   }
 
   @Override
   public String getDataDescription(int[] aCircuitData, int aCircuitDataIndex) {
     switch (aCircuitDataIndex) {
       case 0:
-        return "Delay";
+        return StatCollector.translateToLocalFormatted("gt.circuit.data.delay");
       case 3:
-        return aCircuitData[aCircuitDataIndex] == 1 ? "RS => ON" : "RS => OFF";
+        return aCircuitData[aCircuitDataIndex] == 1 ? StatCollector.translateToLocalFormatted("gt.circuit.data.rs_on") : StatCollector.translateToLocalFormatted("gt.circuit.data.rs_off");
       case 4:
-        return "Status";
+        return StatCollector.translateToLocalFormatted("gt.circuit.data.status");
     }
     return "";
   }

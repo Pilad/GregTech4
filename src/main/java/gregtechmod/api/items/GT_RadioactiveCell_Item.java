@@ -1,9 +1,9 @@
 package gregtechmod.api.items;
 
 import java.util.List;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.StatCollector;
 
 public class GT_RadioactiveCell_Item extends GT_Generic_Item {
 
@@ -103,7 +103,7 @@ public class GT_RadioactiveCell_Item extends GT_Generic_Item {
   public void addAdditionalToolTips(List aList, ItemStack aStack) {
     super.addAdditionalToolTips(aList, aStack);
     aList.add(
-        I18n.format(
+        StatCollector.translateToLocalFormatted(
             "item.RadioactiveCell_Item.tooltip_1", maxDelay - getDurabilityOfStack(aStack)));
   }
 }

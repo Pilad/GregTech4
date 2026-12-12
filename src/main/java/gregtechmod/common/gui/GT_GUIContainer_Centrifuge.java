@@ -22,8 +22,8 @@ public class GT_GUIContainer_Centrifuge extends GT_GUIContainerMetaTile_Machine 
   protected void drawGuiContainerForegroundLayer(int par1, int par2) {
     super.drawGuiContainerForegroundLayer(par1, par2);
     FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
-    fontRenderer.drawString("Industrial", 110, 4, 4210752);
-    fontRenderer.drawString("Centrifuge", 110, 12, 4210752);
+    fontRenderer.drawString(
+        StatCollector.translateToLocal("metatileentity.GT_Centrifuge.name"), 8, 4, 4210752);
     if ((((GT_Container_Centrifuge) mContainer).mDisplayErrorCode.get() & 1) != 0)
       fontRenderer.drawSplitString(
           StatCollector.translateToLocal("metatileentity.NOT_ENOUGH_ENERGY"),

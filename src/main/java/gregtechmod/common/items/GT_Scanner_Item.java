@@ -11,7 +11,6 @@ import ic2.api.item.IElectricItem;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.Item;
@@ -19,6 +18,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.IChatComponent;
 import net.minecraft.world.World;
+import net.minecraft.util.StatCollector;
 
 public class GT_Scanner_Item extends GT_Generic_Item implements IElectricItem {
 
@@ -127,7 +127,7 @@ public class GT_Scanner_Item extends GT_Generic_Item implements IElectricItem {
     NBTTagCompound tNBT = aStack.getTagCompound();
     int tCount = tNBT == null ? 0 : tNBT.getInteger("scanLineCount");
     if (tCount > 0) {
-      aList.add("§9" + I18n.format("item.GT_Scanner.scanresult"));
+      aList.add("§9" + StatCollector.translateToLocalFormatted("item.GT_Scanner.scanresult"));
       for (int i = 0; i < tCount && i < MAX_SCAN_LINES; i++) {
         if (tNBT.hasKey("scanLine" + i)) {
           IChatComponent tComp = componentFromNBT(tNBT.getString("scanLine" + i));

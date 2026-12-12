@@ -5,8 +5,8 @@ import gregtechmod.api.gui.GT_GUIContainerMetaTile_Machine;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.common.containers.GT_Container_IDSU_Meta;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.util.StatCollector;
 
 public class GT_GUIContainer_IDSU_Meta extends GT_GUIContainerMetaTile_Machine {
 
@@ -19,37 +19,37 @@ public class GT_GUIContainer_IDSU_Meta extends GT_GUIContainerMetaTile_Machine {
 
   @Override
   protected void drawGuiContainerForegroundLayer(int par1, int par2) {
-    fontRenderer.drawString(I18n.format("metatileentity.GT_IDSU.UI.name"), 11, 8, 16448255);
+    fontRenderer.drawString(StatCollector.translateToLocalFormatted("metatileentity.GT_IDSU.UI.name"), 11, 8, 16448255);
     if (mContainer != null) {
       GT_Container_IDSU_Meta idsu = (GT_Container_IDSU_Meta) mContainer;
       fontRenderer.drawString(
-          I18n.format(
+          StatCollector.translateToLocalFormatted(
               "metatileentity.GT_IDSU.UI.ID",
               GT_Utility.parseNumberToString(idsu.mPlayerHash.get())),
           11,
           17,
           16448255);
       fontRenderer.drawString(
-          I18n.format(
+          StatCollector.translateToLocalFormatted(
               "metatileentity.STORAGE_EU", GT_Utility.parseNumberToString(idsu.mEnergy.get())),
           11,
           26,
           16448255);
       fontRenderer.drawString(
-          I18n.format(
+          StatCollector.translateToLocalFormatted(
               "metatileentity.STORAGE_EU_MAX", GT_Utility.parseNumberToString(idsu.mStorage.get())),
           11,
           35,
           16448255);
       fontRenderer.drawString(
-          I18n.format(
+          StatCollector.translateToLocalFormatted(
               "metatileentity.STORAGE_EU_T_IN",
               GT_Utility.parseNumberToString(mContainer.mInput.get())),
           11,
           44,
           16448255);
       fontRenderer.drawString(
-          I18n.format(
+          StatCollector.translateToLocalFormatted(
               "metatileentity.STORAGE_EU_T_OUT",
               GT_Utility.parseNumberToString(mContainer.mOutput.get())),
           11,

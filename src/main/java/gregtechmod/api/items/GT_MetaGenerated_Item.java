@@ -24,7 +24,6 @@ import java.util.BitSet;
 import java.util.HashMap;
 import java.util.List;
 import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
@@ -576,7 +575,7 @@ public abstract class GT_MetaGenerated_Item extends GT_Generic_Item
 
     String mTooltip = mMetaTooltip.get(Short.valueOf((short) aStack.getItemDamage()));
     if (GT_Utility.isStringValid(mTooltip)) {
-      aList.add(I18n.format(mTooltip));
+      aList.add(StatCollector.translateToLocalFormatted(mTooltip));
     }
 
     Integer[] tStats = mElectricStats.get((short) aStack.getItemDamage());
@@ -590,7 +589,7 @@ public abstract class GT_MetaGenerated_Item extends GT_Generic_Item
       } else {
         int tCharge = (int) getCharge(aStack);
         if (tStats[3] == -2 && tCharge <= 0) {
-          aList.add(I18n.format("item.empty"));
+          aList.add(StatCollector.translateToLocalFormatted("item.empty"));
         } else {
           aList.add(
               StatCollector.translateToLocalFormatted(
@@ -617,14 +616,14 @@ public abstract class GT_MetaGenerated_Item extends GT_Generic_Item
         if (GT_Utility.isStringValid(toolTip)) aList.add(toolTip);
       }
       if (getCauldronWashedPrefix(pref) != null) {
-        aList.add(I18n.format("gt.tooltip.cauldronwash"));
+        aList.add(StatCollector.translateToLocalFormatted("gt.tooltip.cauldronwash"));
       }
 
     } catch (Throwable e) {
     }
 
     if (aList.size() <= 1) {
-      if (GT_Utility.isStringValid(mTooltip)) aList.add(I18n.format(mTooltip));
+      if (GT_Utility.isStringValid(mTooltip)) aList.add(StatCollector.translateToLocalFormatted(mTooltip));
     }
   }
 

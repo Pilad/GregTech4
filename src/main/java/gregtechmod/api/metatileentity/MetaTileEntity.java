@@ -8,6 +8,7 @@ import gregtechmod.api.interfaces.IMetaTileEntity;
 import gregtechmod.api.recipe.RecipeLogic;
 import gregtechmod.api.util.GT_Config;
 import gregtechmod.api.util.GT_ItemStackUtil;
+import gregtechmod.api.util.GT_LanguageUtil;
 import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_Utility;
 import java.util.ArrayList;
@@ -465,9 +466,11 @@ public abstract class MetaTileEntity implements IMetaTileEntity {
       EntityPlayer aPlayer, int aLogLevel, ArrayList<String> aList) {
     if (!aPlayer.worldObj.isRemote && mInventory != null) {
       aList.add(
-          "Facing: " + ForgeDirection.getOrientation(getBaseMetaTileEntity().getFrontFacing()));
-      aList.add("Inventory size: " + mInventory.length);
-      aList.add("Inventory: " + Arrays.toString(mInventory));
+          GT_LanguageUtil.tr(
+              "gt.debug.facing",
+              ForgeDirection.getOrientation(getBaseMetaTileEntity().getFrontFacing())));
+      aList.add(GT_LanguageUtil.tr("gt.debug.inventory_size", mInventory.length));
+      aList.add(GT_LanguageUtil.tr("gt.debug.inventory", Arrays.toString(mInventory)));
     }
 
     return aList;

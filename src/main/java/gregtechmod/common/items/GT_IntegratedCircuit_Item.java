@@ -4,12 +4,12 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.items.GT_Generic_Item;
 import java.util.List;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
+import net.minecraft.util.StatCollector;
 
 public class GT_IntegratedCircuit_Item extends GT_Generic_Item {
 
@@ -26,7 +26,7 @@ public class GT_IntegratedCircuit_Item extends GT_Generic_Item {
   public void addAdditionalToolTips(List<String> aList, ItemStack aStack) {
     super.addAdditionalToolTips(aList, aStack);
     aList.add(
-        I18n.format(
+        StatCollector.translateToLocalFormatted(
             "util.GT_IntegratedCircuit.configuration",
             getConfigurationString(this.getDamage(aStack))));
   }

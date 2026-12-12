@@ -3,7 +3,6 @@ package gregtechmod.api.items;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.enums.GT_Items;
 import java.util.List;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
@@ -12,6 +11,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
+import net.minecraft.util.StatCollector;
 
 public class GT_Spray_Pepper_Item extends GT_Tool_Item {
   public GT_Spray_Pepper_Item(String aUnlocalized, int aMaxDamage, int aEntityDamage) {
@@ -25,8 +25,8 @@ public class GT_Spray_Pepper_Item extends GT_Tool_Item {
   @Override
   @SuppressWarnings({"rawtypes", "unchecked"})
   public void addAdditionalToolTips(List aList, ItemStack aStack) {
-    aList.add(I18n.format("item.GT_Spray_Pepper.tooltip_1"));
-    aList.add(I18n.format("item.GT_Spray_Pepper.tooltip_2"));
+    aList.add(StatCollector.translateToLocalFormatted("item.GT_Spray_Pepper.tooltip_1"));
+    aList.add(StatCollector.translateToLocalFormatted("item.GT_Spray_Pepper.tooltip_2"));
   }
 
   @Override

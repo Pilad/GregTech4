@@ -45,14 +45,15 @@ public class GT_ConnectionHandler implements Runnable {
       IChatComponent comp = ForgeHooks.newChatWithLinks("https://github.com/Nukepowered/GregTech4");
       comp.getChatStyle().setColor(EnumChatFormatting.YELLOW);
       handler.sendPacket(
-          new S02PacketChat(new ChatComponentText("Github page: ").appendSibling(comp)));
+          new S02PacketChat(
+              new ChatComponentTranslation("gt.login.github_page").appendSibling(comp)));
       handler.sendPacket(
-          new S02PacketChat(new ChatComponentText("~ Gregorius Techneticies, TheDarkDnKTv")));
+          new S02PacketChat(new ChatComponentTranslation("gt.login.signature")));
 
       if (aUserName.equalsIgnoreCase("richardg867")) {
         handler.sendPacket(
             new S02PacketChat(
-                new ChatComponentText("Is that enough of a disclaimer for you RichardG?")));
+                new ChatComponentTranslation("gt.login.richardg_disclaimer")));
       }
 
       GT_Mod.mAlreadyPlayed = true;
@@ -74,16 +75,14 @@ public class GT_ConnectionHandler implements Runnable {
 
       if (e < 820) {
         handler.sendPacket(
-            new S02PacketChat(
-                new ChatComponentText("GregTech: Please update your IndustrialCraft here:")));
+            new S02PacketChat(new ChatComponentTranslation("gt.login.ic2_update")));
         handler.sendPacket(
             new S02PacketChat(
                 new ChatComponentText("http://ic2api.player.to:8080/job/IC2_experimental/?")));
       }
     } catch (Throwable e) {
       handler.sendPacket(
-          new S02PacketChat(
-              new ChatComponentText("GregTech: Please update your IndustrialCraft here:")));
+          new S02PacketChat(new ChatComponentTranslation("gt.login.ic2_update")));
       handler.sendPacket(
           new S02PacketChat(
               new ChatComponentText("http://ic2api.player.to:8080/job/IC2_experimental/?")));

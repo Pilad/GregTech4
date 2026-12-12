@@ -11,7 +11,6 @@ import gregtechmod.integration.nei.GT_RecipeHandler;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 import org.apache.commons.lang3.tuple.Pair;
@@ -103,26 +102,26 @@ public class FusionRecipeHandler extends GT_RecipeHandler {
     drawText(
         30,
         80,
-        I18n.format("nei.fusion_reactor.info.1", GT_Utility.parseNumberToString(t.mStartEU)),
+        StatCollector.translateToLocalFormatted("nei.fusion_reactor.info.1", GT_Utility.parseNumberToString(t.mStartEU)),
         0xFF000000,
         false);
     drawText(
         30,
         90,
-        I18n.format("nei.extras.eut", GT_Utility.parseNumberToString(t.mEUt)),
+        StatCollector.translateToLocalFormatted("nei.extras.eut", GT_Utility.parseNumberToString(t.mEUt)),
         0xFF000000,
         false);
     drawText(
         30,
         100,
-        I18n.format("nei.extras.time", GT_Utility.parseNumberToString(t.mDuration * 1.0D / 20.0D)),
+        StatCollector.translateToLocalFormatted("nei.extras.time", GT_Utility.parseNumberToString(t.mDuration * 1.0D / 20.0D)),
         0xFF000000,
         false);
     if (t.mEUt < 0)
       drawText(
           30,
           110,
-          I18n.format(
+          StatCollector.translateToLocalFormatted(
               "nei.fusion_reactor.info.2", GT_Utility.parseNumberToString(-t.mEUt * t.mDuration)),
           0xFF000000,
           false);
@@ -130,7 +129,7 @@ public class FusionRecipeHandler extends GT_RecipeHandler {
       drawText(
           30,
           110,
-          I18n.format(
+          StatCollector.translateToLocalFormatted(
               "nei.fusion_reactor.info.2", GT_Utility.parseNumberToString(t.mEUt * t.mDuration)),
           0xFF000000,
           false);

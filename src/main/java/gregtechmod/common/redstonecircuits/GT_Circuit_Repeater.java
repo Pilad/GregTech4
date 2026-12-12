@@ -2,6 +2,7 @@ package gregtechmod.common.redstonecircuits;
 
 import gregtechmod.api.interfaces.IRedstoneCircuitBlock;
 import gregtechmod.api.util.GT_CircuitryBehavior;
+import net.minecraft.util.StatCollector;
 
 public class GT_Circuit_Repeater extends GT_CircuitryBehavior {
 
@@ -49,19 +50,19 @@ public class GT_Circuit_Repeater extends GT_CircuitryBehavior {
 
   @Override
   public String getName() {
-    return "Repeater";
+    return StatCollector.translateToLocalFormatted("gt.circuit.repeater.name");
   }
 
   @Override
   public String getDescription() {
-    return "Delays RS-Signal";
+    return StatCollector.translateToLocalFormatted("gt.circuit.repeater.description");
   }
 
   @Override
   public String getDataDescription(int[] aCircuitData, int aCircuitDataIndex) {
     switch (aCircuitDataIndex) {
       case 0:
-        return "Delay";
+        return StatCollector.translateToLocalFormatted("gt.circuit.data.delay");
     }
     return "";
   }

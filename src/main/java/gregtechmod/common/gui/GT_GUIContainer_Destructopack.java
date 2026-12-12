@@ -11,11 +11,11 @@ import gregtechmod.common.containers.GT_Container_Item_Destructopack;
 import java.lang.reflect.Field;
 import java.util.Collections;
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidContainerRegistry;
 import net.minecraftforge.fluids.IFluidContainerItem;
+import net.minecraft.util.StatCollector;
 
 public class GT_GUIContainer_Destructopack extends GT_GUIContainer {
 
@@ -48,7 +48,7 @@ public class GT_GUIContainer_Destructopack extends GT_GUIContainer {
             && (FluidContainerRegistry.isContainer(stack)
                 || stack.getItem() instanceof IFluidContainerItem)) {
           this.func_146283_a(
-              Collections.singletonList(I18n.format("item.destructpack.fluid_info")), posX, posY);
+              Collections.singletonList(StatCollector.translateToLocalFormatted("item.destructpack.fluid_info")), posX, posY);
         }
       } catch (Throwable e) {
       }

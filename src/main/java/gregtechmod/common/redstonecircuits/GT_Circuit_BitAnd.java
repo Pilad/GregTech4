@@ -2,6 +2,7 @@ package gregtechmod.common.redstonecircuits;
 
 import gregtechmod.api.interfaces.IRedstoneCircuitBlock;
 import gregtechmod.api.util.GT_CircuitryBehavior;
+import net.minecraft.util.StatCollector;
 
 public class GT_Circuit_BitAnd extends GT_CircuitryBehavior {
 
@@ -45,7 +46,7 @@ public class GT_Circuit_BitAnd extends GT_CircuitryBehavior {
 
   @Override
   public String getName() {
-    return "Hardcode Bit-AND";
+    return StatCollector.translateToLocalFormatted("gt.circuit.bitand.name");
   }
 
   @Override
@@ -55,7 +56,7 @@ public class GT_Circuit_BitAnd extends GT_CircuitryBehavior {
 
   @Override
   public String getDataDescription(int[] aCircuitData, int aCircuitDataIndex) {
-    return "Bit " + aCircuitDataIndex + ":";
+    return StatCollector.translateToLocalFormatted("gt.circuit.data.bit", aCircuitDataIndex);
   }
 
   @Override

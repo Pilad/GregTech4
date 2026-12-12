@@ -5,7 +5,6 @@ import gregtechmod.api.gui.GT_Container_BasicTank;
 import gregtechmod.api.gui.GT_GUIContainerMetaTile_Machine;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.util.GT_Utility;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.util.StatCollector;
 
@@ -22,10 +21,10 @@ public class GT_GUIContainer_PlasmaGenerator extends GT_GUIContainerMetaTile_Mac
   protected void drawGuiContainerForegroundLayer(int par1, int par2) {
     fontRenderer.drawString(
         StatCollector.translateToLocal("container.inventory"), 8, ySize - 96 + 2, 4210752);
-    fontRenderer.drawString(I18n.format("metatileentity.GT_PlasmaGenerator.name"), 8, 6, 4210752);
+    fontRenderer.drawString(StatCollector.translateToLocalFormatted("metatileentity.GT_PlasmaGenerator.name"), 8, 6, 4210752);
     if (mContainer != null) {
       fontRenderer.drawString(
-          I18n.format("metatileentity.GT_PlasmaGenerator.amount"), 10, 20, 16448255);
+          StatCollector.translateToLocalFormatted("metatileentity.GT_PlasmaGenerator.amount"), 10, 20, 16448255);
       fontRenderer.drawString(
           GT_Utility.parseNumberToString(((GT_Container_BasicTank) mContainer).mContent.get()),
           10,

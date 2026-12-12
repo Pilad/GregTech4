@@ -8,7 +8,6 @@ import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_SoundUtil;
 import java.util.List;
 import net.minecraft.block.Block;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.monster.EntityCaveSpider;
 import net.minecraft.entity.monster.EntitySpider;
 import net.minecraft.entity.player.EntityPlayer;
@@ -16,6 +15,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
+import net.minecraft.util.StatCollector;
 
 public class GT_Screwdriver_Item extends GT_Tool_Item {
   public GT_Screwdriver_Item(
@@ -43,8 +43,8 @@ public class GT_Screwdriver_Item extends GT_Tool_Item {
   @Override
   @SuppressWarnings({"rawtypes", "unchecked"})
   public void addAdditionalToolTips(List aList, ItemStack aStack) {
-    aList.add(I18n.format("item.GT_Screwdriver.tooltip_1"));
-    aList.add(I18n.format("item.GT_Screwdriver.tooltip_2"));
+    aList.add(StatCollector.translateToLocalFormatted("item.GT_Screwdriver.tooltip_1"));
+    aList.add(StatCollector.translateToLocalFormatted("item.GT_Screwdriver.tooltip_2"));
   }
 
   @Override

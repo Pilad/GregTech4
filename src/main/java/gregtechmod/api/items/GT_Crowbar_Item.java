@@ -7,11 +7,11 @@ import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_SoundUtil;
 import java.util.List;
 import net.minecraft.block.Block;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
+import net.minecraft.util.StatCollector;
 
 public class GT_Crowbar_Item extends GT_Tool_Item {
   public GT_Crowbar_Item(String aUnlocalized, int aMaxDamage, int aEntityDamage) {
@@ -46,7 +46,7 @@ public class GT_Crowbar_Item extends GT_Tool_Item {
   @SuppressWarnings({"rawtypes", "unchecked"})
   public void addAdditionalToolTips(List aList, ItemStack aStack) {
     super.addAdditionalToolTips(aList, aStack);
-    aList.add(I18n.format("item.GT_Crowbar.tooltip_1"));
+    aList.add(StatCollector.translateToLocalFormatted("item.GT_Crowbar.tooltip_1"));
   }
 
   @Override

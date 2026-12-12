@@ -3,8 +3,8 @@ package gregtechmod.common.gui;
 import gregtechmod.api.gui.GT_GUIContainerMetaTile_Machine;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.common.containers.GT_Container_TradeOMat_Main;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.util.StatCollector;
 
 public class GT_GUIContainer_TradeOMat_Main extends GT_GUIContainerMetaTile_Machine {
   public GT_GUIContainer_TradeOMat_Main(
@@ -16,7 +16,7 @@ public class GT_GUIContainer_TradeOMat_Main extends GT_GUIContainerMetaTile_Mach
 
   @Override
   protected void drawGuiContainerForegroundLayer(final int par1, final int par2) {
-    this.fontRenderer.drawString(I18n.format("metatileentity.GT_TradeOMat.name"), 8, 5, 4210752);
+    this.fontRenderer.drawString(StatCollector.translateToLocalFormatted("metatileentity.GT_TradeOMat.name"), 8, 5, 4210752);
   }
 
   @Override

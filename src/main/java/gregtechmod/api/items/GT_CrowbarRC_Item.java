@@ -4,10 +4,10 @@ import gregtechmod.api.GregTech_API;
 import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_SoundUtil;
 import java.util.List;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.StatCollector;
 
 /**
  * Railcraft compatibility Patch for GT-Crowbar
@@ -85,6 +85,6 @@ public class GT_CrowbarRC_Item extends GT_Crowbar_Item
   @SuppressWarnings({"rawtypes", "unchecked"})
   public void addAdditionalToolTips(List aList, ItemStack aStack) {
     super.addAdditionalToolTips(aList, aStack);
-    aList.add(I18n.format("item.GT_Crowbar.tooltip_rc"));
+    aList.add(StatCollector.translateToLocalFormatted("item.GT_Crowbar.tooltip_rc"));
   }
 }
