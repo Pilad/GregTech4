@@ -32,6 +32,14 @@ public class GT_MetaTileEntity_Pulverizer extends GT_MetaTileEntity_BasicMachine
   protected void initRecipeLogic(RecipeMap<?> recipeMap) {
     super.initRecipeLogic(recipeMap);
     this.recipeLogic.batterySlot = 6;
+    this.recipeLogic.setMetadataVerify(
+        recipe -> {
+          Object tier = recipe.getMeta("gt.macerator.tier");
+          if (tier == null) return true;
+          return tier instanceof Integer
+              && ((Integer) tier).intValue()
+                  == Math.min(getBaseMetaTileEntity().getTransformerUpgradeCount(), 2);
+        });
   }
 
   @Override

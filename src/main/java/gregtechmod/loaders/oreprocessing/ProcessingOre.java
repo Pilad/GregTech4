@@ -10,6 +10,7 @@ import gregtechmod.api.enums.OrePrefixes;
 import gregtechmod.api.enums.SubTag;
 import gregtechmod.api.interfaces.IOreRecipeRegistrator;
 import gregtechmod.api.recipe.RecipeFactory;
+import gregtechmod.api.util.GT_FluidUtil;
 import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_OreDictUnificator;
@@ -310,6 +311,31 @@ public class ProcessingOre implements IOreRecipeRegistrator {
             () ->
                 GT_ModHandler.addPulverisationRecipe(
                     entry, 1, GT_ItemStackUtil.mul(2L, copy), out1, val));
+
+        if (out1 != null) {
+          for (int tier = 0; tier < 3; tier++) {
+            // 5% for the base machine, +5% for every transformer upgrade (up to 2 upgrades).
+            int chance = (5 + 5 * tier) * 100;
+            RecipeMaps.PULVERIZING
+                .factory()
+                .EUt(2)
+                .duration(400)
+                .input(ingr)
+                .output(GT_ItemStackUtil.mul(2L, copy))
+                .chanced(out1, chance)
+                .withMeta("gt.macerator.tier", tier)
+                .buildAndRegister();
+          }
+        } else {
+          RecipeMaps.PULVERIZING
+              .factory()
+              .EUt(2)
+              .duration(400)
+              .input(ingr)
+              .output(GT_ItemStackUtil.mul(2L, copy))
+              .buildAndRegister();
+        }
+
         RecipeFactory<?> factory;
         if (tGem != null) {
           factory =
@@ -339,11 +365,8 @@ public class ProcessingOre implements IOreRecipeRegistrator {
                       .factory()
                       .EUt(120)
                       .duration(100)
-                      .setShaped(true)
                       .input(ingr)
-                      .input(
-                          GT_OreDictUnificator.get(
-                              OrePrefixes.cell, Materials.Mercury, aMultiplier))
+                      .input(GT_FluidUtil.copy(Materials.Mercury.mFluid, 1000 * aMultiplier))
                       .output(GT_ItemStackUtil.mul(aMultiplier * aMaterial.mOreMultiplier, tGem));
               if (tCleaned != null)
                 factory.output(
@@ -353,7 +376,7 @@ public class ProcessingOre implements IOreRecipeRegistrator {
                     GT_ItemStackUtil.mul(
                         aMultiplier * 2 * aMaterial.mByProductMultiplier, tPrimaryByProductSmall));
 
-              factory.output(GT_Items.Cell_Empty.get(aMultiplier)).buildAndRegister();
+              factory.buildAndRegister();
             }
 
             factory =
@@ -361,10 +384,8 @@ public class ProcessingOre implements IOreRecipeRegistrator {
                     .factory()
                     .EUt(120)
                     .duration(100)
-                    .setShaped(true)
                     .input(ingr)
-                    .input(
-                        GT_OreDictUnificator.get(OrePrefixes.cell, Materials.Mercury, aMultiplier))
+                    .input(GT_FluidUtil.copy(Materials.Mercury.mFluid, 1000 * aMultiplier))
                     .output(GT_ItemStackUtil.mul(aMultiplier * aMaterial.mOreMultiplier, tGem));
             if (tCleaned != null)
               factory.output(
@@ -373,7 +394,7 @@ public class ProcessingOre implements IOreRecipeRegistrator {
               factory.output(
                   GT_ItemStackUtil.mul(
                       aMultiplier * 2 * aMaterial.mByProductMultiplier, tPrimaryByProductSmall));
-            factory.output(GT_Items.Cell_Empty.get(aMultiplier)).buildAndRegister();
+            factory.buildAndRegister();
           }
 
           if (tPrimaryByMaterial.contains(SubTag.WASHING_MERCURY)) {
@@ -382,10 +403,8 @@ public class ProcessingOre implements IOreRecipeRegistrator {
                     .factory()
                     .EUt(120)
                     .duration(100)
-                    .setShaped(true)
                     .input(ingr)
-                    .input(
-                        GT_OreDictUnificator.get(OrePrefixes.cell, Materials.Mercury, aMultiplier))
+                    .input(GT_FluidUtil.copy(Materials.Mercury.mFluid, 1000 * aMultiplier))
                     .output(GT_ItemStackUtil.mul(aMultiplier * aMaterial.mOreMultiplier, tGem));
             if (tCleaned != null || tSmall != null)
               factory.output(
@@ -396,7 +415,7 @@ public class ProcessingOre implements IOreRecipeRegistrator {
               factory.output(
                   GT_ItemStackUtil.mul(
                       aMultiplier * 2 * aMaterial.mByProductMultiplier, tPrimaryByProduct));
-            factory.output(GT_Items.Cell_Empty.get(aMultiplier)).buildAndRegister();
+            factory.buildAndRegister();
           }
 
           if (tMaterial.contains(SubTag.WASHING_SODIUMPERSULFATE)) {
@@ -406,11 +425,10 @@ public class ProcessingOre implements IOreRecipeRegistrator {
                       .factory()
                       .EUt(120)
                       .duration(100)
-                      .setShaped(true)
                       .input(ingr)
                       .input(
-                          GT_OreDictUnificator.get(
-                              OrePrefixes.cell, Materials.SodiumPersulfate, aMultiplier))
+                          GT_FluidUtil.copy(
+                              Materials.SodiumPersulfate.mFluid, 1000 * aMultiplier))
                       .output(GT_ItemStackUtil.mul(aMultiplier * aMaterial.mOreMultiplier, tGem));
               if (tCleaned != null)
                 factory.output(
@@ -419,7 +437,7 @@ public class ProcessingOre implements IOreRecipeRegistrator {
                 factory.output(
                     GT_ItemStackUtil.mul(
                         aMultiplier * 2 * aMaterial.mByProductMultiplier, tPrimaryByProductSmall));
-              factory.output(GT_Items.Cell_Empty.get(aMultiplier)).buildAndRegister();
+              factory.buildAndRegister();
             }
 
             factory =
@@ -427,11 +445,8 @@ public class ProcessingOre implements IOreRecipeRegistrator {
                     .factory()
                     .EUt(120)
                     .duration(100)
-                    .setShaped(true)
                     .input(ingr)
-                    .input(
-                        GT_OreDictUnificator.get(
-                            OrePrefixes.cell, Materials.SodiumPersulfate, aMultiplier))
+                    .input(GT_FluidUtil.copy(Materials.SodiumPersulfate.mFluid, 1000 * aMultiplier))
                     .output(GT_ItemStackUtil.mul(aMultiplier * aMaterial.mOreMultiplier, tGem));
             if (tDust != null)
               factory.output(
@@ -440,7 +455,7 @@ public class ProcessingOre implements IOreRecipeRegistrator {
               factory.output(
                   GT_ItemStackUtil.mul(
                       aMultiplier * 2 * aMaterial.mByProductMultiplier, tPrimaryByProductSmall));
-            factory.output(GT_Items.Cell_Empty.get(aMultiplier)).buildAndRegister();
+            factory.buildAndRegister();
           }
 
           if (tPrimaryByMaterial.contains(SubTag.WASHING_SODIUMPERSULFATE)) {
@@ -449,11 +464,8 @@ public class ProcessingOre implements IOreRecipeRegistrator {
                     .factory()
                     .EUt(120)
                     .duration(100)
-                    .setShaped(true)
                     .input(ingr)
-                    .input(
-                        GT_OreDictUnificator.get(
-                            OrePrefixes.cell, Materials.SodiumPersulfate, aMultiplier))
+                    .input(GT_FluidUtil.copy(Materials.SodiumPersulfate.mFluid, 1000 * aMultiplier))
                     .output(GT_ItemStackUtil.mul(aMultiplier * aMaterial.mOreMultiplier, tGem));
             if (tSmall != null || tCleaned != null)
               factory.output(
@@ -464,7 +476,7 @@ public class ProcessingOre implements IOreRecipeRegistrator {
               factory.output(
                   GT_ItemStackUtil.mul(
                       aMultiplier * 2 * aMaterial.mByProductMultiplier, tPrimaryByProduct));
-            factory.output(GT_Items.Cell_Empty.get(aMultiplier)).buildAndRegister();
+            factory.buildAndRegister();
           }
         } else if (tCleaned != null) {
           factory =
@@ -492,10 +504,8 @@ public class ProcessingOre implements IOreRecipeRegistrator {
                     .factory()
                     .EUt(120)
                     .duration(100)
-                    .setShaped(true)
                     .input(ingr)
-                    .input(
-                        GT_OreDictUnificator.get(OrePrefixes.cell, Materials.Mercury, aMultiplier))
+                    .input(GT_FluidUtil.copy(Materials.Mercury.mFluid, 1000 * aMultiplier))
                     .output(
                         GT_ItemStackUtil.mul(aMultiplier * aMaterial.mOreMultiplier * 3, tCleaned));
             if (tPrimaryByProductSmall != null)
@@ -506,7 +516,7 @@ public class ProcessingOre implements IOreRecipeRegistrator {
               factory.output(
                   GT_ItemStackUtil.mul(
                       aMultiplier * aMaterial.mByProductMultiplier, tSecondaryByProductSmall));
-            factory.output(GT_Items.Cell_Empty.get(aMultiplier)).buildAndRegister();
+            factory.buildAndRegister();
           }
 
           if (tPrimaryByMaterial.contains(SubTag.WASHING_MERCURY)) {
@@ -515,10 +525,8 @@ public class ProcessingOre implements IOreRecipeRegistrator {
                     .factory()
                     .EUt(120)
                     .duration(100)
-                    .setShaped(true)
                     .input(ingr)
-                    .input(
-                        GT_OreDictUnificator.get(OrePrefixes.cell, Materials.Mercury, aMultiplier))
+                    .input(GT_FluidUtil.copy(Materials.Mercury.mFluid, 1000 * aMultiplier))
                     .output(
                         GT_ItemStackUtil.mul(aMultiplier * aMaterial.mOreMultiplier * 2, tCleaned));
             if (tPrimaryByProductSmall != null)
@@ -529,7 +537,7 @@ public class ProcessingOre implements IOreRecipeRegistrator {
               factory.output(
                   GT_ItemStackUtil.mul(
                       aMultiplier * aMaterial.mByProductMultiplier, tSecondaryByProductSmall));
-            factory.output(GT_Items.Cell_Empty.get(aMultiplier)).buildAndRegister();
+            factory.buildAndRegister();
           }
 
           if (tSecondaryByMaterial.contains(SubTag.WASHING_MERCURY)) {
@@ -538,10 +546,8 @@ public class ProcessingOre implements IOreRecipeRegistrator {
                     .factory()
                     .EUt(120)
                     .duration(100)
-                    .setShaped(true)
                     .input(ingr)
-                    .input(
-                        GT_OreDictUnificator.get(OrePrefixes.cell, Materials.Mercury, aMultiplier))
+                    .input(GT_FluidUtil.copy(Materials.Mercury.mFluid, 1000 * aMultiplier))
                     .output(
                         GT_ItemStackUtil.mul(aMultiplier * aMaterial.mOreMultiplier * 2, tCleaned));
             if (tPrimaryByProductSmall != null)
@@ -552,7 +558,7 @@ public class ProcessingOre implements IOreRecipeRegistrator {
               factory.output(
                   GT_ItemStackUtil.mul(
                       aMultiplier * aMaterial.mByProductMultiplier, tSecondaryByProductSmall));
-            factory.output(GT_Items.Cell_Empty.get(aMultiplier)).buildAndRegister();
+            factory.buildAndRegister();
           }
 
           if (tMaterial.contains(SubTag.WASHING_SODIUMPERSULFATE)) {
@@ -561,11 +567,8 @@ public class ProcessingOre implements IOreRecipeRegistrator {
                     .factory()
                     .EUt(120)
                     .duration(100)
-                    .setShaped(true)
                     .input(ingr)
-                    .input(
-                        GT_OreDictUnificator.get(
-                            OrePrefixes.cell, Materials.SodiumPersulfate, aMultiplier))
+                    .input(GT_FluidUtil.copy(Materials.SodiumPersulfate.mFluid, 1000 * aMultiplier))
                     .output(
                         GT_ItemStackUtil.mul(aMultiplier * aMaterial.mOreMultiplier * 3, tCleaned));
             if (tPrimaryByProductSmall != null)
@@ -576,7 +579,7 @@ public class ProcessingOre implements IOreRecipeRegistrator {
               factory.output(
                   GT_ItemStackUtil.mul(
                       aMultiplier * aMaterial.mByProductMultiplier, tSecondaryByProductSmall));
-            factory.output(GT_Items.Cell_Empty.get(aMultiplier)).buildAndRegister();
+            factory.buildAndRegister();
           }
 
           if (tPrimaryByMaterial.contains(SubTag.WASHING_SODIUMPERSULFATE)) {
@@ -585,11 +588,8 @@ public class ProcessingOre implements IOreRecipeRegistrator {
                     .factory()
                     .EUt(120)
                     .duration(100)
-                    .setShaped(true)
                     .input(ingr)
-                    .input(
-                        GT_OreDictUnificator.get(
-                            OrePrefixes.cell, Materials.SodiumPersulfate, aMultiplier))
+                    .input(GT_FluidUtil.copy(Materials.SodiumPersulfate.mFluid, 1000 * aMultiplier))
                     .output(
                         GT_ItemStackUtil.mul(aMultiplier * aMaterial.mOreMultiplier * 2, tCleaned));
             if (tPrimaryByProductSmall != null)
@@ -600,18 +600,15 @@ public class ProcessingOre implements IOreRecipeRegistrator {
               factory.output(
                   GT_ItemStackUtil.mul(
                       aMultiplier * aMaterial.mByProductMultiplier, tSecondaryByProductSmall));
-            factory.output(GT_Items.Cell_Empty.get(aMultiplier)).buildAndRegister();
+            factory.buildAndRegister();
           } else if (tSecondaryByMaterial.contains(SubTag.WASHING_SODIUMPERSULFATE)) {
             factory =
                 RecipeMaps.GRINDER
                     .factory()
                     .EUt(120)
                     .duration(100)
-                    .setShaped(true)
                     .input(ingr)
-                    .input(
-                        GT_OreDictUnificator.get(
-                            OrePrefixes.cell, Materials.SodiumPersulfate, aMultiplier))
+                    .input(GT_FluidUtil.copy(Materials.SodiumPersulfate.mFluid, 1000 * aMultiplier))
                     .output(
                         GT_ItemStackUtil.mul(aMultiplier * aMaterial.mOreMultiplier * 2, tCleaned));
             if (tPrimaryByProductSmall != null)
@@ -622,7 +619,7 @@ public class ProcessingOre implements IOreRecipeRegistrator {
               factory.output(
                   GT_ItemStackUtil.mul(
                       aMultiplier * aMaterial.mByProductMultiplier, tSecondaryByProductSmall));
-            factory.output(GT_Items.Cell_Empty.get(aMultiplier)).buildAndRegister();
+            factory.buildAndRegister();
           }
         }
       }

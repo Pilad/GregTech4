@@ -104,7 +104,6 @@ public class Recipe {
    */
   public boolean matches(boolean decrease, List<ItemStack> input, List<FluidStack> fluidInputs) {
     assert input != null && fluidInputs != null : "Item/Fluid input can not be null!";
-    assert input.isEmpty() : "Input can not be empty!";
     assert input.size() >= itemInputs.size() : "Can not be less inputs of machine than recipe has!";
 
     boolean result;

@@ -9,7 +9,6 @@ import gregtechmod.api.util.GT_OreDictUnificator;
 import gregtechmod.api.util.GT_PipeUtil;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.common.recipe.RecipeMaps;
-import java.util.Arrays;
 import java.util.Collections;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemFood;
@@ -172,9 +171,8 @@ public class GT_MetaTileEntity_ElectricTypeSorter extends GT_MetaTileEntity_Elec
         if (((mMode == 11 && mInventory[0].getItem() instanceof ItemFood)
             || (mMode == 12
                 && RecipeMaps.GRINDER.findRecipe(
-                        Arrays.asList(
-                            new ItemStack[] {mInventory[0], GT_ModHandler.getWaterCell(1)}),
-                        Collections.emptyList(),
+                        Collections.singletonList(mInventory[0]),
+                        Collections.singletonList(GT_ModHandler.getWater(100_000)),
                         rec -> true)
                     != null)
             || (tPrefix != null && tPrefix.contains(mInventory[0]))

@@ -150,7 +150,7 @@ public class PulverizerRecipeMap extends RecipeMap<SimpleRecipeFactory> {
       int amount = stack.stackSize;
       stack.stackSize = 0;
       for (int i = 0; i < amount; i++)
-        if (random.nextInt(SimpleRecipeFactory.MAX_CHANCE) <= getChance()) stack.stackSize++;
+        if (random.nextInt(SimpleRecipeFactory.MAX_CHANCE) < getChance()) stack.stackSize++;
 
       return Optional.ofNullable(stack.stackSize > 0 ? stack : null);
     }

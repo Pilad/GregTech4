@@ -165,15 +165,18 @@ public class RecipeLogic {
       if (previousRecipe != null) {
         if (match(previousRecipe)) {
           startRecipe(previousRecipe);
-        } else {
-          previousRecipe = null;
-          triggerMachine(false);
+          return;
         }
-      } else {
-        // find new recipe
-        Recipe resRec = findRecipe();
-        if (resRec != null) startRecipe(resRec);
+
+        // The old recipe does not fit the current inputs anymore, look for a new one right away
+        // instead of waiting for the next throttled recipe search tick.
+        previousRecipe = null;
+        triggerMachine(false);
       }
+
+      // find new recipe
+      Recipe resRec = findRecipe();
+      if (resRec != null) startRecipe(resRec);
     }
   }
 

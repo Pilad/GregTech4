@@ -42,7 +42,8 @@ public class GT_FluidUtil {
             ? aFluid.getLocalizedName(new FluidStack(aFluid, 1))
             : aFluid.getUnlocalizedName();
     if (rName.contains("."))
-      return GT_Utility.capitalizeString(rName.replaceAll("fluid.", "").replaceAll("tile.", ""));
+      return GT_Utility.capitalizeString(
+          rName.replaceFirst("fluid\\.", "").replaceFirst("tile\\.", ""));
     return rName;
   }
 

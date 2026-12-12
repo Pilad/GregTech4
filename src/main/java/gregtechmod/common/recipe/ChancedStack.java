@@ -32,7 +32,7 @@ public class ChancedStack implements ChancedOutput {
   @Override
   public Optional<ItemStack> get(Random random) {
     return Optional.ofNullable(
-        random.nextInt(SimpleRecipeFactory.MAX_CHANCE) <= chance ? stack.copy() : null);
+        random.nextInt(SimpleRecipeFactory.MAX_CHANCE) < chance ? stack.copy() : null);
   }
 
   @Override

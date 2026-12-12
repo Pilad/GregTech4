@@ -5,7 +5,6 @@ import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BaseMultiFluidWorkable;
 import gregtechmod.api.util.GT_FluidUtil;
-import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.api.util.ListAdapter;
 import gregtechmod.common.recipe.RecipeMaps;
@@ -14,7 +13,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.ForgeDirection;
-import net.minecraftforge.fluids.FluidStack;
 
 public class GT_MetaTileEntity_Grinder extends BaseMultiFluidWorkable {
 
@@ -48,9 +46,7 @@ public class GT_MetaTileEntity_Grinder extends BaseMultiFluidWorkable {
 
   @Override
   public MetaTileEntity newMetaEntity(IGregTechTileEntity aTileEntity) {
-    GT_MetaTileEntity_Grinder m = new GT_MetaTileEntity_Grinder();
-    m.fluidInputs.set(0, GT_ModHandler.getWater(0));
-    return m;
+    return new GT_MetaTileEntity_Grinder();
   }
 
   protected boolean checkMachine() {
@@ -108,15 +104,5 @@ public class GT_MetaTileEntity_Grinder extends BaseMultiFluidWorkable {
   @Override
   public int getCapacity() {
     return 10000;
-  }
-
-  @Override
-  public int getFluidAmount() {
-    FluidStack stack = null;
-    if (fluidInputs.size() > 0 && (stack = fluidInputs.get(0)) != null) {
-      return stack.amount;
-    }
-
-    return 0;
   }
 }

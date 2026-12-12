@@ -98,7 +98,7 @@ public class SimpleRecipeFactory extends RecipeFactory<SimpleRecipeFactory> {
             chancedOutput,
             inputFluids,
             outputFluids,
-            Collections.emptyMap());
+            Collections.unmodifiableMap(metadata));
     if (errors.length() == 0) {
       reset();
       return recipe;

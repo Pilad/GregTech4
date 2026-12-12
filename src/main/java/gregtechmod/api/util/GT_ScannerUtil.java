@@ -22,9 +22,11 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.ChatStyle;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IChatComponent;
+import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidTankInfo;
 import net.minecraftforge.fluids.IFluidHandler;
 
@@ -45,6 +47,22 @@ public class GT_ScannerUtil {
                     + EnumChatFormatting.AQUA
                     + EnumChatFormatting.STRIKETHROUGH
                     + tDashes));
+  }
+
+  /**
+   * Fluid name translated on the CLIENT side, so it follows the player's language. Uses the block
+   * name for fluids that have a block (water, lava) and the fluid lang key otherwise. Falls back to
+   * the readable raw name when there is no lang entry at all.
+   */
+  private static IChatComponent fluidName(Fluid aFluid) {
+    if (aFluid == null) return new ChatComponentText("");
+    Block tBlock = aFluid.getBlock();
+    String tKey =
+        tBlock != null ? tBlock.getUnlocalizedName() + ".name" : aFluid.getUnlocalizedName();
+    if (StatCollector.translateToLocal(tKey).equals(tKey)
+        && StatCollector.translateToFallback(tKey).equals(tKey))
+      return new ChatComponentText(GT_FluidUtil.getFluidName(aFluid, false));
+    return GT_LanguageUtil.trComp(tKey);
   }
 
   public static int getCoordinateScan(
@@ -136,6 +154,10 @@ public class GT_ScannerUtil {
           if (tTanks != null && tTanks.length > 0) {
             tList.add(title("gt.scanner.title.tank"));
             for (byte i = 0; i < tTanks.length; i++) {
+              IChatComponent tFluidName =
+                  tTanks[i].fluid == null
+                      ? GT_LanguageUtil.textComp("")
+                      : fluidName(tTanks[i].fluid.getFluid());
               tList.add(
                   GT_LanguageUtil.trComp(
                       "gt.scanner.tank",
@@ -143,14 +165,7 @@ public class GT_ScannerUtil {
                       GT_LanguageUtil.goldComp(
                           tTanks[i].fluid == null ? 0 : tTanks[i].fluid.amount),
                       GT_LanguageUtil.goldComp(tTanks[i].capacity),
-                      tTanks[i].fluid == null
-                          ? ""
-                          : GT_StringUtil.capitalizeString(
-                              tTanks[i]
-                                  .fluid
-                                  .getFluid()
-                                  .getUnlocalizedName()
-                                  .replaceFirst("fluid.", ""))));
+                      tFluidName));
             }
           }
         }

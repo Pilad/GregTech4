@@ -4,6 +4,7 @@ import gregtechmod.api.enums.GT_Items;
 import gregtechmod.api.enums.Materials;
 import gregtechmod.api.enums.OrePrefixes;
 import gregtechmod.api.interfaces.IOreRecipeRegistrator;
+import gregtechmod.api.util.GT_FluidUtil;
 import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_OreDictUnificator;
 import gregtechmod.api.util.OreDictEntry;
@@ -61,11 +62,10 @@ public class ProcessingStone implements IOreRecipeRegistrator {
                 .EUt(120)
                 .duration(16 * 100)
                 .input(RecipeEntry.fromStacks(16, entry.ores))
-                .input(OrePrefixes.cell, Materials.Mercury)
+                .input(GT_FluidUtil.copy(Materials.Mercury.mFluid, 1000))
                 .outputs(
                     GT_OreDictUnificator.get(OrePrefixes.dust, Materials.Netherrack, 8L),
-                    GT_OreDictUnificator.get(OrePrefixes.nugget, Materials.Gold, 5L),
-                    GT_Items.Cell_Empty.get(1))
+                    GT_OreDictUnificator.get(OrePrefixes.nugget, Materials.Gold, 5L))
                 .buildAndRegister();
             GT_ModHandler.addPulverisationRecipe(
                 entry,
@@ -90,11 +90,10 @@ public class ProcessingStone implements IOreRecipeRegistrator {
                 .EUt(120)
                 .duration(8 * 100)
                 .input(RecipeEntry.fromStacks(8, entry.ores))
-                .input(OrePrefixes.cell, Materials.Mercury)
+                .input(GT_FluidUtil.copy(Materials.Mercury.mFluid, 1000))
                 .outputs(
                     GT_OreDictUnificator.get(OrePrefixes.dust, Materials.Netherrack, 8L),
-                    GT_OreDictUnificator.get(OrePrefixes.nugget, Materials.Gold, 5L),
-                    GT_Items.Cell_Empty.get(1))
+                    GT_OreDictUnificator.get(OrePrefixes.nugget, Materials.Gold, 5L))
                 .buildAndRegister();
             break;
           case Obsidian:

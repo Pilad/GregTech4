@@ -42,9 +42,7 @@ public class GT_MetaTileEntity_Sawmill extends BaseMultiFluidWorkable {
 
   @Override
   public MetaTileEntity newMetaEntity(IGregTechTileEntity aTileEntity) {
-    GT_MetaTileEntity_Sawmill sawmill = new GT_MetaTileEntity_Sawmill();
-    sawmill.getFluidInputs().set(0, GT_ModHandler.getWater(0));
-    return sawmill;
+    return new GT_MetaTileEntity_Sawmill();
   }
 
   @Override
@@ -89,17 +87,16 @@ public class GT_MetaTileEntity_Sawmill extends BaseMultiFluidWorkable {
 
   @Override
   public boolean canFill(ForgeDirection aSide, Fluid aFluid) {
-    return getFluidAmount() < getCapacity();
+    return aFluid != null
+        && GT_ModHandler.isWater(new FluidStack(aFluid, 1))
+        && getFluidAmount() < getCapacity();
   }
 
   @Override
-  public FluidStack getFluid() {
-    return fluidInputs.get(0).copy();
-  }
-
-  @Override
-  public int getFluidAmount() {
-    return fluidInputs.get(0).amount;
+  public int fill(FluidStack resource, boolean doFill) {
+    return resource != null && GT_ModHandler.isWater(resource)
+        ? super.fill(resource, doFill)
+        : 0;
   }
 
   @Override
