@@ -32,5 +32,6 @@ public class GT_MachineRecipeLoader implements Runnable {
     PrinterRecipes.load();
     LatheRecipes.load();
     AlloySmelterRecipes.loadAlloys();
+    CauldronRecipes.load();
   }
 }

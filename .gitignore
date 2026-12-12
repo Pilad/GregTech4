@@ -16,3 +16,7 @@ api_404.zip
 /out/
 /.idea/
 .shelf
+
+# Local agent workflow files
+AGENTS.md
+tools/
