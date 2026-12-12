@@ -7,6 +7,7 @@ import gregtechmod.api.interfaces.IMetaTileEntity;
 import gregtechmod.api.metatileentity.BaseTileEntity;
 import gregtechmod.api.util.GT_CoverBehavior;
 import gregtechmod.api.util.GT_ItemStackUtil;
+import gregtechmod.api.util.GT_LanguageUtil;
 import gregtechmod.api.util.GT_Log;
 import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_Utility;
@@ -690,10 +691,14 @@ public class GT_TileEntityMetaID_Machine extends BaseTileEntity
     if (aLogLevel > 2) {}
 
     if (aLogLevel > 1) {
-      tList.add("Is" + (isAccessible(aPlayer) ? " " : " not ") + "accessible for you");
+      tList.add(
+          GT_LanguageUtil.tr(
+              isAccessible(aPlayer) ? "gt.debug.accessible" : "gt.debug.not_accessible"));
     }
     if (aLogLevel > 0) {
-      tList.add("Machine is " + (mActive ? "active" : "inactive"));
+      tList.add(
+          GT_LanguageUtil.tr(
+              mActive ? "gt.debug.machine_active" : "gt.debug.machine_inactive"));
     }
     return getSpecialDebugInfo(aPlayer, aLogLevel, tList);
   }

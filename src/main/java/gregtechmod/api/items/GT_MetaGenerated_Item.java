@@ -27,13 +27,16 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.EnumAction;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.MathHelper;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
@@ -330,11 +333,84 @@ public abstract class GT_MetaGenerated_Item extends GT_Generic_Item
       float hitX,
       float hitY,
       float hitZ) {
+    if (aWorld.getBlock(aX, aY, aZ) == Blocks.cauldron
+        && aWorld.getBlockMetadata(aX, aY, aZ) > 0) {
+      ItemStack tWashed = getCauldronWashedStack(aStack);
+      if (tWashed != null) {
+        if (!aWorld.isRemote) {
+          aWorld.setBlockMetadataWithNotify(
+              aX, aY, aZ, aWorld.getBlockMetadata(aX, aY, aZ) - 1, 3);
+          aPlayer.inventory.setInventorySlotContents(aPlayer.inventory.currentItem, tWashed);
+        }
+        return true;
+      }
+    }
     ArrayList<IOnItemClick> tList = mClickBehaviors.get((short) getDamage(aStack));
     if (tList != null)
       for (IOnItemClick tBehavior : tList)
         if (tBehavior.onItemUse(this, aStack, aPlayer, aWorld, aX, aY, aZ, aSide, hitX, hitY, hitZ))
           return true;
+    return false;
+  }
+
+  /**
+   * Returns the prefix this Item would have after being washed in a water Cauldron, or null if it
+   * cannot be washed.
+   */
+  private static OrePrefixes getCauldronWashedPrefix(OrePrefixes aPrefix) {
+    if (aPrefix == OrePrefixes.crushed) return OrePrefixes.crushedPurified;
+    if (aPrefix == OrePrefixes.dustImpure
+        || aPrefix == OrePrefixes.dustRefined
+        || aPrefix == OrePrefixes.dustDirty) return OrePrefixes.dust;
+    return null;
+  }
+
+  private ItemStack getCauldronWashedStack(ItemStack aStack) {
+    int aMetaData = getDamage(aStack);
+    if (aMetaData < 0 || aMetaData >= 32000) return null;
+    Materials tMaterial = GregTech_API.sGeneratedMaterials[aMetaData % 1000];
+    OrePrefixes tPrefix = mGeneratedPrefixList[aMetaData / 1000];
+    return getCauldronWashingResult(tPrefix, tMaterial, aStack.stackSize);
+  }
+
+  /**
+   * Returns the ItemStack this prefix/material would have after being washed in a water Cauldron,
+   * or null if it cannot be washed.
+   */
+  public static ItemStack getCauldronWashingResult(
+      OrePrefixes aPrefix, Materials aMaterial, int aAmount) {
+    if (aMaterial == null || aMaterial == Materials.Empty || aMaterial == Materials._NULL)
+      return null;
+    OrePrefixes tWashedPrefix = getCauldronWashedPrefix(aPrefix);
+    if (tWashedPrefix == null) return null;
+    return GT_OreDictUnificator.get(tWashedPrefix, aMaterial, aAmount);
+  }
+
+  @Override
+  public boolean onEntityItemUpdate(EntityItem aItemEntity) {
+    if (aItemEntity.worldObj.isRemote) return false;
+    ItemStack tStack = aItemEntity.getEntityItem();
+    if (tStack == null || tStack.stackSize < 1) return false;
+    int tX = MathHelper.floor_double(aItemEntity.posX);
+    int tY = MathHelper.floor_double(aItemEntity.posY);
+    int tZ = MathHelper.floor_double(aItemEntity.posZ);
+    if (aItemEntity.worldObj.getBlock(tX, tY, tZ) == Blocks.cauldron
+        && aItemEntity.worldObj.getBlockMetadata(tX, tY, tZ) > 0) {
+      ItemStack tWashed = getCauldronWashedStack(tStack);
+      if (tWashed != null) {
+        aItemEntity.setEntityItemStack(tWashed);
+        aItemEntity.delayBeforeCanPickup = 0;
+        aItemEntity.motionX = 0;
+        aItemEntity.motionY = 0;
+        aItemEntity.motionZ = 0;
+        aItemEntity.posX = tX + 0.5;
+        aItemEntity.posY = tY + 1.5;
+        aItemEntity.posZ = tZ + 0.5;
+        aItemEntity.worldObj.setBlockMetadataWithNotify(
+            tX, tY, tZ, aItemEntity.worldObj.getBlockMetadata(tX, tY, tZ) - 1, 3);
+        return true;
+      }
+    }
     return false;
   }
 
@@ -539,6 +615,9 @@ public abstract class GT_MetaGenerated_Item extends GT_Generic_Item
       if (pref.mIsMaterialBased && pref.mIsUnificatable) {
         String toolTip = tMaterial.getToolTip(false);
         if (GT_Utility.isStringValid(toolTip)) aList.add(toolTip);
+      }
+      if (getCauldronWashedPrefix(pref) != null) {
+        aList.add(I18n.format("gt.tooltip.cauldronwash"));
       }
 
     } catch (Throwable e) {

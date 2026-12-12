@@ -18,6 +18,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidStack;
+import gregtechmod.api.util.GT_DebugUtil;
 
 /** @author TheDarkDnKTv */
 public abstract class BasicFluidWorkable extends GT_MetaTileEntity_BasicTank
@@ -162,25 +163,7 @@ public abstract class BasicFluidWorkable extends GT_MetaTileEntity_BasicTank
   public ArrayList<String> getSpecialDebugInfo(
       EntityPlayer aPlayer, int aLogLevel, ArrayList<String> aList) {
     super.getSpecialDebugInfo(aPlayer, aLogLevel, aList);
-    if (aLogLevel >= 2) {
-      boolean active = recipeLogic.isActive();
-      aList.add("§4§l-- Recipe Logic --");
-      aList.add(" §cActive: §r" + active);
-      if (active) {
-        Recipe recipe = recipeLogic.getCurrentRecipe();
-        aList.add(
-            " §cProgress: §r"
-                + recipeLogic.getProgressTime()
-                + " / "
-                + recipeLogic.getMaxProgressTime());
-        aList.add(" §cRequired EUt: §r" + recipeLogic.getEUt());
-        aList.add("  §cItem inputs: §r" + recipe.getInputs());
-        aList.add("  §cFluid inputs: §r" + recipe.getFluidInputs());
-        aList.add("  §cItem outputs: §r" + recipe.getOutputs());
-        aList.add("  §cItem chanced outputs: §r" + recipe.getChancedOutputs());
-        aList.add("  §cFluid outputs: §r" + recipe.getFluidOutputs());
-      }
-    }
+    if (aLogLevel >= 2) GT_DebugUtil.addRecipeLogicInfo(aList, recipeLogic);
 
     return aList;
   }

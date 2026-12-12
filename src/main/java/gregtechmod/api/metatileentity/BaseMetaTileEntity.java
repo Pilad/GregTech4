@@ -8,6 +8,7 @@ import gregtechmod.api.util.GT_CoverBehavior;
 import gregtechmod.api.util.GT_CoverHelper;
 import gregtechmod.api.util.GT_EnergyHelper;
 import gregtechmod.api.util.GT_ItemStackUtil;
+import gregtechmod.api.util.GT_LanguageUtil;
 import gregtechmod.api.util.GT_Log;
 import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_NetworkUtil;
@@ -831,45 +832,64 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
     ArrayList<String> tList = new ArrayList<String>();
     if (aLogLevel > 2) {
       tList.add(
-          "Meta-ID: "
-              + mID
-              + (hasValidMetaTileEntity() ? " valid" : " invalid")
-              + (mMetaTileEntity == null ? " MetaTileEntity == null!" : " "));
+          GT_LanguageUtil.tr(
+              "gt.debug.meta_id",
+              mID,
+              hasValidMetaTileEntity()
+                  ? GT_LanguageUtil.tr("gt.debug.valid")
+                  : GT_LanguageUtil.tr("gt.debug.invalid"),
+              mMetaTileEntity == null
+                  ? " " + GT_LanguageUtil.tr("gt.debug.null_mte")
+                  : ""));
     }
     if (aLogLevel > 1) {
       if (mTimeStatistics.length > 0) {
         double tAverageTime = 0;
         for (int tTime : mTimeStatistics) tAverageTime += tTime;
         tList.add(
-            "This particular TileEntity has caused an average CPU-load of ~"
-                + (tAverageTime / mTimeStatistics.length)
-                + "ms over the last "
-                + mTimeStatistics.length
-                + " ticks.");
+            GT_LanguageUtil.tr(
+                "gt.debug.cpu_load",
+                tAverageTime / mTimeStatistics.length,
+                mTimeStatistics.length));
       }
       if (mLagWarningCount > 0) {
         tList.add(
-            "This TileEntity has also caused "
-                + (mLagWarningCount >= 10 ? "more than 10" : mLagWarningCount)
-                + " Lag Spike Warnings (anything taking longer than "
-                + GregTech_API.MILLISECOND_THRESHOLD_UNTIL_LAG_WARNING
-                + "ms) on the Server.");
+            mLagWarningCount >= 10
+                ? GT_LanguageUtil.tr(
+                    "gt.debug.lag_warning_many",
+                    GregTech_API.MILLISECOND_THRESHOLD_UNTIL_LAG_WARNING)
+                : GT_LanguageUtil.tr(
+                    "gt.debug.lag_warning",
+                    mLagWarningCount,
+                    GregTech_API.MILLISECOND_THRESHOLD_UNTIL_LAG_WARNING));
       }
       tList.add(
-          "Is" + (mMetaTileEntity.isAccessAllowed(aPlayer) ? " " : " not ") + "accessible for you");
+          GT_LanguageUtil.tr(
+              mMetaTileEntity.isAccessAllowed(aPlayer)
+                  ? "gt.debug.accessible"
+                  : "gt.debug.not_accessible"));
     }
     if (aLogLevel > 0) {
       if (getRFCapacity() > 0 && hasRFConverterUpgrade())
-        tList.add("RF energy strored: " + getStoredRF() + " of " + getRFCapacity() + " RF");
-      if (getSteamCapacity() > 0 && hasSteamEngineUpgrade())
-        tList.add("Steam stored: " + getStoredSteam() + " of " + getSteamCapacity() + " Steam");
-      tList.add("Machine is " + (mActive ? "active" : "inactive"));
-      tList.add("Working is " + (mWorks ? "enabled" : "disabled"));
-      if (mNeedsBatteryUpgrade && isBatteryUpgradable(10000, (byte) 1))
-        tList.add("WARNING: Requires more Energy Capacity to work! Add Battery Upgrades!");
-      if (!mHasEnoughEnergy)
         tList.add(
-            "ATTENTION: This Device consumes Energy at a higher Rate than you input. You could insert more to speed up the process.");
+            GT_LanguageUtil.tr(
+                "gt.debug.rf_stored", getStoredRF(), getRFCapacity()));
+      if (getSteamCapacity() > 0 && hasSteamEngineUpgrade())
+        tList.add(
+            GT_LanguageUtil.tr(
+                "gt.debug.steam_stored", getStoredSteam(), getSteamCapacity()));
+      tList.add(
+          GT_LanguageUtil.tr(
+              mActive ? "gt.debug.machine_active" : "gt.debug.machine_inactive"));
+      tList.add(
+          GT_LanguageUtil.tr(
+              mWorks ? "gt.debug.working_enabled" : "gt.debug.working_disabled"));
+      if (mNeedsBatteryUpgrade && isBatteryUpgradable(10000, (byte) 1))
+        tList.add(GT_LanguageUtil.tr("gt.debug.battery_warning"));
+      if (!mHasEnoughEnergy) {
+        tList.add(GT_LanguageUtil.tr("gt.debug.energy_attention"));
+        tList.add(GT_LanguageUtil.tr("gt.debug.energy_attention2"));
+      }
     }
 
     return aLogLevel > 2 ? mMetaTileEntity.getSpecialDebugInfo(aPlayer, aLogLevel, tList) : tList;

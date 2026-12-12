@@ -85,4 +85,7 @@ public class RecipeMaps {
   public static final ScannerRecipeMap SCANNING = new ScannerRecipeMap(1, 2, 1, 2);
   public static final FurnaceRecipeMap MELTING = new FurnaceRecipeMap(1, 2, 1, 2);
   public static final ThermalBoilerRecipeMap THERMAL_BOILER = new ThermalBoilerRecipeMap();
+  /** NEI-only recipes for washing items in a water Cauldron. Not used by any machine. */
+  public static final RecipeMap<SimpleRecipeFactory> CAULDRON =
+      new RecipeMap<>(1, 1, 1, 1, 0, 1, 0, 0, new SimpleRecipeFactory());
 }

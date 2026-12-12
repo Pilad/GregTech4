@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.IChatComponent;
 import net.minecraft.world.World;
 import net.minecraftforge.event.world.WorldEvent;
 
@@ -12,7 +13,7 @@ public class GT_ScannerEvent extends WorldEvent {
 
   public final EntityPlayer mPlayer;
   public final int mX, mY, mZ, mScanLevel;
-  public final ArrayList<String> mList;
+  public final ArrayList<IChatComponent> mList;
   public final byte mSide;
   public final float mClickX, mClickY, mClickZ;
   public final TileEntity mTileEntity;
@@ -31,7 +32,7 @@ public class GT_ScannerEvent extends WorldEvent {
       int aScanLevel,
       Block aBlock,
       TileEntity aTileEntity,
-      ArrayList<String> aList,
+      ArrayList<IChatComponent> aList,
       float aClickX,
       float aClickY,
       float aClickZ) {
