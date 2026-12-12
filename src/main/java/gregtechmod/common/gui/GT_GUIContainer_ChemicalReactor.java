@@ -18,9 +18,14 @@ public class GT_GUIContainer_ChemicalReactor extends GT_GUIContainerMetaTile_Mac
 
   @Override
   protected void drawGuiContainerForegroundLayer(int par1, int par2) {
-    fontRenderer.drawString("Chemical Reactor", 8, 4, 4210752);
+    fontRenderer.drawString(
+        StatCollector.translateToLocal("metatileentity.GT_ChemicalReactor.name"), 8, 4, 4210752);
     if (((mContainer).mDisplayErrorCode.get() & 1) != 0)
-      fontRenderer.drawString("Insufficient Energy Line!", 8, ySize - 94, 4210752);
+      fontRenderer.drawString(
+          StatCollector.translateToLocal("metatileentity.NOT_ENOUGH_ENERGY"),
+          8,
+          ySize - 94,
+          4210752);
     else
       fontRenderer.drawString(
           StatCollector.translateToLocal("container.inventory"), 8, ySize - 94, 4210752);

@@ -2,6 +2,7 @@ package gregtechmod.common.redstonecircuits;
 
 import gregtechmod.api.interfaces.IRedstoneCircuitBlock;
 import gregtechmod.api.util.GT_CircuitryBehavior;
+import net.minecraft.util.StatCollector;
 
 public class GT_Circuit_Timer extends GT_CircuitryBehavior {
 
@@ -64,27 +65,27 @@ public class GT_Circuit_Timer extends GT_CircuitryBehavior {
 
   @Override
   public String getName() {
-    return "Timer";
+    return StatCollector.translateToLocalFormatted("gt.circuit.timer.name");
   }
 
   @Override
   public String getDescription() {
-    return "Pulses Redstone";
+    return StatCollector.translateToLocalFormatted("gt.circuit.timer.description");
   }
 
   @Override
   public String getDataDescription(int[] aCircuitData, int aCircuitDataIndex) {
     switch (aCircuitDataIndex) {
       case 0:
-        return "Delay";
+        return StatCollector.translateToLocalFormatted("gt.circuit.data.delay");
       case 1:
-        return "Pulses";
+        return StatCollector.translateToLocalFormatted("gt.circuit.data.pulses");
       case 2:
-        return "Length";
+        return StatCollector.translateToLocalFormatted("gt.circuit.data.length");
       case 3:
-        return aCircuitData[aCircuitDataIndex] == 1 ? "RS => ON" : "RS => OFF";
+        return aCircuitData[aCircuitDataIndex] == 1 ? StatCollector.translateToLocalFormatted("gt.circuit.data.rs_on") : StatCollector.translateToLocalFormatted("gt.circuit.data.rs_off");
       case 4:
-        return "Time";
+        return StatCollector.translateToLocalFormatted("gt.circuit.data.time");
     }
     return "";
   }

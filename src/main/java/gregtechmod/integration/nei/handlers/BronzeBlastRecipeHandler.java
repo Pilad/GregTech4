@@ -9,7 +9,6 @@ import gregtechmod.common.recipe.RecipeMaps;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 import org.apache.commons.lang3.tuple.Pair;
@@ -84,7 +83,7 @@ public class BronzeBlastRecipeHandler extends BlastRecipeHandler {
     drawText(
         30,
         90,
-        I18n.format("nei.extras.time", GT_Utility.parseNumberToString(time * 1.0D / 20.0D)),
+        StatCollector.translateToLocalFormatted("nei.extras.time", GT_Utility.parseNumberToString(time * 1.0D / 20.0D)),
         0xFF000000,
         false);
   }

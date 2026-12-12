@@ -2,8 +2,8 @@ package gregtechmod.api.gui;
 
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.util.StatCollector;
 
 /**
  * NEVER INCLUDE THIS FILE IN YOUR MOD!!!
@@ -44,7 +44,7 @@ public class GT_GUIContainer_BasicMachine extends GT_GUIContainerMetaTile_Machin
 
   @Override
   protected void drawGuiContainerForegroundLayer(int par1, int par2) {
-    fontRenderer.drawString(I18n.format("metatileentity." + mName), 8, 4, 4210752);
+    fontRenderer.drawString(StatCollector.translateToLocalFormatted("metatileentity." + mName), 8, 4, 4210752);
   }
 
   @Override

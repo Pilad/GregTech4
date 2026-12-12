@@ -10,7 +10,6 @@ import gregtechmod.api.util.GT_Utility;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.block.Block;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -19,6 +18,7 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.IFluidBlock;
+import net.minecraft.util.StatCollector;
 
 public class GT_HardHammer_Item extends GT_Tool_Item {
   public GT_HardHammer_Item(String aUnlocalized, int aMaxDamage, int aEntityDamage) {
@@ -51,10 +51,10 @@ public class GT_HardHammer_Item extends GT_Tool_Item {
   @SuppressWarnings({"rawtypes", "unchecked"})
   public void addAdditionalToolTips(List aList, ItemStack aStack) {
     super.addAdditionalToolTips(aList, aStack);
-    aList.add(I18n.format("item.GT_Hammer.tooltip_1"));
-    aList.add(I18n.format("item.GT_Hammer.tooltip_2"));
-    aList.add(I18n.format("item.GT_Hammer.tooltip_3"));
-    aList.add(I18n.format("item.GT_Hammer.tooltip_4"));
+    aList.add(StatCollector.translateToLocalFormatted("item.GT_Hammer.tooltip_1"));
+    aList.add(StatCollector.translateToLocalFormatted("item.GT_Hammer.tooltip_2"));
+    aList.add(StatCollector.translateToLocalFormatted("item.GT_Hammer.tooltip_3"));
+    aList.add(StatCollector.translateToLocalFormatted("item.GT_Hammer.tooltip_4"));
   }
 
   @Override

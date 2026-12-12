@@ -9,12 +9,12 @@ import gregtechmod.api.util.GT_OreDictUnificator;
 import java.util.Arrays;
 import java.util.List;
 import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.StatCollector;
 
 public class GT_MetaItem_Abstract extends Item {
   protected static final short MAXIMUM_META_IDS = 512;
@@ -66,7 +66,7 @@ public class GT_MetaItem_Abstract extends Item {
               ? tooltip
               : String.format("%s.%s.tooltip", getUnlocalizedName(), aStack.getItemDamage());
       if (!tooltip.isEmpty()) {
-        aList.add(I18n.format(tooltip));
+        aList.add(StatCollector.translateToLocalFormatted(tooltip));
       }
     }
   }

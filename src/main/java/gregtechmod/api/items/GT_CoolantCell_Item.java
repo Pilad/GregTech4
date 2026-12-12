@@ -4,9 +4,9 @@ import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IHeatComponent;
 import gregtechmod.api.util.GT_ItemStackUtil;
 import java.util.List;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.StatCollector;
 
 public class GT_CoolantCell_Item extends GT_Generic_Item implements IHeatComponent {
   protected int heatStorage;
@@ -46,10 +46,10 @@ public class GT_CoolantCell_Item extends GT_Generic_Item implements IHeatCompone
     super.addAdditionalToolTips(aList, aStack);
     int heat = getHeatOfStack(aStack);
     if (heat > 0) {
-      aList.add(I18n.format("ic2.reactoritem.heatwarning.line1"));
-      aList.add(I18n.format("ic2.reactoritem.heatwarning.line2"));
+      aList.add(StatCollector.translateToLocalFormatted("ic2.reactoritem.heatwarning.line1"));
+      aList.add(StatCollector.translateToLocalFormatted("ic2.reactoritem.heatwarning.line2"));
     }
-    aList.add(I18n.format("item.coolant.stored.tooltip", heat));
+    aList.add(StatCollector.translateToLocalFormatted("item.coolant.stored.tooltip", heat));
   }
 
   protected static int getHeatOfStack(ItemStack aStack) {

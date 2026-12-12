@@ -26,12 +26,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.fluids.FluidStack;
 import org.apache.commons.lang3.tuple.Pair;
 import org.lwjgl.opengl.GL11;
+import net.minecraft.util.StatCollector;
 
 public abstract class GT_RecipeHandler extends TemplateRecipeHandler {
 
@@ -184,7 +184,7 @@ public abstract class GT_RecipeHandler extends TemplateRecipeHandler {
         currenttip.add(fluid.fluid.getLocalizedName());
         currenttip.add(
             EnumChatFormatting.GRAY.toString()
-                + I18n.format(
+                + StatCollector.translateToLocalFormatted(
                     "metatileentity.fluid.amount",
                     GT_Utility.parseNumberToString(fluid.fluid.amount)));
       }
@@ -195,7 +195,7 @@ public abstract class GT_RecipeHandler extends TemplateRecipeHandler {
         currenttip.add(fluid.fluid.getLocalizedName());
         currenttip.add(
             EnumChatFormatting.GRAY.toString()
-                + I18n.format(
+                + StatCollector.translateToLocalFormatted(
                     "metatileentity.fluid.amount",
                     GT_Utility.parseNumberToString(fluid.fluid.amount)));
       }
@@ -213,10 +213,10 @@ public abstract class GT_RecipeHandler extends TemplateRecipeHandler {
       if (GT_ItemStackUtil.isStackValid(stack)) {
         Integer stackInt = GT_ItemStackUtil.stackToInt(stack);
         if (recipe.nonConsumables.contains(stackInt)) {
-          currenttip.add(I18n.format("item.non_consumable.tooltip"));
+          currenttip.add(StatCollector.translateToLocalFormatted("item.non_consumable.tooltip"));
         } else if ((stackInt = recipe.chanced.get(stackInt)) != null) {
           currenttip.add(
-              I18n.format("item.chanced.tooltip", GT_Utility.parseChanceString(stackInt)));
+              StatCollector.translateToLocalFormatted("item.chanced.tooltip", GT_Utility.parseChanceString(stackInt)));
         }
       } else {
         Point mouse = GuiDraw.getMousePosition();

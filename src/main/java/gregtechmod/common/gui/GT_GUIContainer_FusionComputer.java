@@ -4,8 +4,8 @@ import gregtechmod.api.GregTech_API;
 import gregtechmod.api.gui.GT_GUIContainerMetaTile_Machine;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.common.containers.GT_Container_FusionComputer;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.util.StatCollector;
 
 public class GT_GUIContainer_FusionComputer extends GT_GUIContainerMetaTile_Machine {
 
@@ -22,7 +22,7 @@ public class GT_GUIContainer_FusionComputer extends GT_GUIContainerMetaTile_Mach
       GT_Container_FusionComputer m = (GT_Container_FusionComputer) mContainer;
       if (m.mDisplayErrorCode.get() > 0)
         fontRenderer.drawString(
-            I18n.format("metatileentity.status.malfunction.6"), 7, 100, 0xF00000);
+            StatCollector.translateToLocalFormatted("metatileentity.status.malfunction.6"), 7, 100, 0xF00000);
     }
   }
 

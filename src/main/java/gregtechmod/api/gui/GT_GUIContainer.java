@@ -10,12 +10,12 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.inventory.Container;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.FluidStack;
 import org.lwjgl.opengl.GL11;
+import net.minecraft.util.StatCollector;
 
 /**
  * NEVER INCLUDE THIS FILE IN YOUR MOD!!!
@@ -49,23 +49,23 @@ public class GT_GUIContainer extends GuiContainer {
               tooltipData.add(fluid.getLocalizedName());
               tooltipData.add(
                   EnumChatFormatting.GRAY
-                      + I18n.format(
+                      + StatCollector.translateToLocalFormatted(
                           "metatileentity.fluid.amount",
                           GT_Utility.parseNumberToString(fluid.amount)));
             } else {
-              tooltipData.add(I18n.format("metatileentity.fluid.empty"));
+              tooltipData.add(StatCollector.translateToLocalFormatted("metatileentity.fluid.empty"));
             }
 
             if (slot.canFill)
               tooltipData.add(
                   EnumChatFormatting.GRAY.toString()
                       + EnumChatFormatting.ITALIC.toString()
-                      + I18n.format("metatileentity.fluid.fill"));
+                      + StatCollector.translateToLocalFormatted("metatileentity.fluid.fill"));
             if (slot.canDrain)
               tooltipData.add(
                   EnumChatFormatting.GRAY.toString()
                       + EnumChatFormatting.ITALIC.toString()
-                      + I18n.format("metatileentity.fluid.drain"));
+                      + StatCollector.translateToLocalFormatted("metatileentity.fluid.drain"));
 
             this.func_146283_a(tooltipData, posX, posY);
           }

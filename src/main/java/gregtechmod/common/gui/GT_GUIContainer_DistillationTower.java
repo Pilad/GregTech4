@@ -4,8 +4,8 @@ import gregtechmod.api.GregTech_API;
 import gregtechmod.api.gui.GT_GUIContainerMetaTile_Machine;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.common.containers.GT_Container_DistillationTower;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.util.StatCollector;
 
 public class GT_GUIContainer_DistillationTower extends GT_GUIContainerMetaTile_Machine {
 
@@ -19,13 +19,13 @@ public class GT_GUIContainer_DistillationTower extends GT_GUIContainerMetaTile_M
   @Override
   protected void drawGuiContainerForegroundLayer(int par1, int par2) {
     fontRenderer.drawSplitString(
-        I18n.format("metatileentity.GT_DistillationTower.name"), 116, 4, 60, 4210752);
+        StatCollector.translateToLocalFormatted("metatileentity.GT_DistillationTower.name"), 116, 4, 60, 4210752);
     if (!((GT_Container_DistillationTower) mContainer).mMachine.get())
       fontRenderer.drawSplitString(
-          I18n.format("metatileentity.status.multiblock.incomplete"), 116, 30, 60, 0xF00000);
+          StatCollector.translateToLocalFormatted("metatileentity.status.multiblock.incomplete"), 116, 30, 60, 0xF00000);
     if (((mContainer).mDisplayErrorCode.get() & 1) != 0)
       fontRenderer.drawSplitString(
-          I18n.format("metatileentity.NOT_ENOUGH_ENERGY"), 116, 48, 60, 4210752);
+          StatCollector.translateToLocalFormatted("metatileentity.NOT_ENOUGH_ENERGY"), 116, 48, 60, 4210752);
   }
 
   @Override

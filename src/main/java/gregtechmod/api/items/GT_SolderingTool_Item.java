@@ -3,10 +3,10 @@ package gregtechmod.api.items;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.enums.GT_ToolDictNames;
 import java.util.List;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
+import net.minecraft.util.StatCollector;
 
 public class GT_SolderingTool_Item extends GT_Tool_Item {
   public GT_SolderingTool_Item(
@@ -30,8 +30,8 @@ public class GT_SolderingTool_Item extends GT_Tool_Item {
   @Override
   @SuppressWarnings({"rawtypes", "unchecked"})
   public void addAdditionalToolTips(List aList, ItemStack aStack) {
-    aList.add(I18n.format("item.Soldering_Iron.tooltip_1"));
-    aList.add(I18n.format("item.Soldering_Iron.tooltip_2"));
+    aList.add(StatCollector.translateToLocalFormatted("item.Soldering_Iron.tooltip_1"));
+    aList.add(StatCollector.translateToLocalFormatted("item.Soldering_Iron.tooltip_2"));
   }
 
   @Override

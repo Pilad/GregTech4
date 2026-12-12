@@ -12,7 +12,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 import org.apache.commons.lang3.tuple.Pair;
@@ -112,7 +111,7 @@ public class GeneratorHandler extends GT_RecipeHandler {
     drawText(
         30,
         80,
-        I18n.format(
+        StatCollector.translateToLocalFormatted(
             "nei.extras.eu_total", GT_Utility.parseNumberToString(rec.mDuration * rec.mEUt)),
         0xFF000000,
         false);

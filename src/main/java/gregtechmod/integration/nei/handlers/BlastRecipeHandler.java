@@ -11,7 +11,6 @@ import gregtechmod.integration.nei.GT_RecipeHandler;
 import java.awt.Rectangle;
 import java.util.ArrayList;
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 import org.apache.commons.lang3.tuple.Pair;
@@ -93,7 +92,7 @@ public class BlastRecipeHandler extends GT_RecipeHandler {
     drawText(
         30,
         80,
-        I18n.format(
+        StatCollector.translateToLocalFormatted(
             "nei.extras.eu_total",
             GT_Utility.parseNumberToString(time * ((CachedBlastRecipe) arecipes.get(recipe)).mEUt)),
         0xFF000000,
@@ -101,13 +100,13 @@ public class BlastRecipeHandler extends GT_RecipeHandler {
     drawText(
         30,
         90,
-        I18n.format("nei.extras.time", GT_Utility.parseNumberToString(time * 1.0D / 20.0D)),
+        StatCollector.translateToLocalFormatted("nei.extras.time", GT_Utility.parseNumberToString(time * 1.0D / 20.0D)),
         0xFF000000,
         false);
     drawText(
         30,
         100,
-        I18n.format(
+        StatCollector.translateToLocalFormatted(
             "nei.extras.eut",
             GT_Utility.parseNumberToString(((CachedBlastRecipe) arecipes.get(recipe)).mEUt)),
         0xFF000000,
@@ -115,7 +114,7 @@ public class BlastRecipeHandler extends GT_RecipeHandler {
     drawText(
         30,
         110,
-        I18n.format(
+        StatCollector.translateToLocalFormatted(
             "nei.blast_furnance.info",
             GT_Utility.parseNumberToString(((CachedBlastRecipe) arecipes.get(recipe)).minTemp)),
         0xFF000000,

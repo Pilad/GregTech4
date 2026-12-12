@@ -2,6 +2,7 @@ package gregtechmod.common.redstonecircuits;
 
 import gregtechmod.api.interfaces.IRedstoneCircuitBlock;
 import gregtechmod.api.util.GT_CircuitryBehavior;
+import net.minecraft.util.StatCollector;
 
 public class GT_Circuit_CombinationLock extends GT_CircuitryBehavior {
 
@@ -60,17 +61,17 @@ public class GT_Circuit_CombinationLock extends GT_CircuitryBehavior {
 
   @Override
   public String getName() {
-    return "Combination Lock";
+    return StatCollector.translateToLocalFormatted("gt.circuit.combinationlock.name");
   }
 
   @Override
   public String getDescription() {
-    return "Checks Combinations";
+    return StatCollector.translateToLocalFormatted("gt.circuit.combinationlock.description");
   }
 
   @Override
   public String getDataDescription(int[] aCircuitData, int aCircuitDataIndex) {
-    return "Power " + aCircuitDataIndex;
+    return StatCollector.translateToLocalFormatted("gt.circuit.data.power", aCircuitDataIndex);
   }
 
   @Override

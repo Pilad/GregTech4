@@ -10,7 +10,6 @@ import gregtechmod.api.util.GT_ReflectionUtil;
 import gregtechmod.api.util.GT_SoundUtil;
 import java.util.List;
 import net.minecraft.block.Block;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
@@ -20,6 +19,7 @@ import net.minecraft.util.ChatComponentTranslation;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraft.util.StatCollector;
 
 public class GT_Spray_Foam_Item extends GT_Tool_Item {
   public GT_Spray_Foam_Item(String aUnlocalized, int aMaxDamage, int aEntityDamage) {
@@ -63,13 +63,13 @@ public class GT_Spray_Foam_Item extends GT_Tool_Item {
     super.addAdditionalToolTips(aList, aStack);
     switch (getMode(aStack)) {
       case 0:
-        aList.add(I18n.format("item.GT_Spray_Foam.mode_1"));
+        aList.add(StatCollector.translateToLocalFormatted("item.GT_Spray_Foam.mode_1"));
         break;
       case 1:
-        aList.add(I18n.format("item.GT_Spray_Foam.mode_2"));
+        aList.add(StatCollector.translateToLocalFormatted("item.GT_Spray_Foam.mode_2"));
         break;
       case 2:
-        aList.add(I18n.format("item.GT_Spray_Foam.mode_3"));
+        aList.add(StatCollector.translateToLocalFormatted("item.GT_Spray_Foam.mode_3"));
         break;
     }
   }

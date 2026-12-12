@@ -9,12 +9,12 @@ import gregtechmod.api.util.GT_OreDictUnificator;
 import gregtechmod.api.util.GT_Utility;
 import java.util.List;
 import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
+import net.minecraft.util.StatCollector;
 
 /**
  * Extended by most Items, also used as a fallback Item, to prevent the accidental deletion when
@@ -70,9 +70,9 @@ public class GT_Generic_Item extends Item {
       boolean advanced) {
     if (getMaxDamage() > 0 && !getHasSubtypes() && advanced)
       aList.add((aStack.getMaxDamage() - getDamage(aStack)) + " / " + aStack.getMaxDamage());
-    if (GT_Utility.isStringValid(mTooltip)) aList.add(I18n.format(mTooltip));
+    if (GT_Utility.isStringValid(mTooltip)) aList.add(StatCollector.translateToLocalFormatted(mTooltip));
     if (GT_ModHandler.isElectricItem(aStack))
-      aList.add(I18n.format("item.electric.tier.tooltip", getTier(aStack)));
+      aList.add(StatCollector.translateToLocalFormatted("item.electric.tier.tooltip", getTier(aStack)));
     addAdditionalToolTips(aList, aStack);
   }
 

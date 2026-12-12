@@ -21,9 +21,11 @@ public class GT_GUIContainer_DieselGenerator extends GT_GUIContainerMetaTile_Mac
   protected void drawGuiContainerForegroundLayer(int par1, int par2) {
     fontRenderer.drawString(
         StatCollector.translateToLocal("container.inventory"), 8, ySize - 96 + 2, 4210752);
-    fontRenderer.drawString("Diesel Generator", 8, 6, 4210752);
+    fontRenderer.drawString(
+        StatCollector.translateToLocal("metatileentity.GT_DieselGenerator.name"), 8, 6, 4210752);
     if (mContainer != null) {
-      fontRenderer.drawString("Liquid Amount", 10, 20, 16448255);
+      fontRenderer.drawString(
+          StatCollector.translateToLocal("gt.gui.liquid_amount"), 10, 20, 16448255);
       fontRenderer.drawString(
           GT_Utility.parseNumberToString(((GT_Container_BasicTank) mContainer).mContent.get()),
           10,

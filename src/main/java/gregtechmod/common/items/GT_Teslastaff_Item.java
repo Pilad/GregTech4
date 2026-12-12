@@ -9,7 +9,6 @@ import ic2.api.item.IElectricItem;
 import java.util.Collections;
 import java.util.List;
 import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -17,6 +16,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemTool;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.StatCollector;
 
 public class GT_Teslastaff_Item extends ItemTool implements IElectricItem {
   public int mCharge, mTransfer, mTier;
@@ -47,7 +47,7 @@ public class GT_Teslastaff_Item extends ItemTool implements IElectricItem {
       EntityPlayer aPlayer,
       @SuppressWarnings("rawtypes") List aList,
       boolean aF3_H) {
-    aList.add(I18n.format("item.GT_Teslastaff.tooltip"));
+    aList.add(StatCollector.translateToLocalFormatted("item.GT_Teslastaff.tooltip"));
   }
 
   @Override

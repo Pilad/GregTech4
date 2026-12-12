@@ -7,13 +7,13 @@ import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_SoundUtil;
 import java.util.List;
 import net.minecraft.block.Block;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraft.util.StatCollector;
 
 public class GT_Spray_Color_Item extends GT_Tool_Item {
   public byte mColorMeta = 0;
@@ -32,12 +32,12 @@ public class GT_Spray_Color_Item extends GT_Tool_Item {
   @SuppressWarnings({"rawtypes", "unchecked"})
   public void addAdditionalToolTips(List aList, ItemStack aStack) {
     aList.add(
-        I18n.format(
+        StatCollector.translateToLocalFormatted(
             "item.GT_Spray_Color_Item.tooltip_3",
             getMaxDamage(),
             Dyes.get(mColorMeta).mName.toLowerCase()));
     aList.add(
-        I18n.format(
+        StatCollector.translateToLocalFormatted(
             "item.GT_Spray_Color_Item.tooltip_2",
             getMaxDamage() / getDamagePerContainerItemCraft()));
   }

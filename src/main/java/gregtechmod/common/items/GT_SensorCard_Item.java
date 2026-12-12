@@ -18,7 +18,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.UUID;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -32,6 +31,7 @@ import shedar.mods.ic2.nuclearcontrol.api.IPanelDataSource;
 import shedar.mods.ic2.nuclearcontrol.api.IRemoteSensor;
 import shedar.mods.ic2.nuclearcontrol.api.PanelSetting;
 import shedar.mods.ic2.nuclearcontrol.api.PanelString;
+import net.minecraft.util.StatCollector;
 
 public class GT_SensorCard_Item extends GT_Generic_Item implements IRemoteSensor, IPanelDataSource {
 
@@ -58,11 +58,11 @@ public class GT_SensorCard_Item extends GT_Generic_Item implements IRemoteSensor
     super.addAdditionalToolTips(aList, aStack);
     ChunkCoordinates target = getCoordinates(aStack);
     if (target == null) {
-      aList.add(I18n.format("item.GT_SensorCard_Item.tooltip.info.missing"));
+      aList.add(StatCollector.translateToLocalFormatted("item.GT_SensorCard_Item.tooltip.info.missing"));
     } else {
-      aList.add(I18n.format("item.GT_SensorCard_Item.tooltip.info.1"));
+      aList.add(StatCollector.translateToLocalFormatted("item.GT_SensorCard_Item.tooltip.info.1"));
       aList.add(
-          I18n.format(
+          StatCollector.translateToLocalFormatted(
               "item.GT_SensorCard_Item.tooltip.info.2", target.posX, target.posY, target.posZ));
     }
   }
@@ -147,7 +147,7 @@ public class GT_SensorCard_Item extends GT_Generic_Item implements IRemoteSensor
           } else if (value.isJsonPrimitive()) {
             JsonPrimitive val = value.getAsJsonPrimitive();
             if (val.isString()) {
-              format.add(I18n.format(val.getAsString()));
+              format.add(StatCollector.translateToLocalFormatted(val.getAsString()));
             } else if (val.isNumber()) {
               format.add(new DecimalFormat("#.##").format(val.getAsNumber()));
             }
@@ -155,7 +155,7 @@ public class GT_SensorCard_Item extends GT_Generic_Item implements IRemoteSensor
         }
 
         if (showLabels) {
-          str.textLeft = I18n.format(entry.getKey(), format.toArray());
+          str.textLeft = StatCollector.translateToLocalFormatted(entry.getKey(), format.toArray());
         } else {
           str.textLeft = "";
           format.forEach(val -> str.textLeft += " " + val.toString());

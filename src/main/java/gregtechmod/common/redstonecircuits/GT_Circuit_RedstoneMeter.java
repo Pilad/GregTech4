@@ -2,6 +2,7 @@ package gregtechmod.common.redstonecircuits;
 
 import gregtechmod.api.interfaces.IRedstoneCircuitBlock;
 import gregtechmod.api.util.GT_CircuitryBehavior;
+import net.minecraft.util.StatCollector;
 
 public class GT_Circuit_RedstoneMeter extends GT_CircuitryBehavior {
   public GT_Circuit_RedstoneMeter(int aIndex) {
@@ -41,25 +42,25 @@ public class GT_Circuit_RedstoneMeter extends GT_CircuitryBehavior {
 
   @Override
   public String getName() {
-    return "Redstone Meter";
+    return StatCollector.translateToLocalFormatted("gt.circuit.redstonemeter.name");
   }
 
   @Override
   public String getDescription() {
-    return "Checks Boundaries";
+    return StatCollector.translateToLocalFormatted("gt.circuit.redstonemeter.description");
   }
 
   @Override
   public String getDataDescription(int[] aCircuitData, int aCircuitDataIndex) {
     switch (aCircuitDataIndex) {
       case 0:
-        return "Lower";
+        return StatCollector.translateToLocalFormatted("gt.circuit.data.lower");
       case 1:
-        return "Upper";
+        return StatCollector.translateToLocalFormatted("gt.circuit.data.upper");
       case 2:
-        return "Invert:";
+        return StatCollector.translateToLocalFormatted("gt.circuit.data.invert_colon");
       case 3:
-        return "RS Out:";
+        return StatCollector.translateToLocalFormatted("gt.circuit.data.rs_out_colon");
     }
     return "";
   }

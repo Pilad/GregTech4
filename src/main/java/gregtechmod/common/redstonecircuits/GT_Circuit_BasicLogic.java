@@ -2,6 +2,7 @@ package gregtechmod.common.redstonecircuits;
 
 import gregtechmod.api.interfaces.IRedstoneCircuitBlock;
 import gregtechmod.api.util.GT_CircuitryBehavior;
+import net.minecraft.util.StatCollector;
 
 public class GT_Circuit_BasicLogic extends GT_CircuitryBehavior {
 
@@ -68,12 +69,12 @@ public class GT_Circuit_BasicLogic extends GT_CircuitryBehavior {
 
   @Override
   public String getName() {
-    return "Basic Logic";
+    return StatCollector.translateToLocalFormatted("gt.circuit.basiclogic.name");
   }
 
   @Override
   public String getDescription() {
-    return "Regular Logic Gates";
+    return StatCollector.translateToLocalFormatted("gt.circuit.basiclogic.description");
   }
 
   @Override
@@ -81,33 +82,33 @@ public class GT_Circuit_BasicLogic extends GT_CircuitryBehavior {
     if (aCircuitDataIndex == 0) {
       switch (aCircuitData[0]) {
         case 0:
-          return "OR";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.or");
         case 1:
-          return "NOR";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.nor");
         case 2:
-          return "XOR";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.xor");
         case 3:
-          return "XNOR";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.xnor");
         case 4:
-          return "AND";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.and");
         case 5:
-          return "NAND";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.nand");
         case 6:
-          return "INVERT";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.invert");
         case 7:
-          return "BIT_OR";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.bit_or");
         case 8:
-          return "BIT_NOR";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.bit_nor");
         case 9:
-          return "BIT_XOR";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.bit_xor");
         case 10:
-          return "BIT_XNOR";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.bit_xnor");
         case 11:
-          return "BIT_AND";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.bit_and");
         case 12:
-          return "BIT_NAND";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.bit_nand");
         case 13:
-          return "BIT_INVERT";
+          return StatCollector.translateToLocalFormatted("gt.circuit.gate.bit_invert");
       }
     }
     return "";

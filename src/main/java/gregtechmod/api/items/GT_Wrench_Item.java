@@ -8,7 +8,6 @@ import gregtechmod.api.util.GT_Utility;
 import java.util.Arrays;
 import java.util.List;
 import net.minecraft.block.Block;
-import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.player.EntityPlayer;
@@ -17,6 +16,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraft.util.StatCollector;
 
 public class GT_Wrench_Item extends GT_Tool_Item {
 
@@ -56,7 +56,7 @@ public class GT_Wrench_Item extends GT_Tool_Item {
   @Override
   @SuppressWarnings({"rawtypes", "unchecked"})
   public void addAdditionalToolTips(List aList, ItemStack aStack) {
-    aList.add(I18n.format("item.GT_Wrech.tooltip_1"));
+    aList.add(StatCollector.translateToLocalFormatted("item.GT_Wrech.tooltip_1"));
   }
 
   @Override

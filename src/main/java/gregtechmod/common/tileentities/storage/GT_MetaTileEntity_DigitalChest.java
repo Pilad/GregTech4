@@ -5,6 +5,7 @@ import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.util.GT_Config;
 import gregtechmod.api.util.GT_ItemStackUtil;
+import gregtechmod.api.util.GT_LanguageUtil;
 import gregtechmod.api.util.GT_NetworkUtil;
 import gregtechmod.api.util.GT_OreDictUnificator;
 import gregtechmod.api.util.GT_Utility;
@@ -337,7 +338,9 @@ public class GT_MetaTileEntity_DigitalChest extends MetaTileEntity {
   @Override
   public ArrayList<String> getSpecialDebugInfo(
       EntityPlayer aPlayer, int aLogLevel, ArrayList<String> aList) {
-    aList.add("Internal inventory: " + Arrays.asList(mInventory).toString());
+    aList.add(
+        GT_LanguageUtil.tr(
+            "gt.debug.internal_inventory", Arrays.asList(mInventory).toString()));
     return aList;
   }
 
