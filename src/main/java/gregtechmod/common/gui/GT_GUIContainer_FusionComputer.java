@@ -37,5 +37,6 @@ public class GT_GUIContainer_FusionComputer extends GT_GUIContainerMetaTile_Mach
       int tScale = (int) (147 * (mContainer.mEnergy.get() * 1.0D / mContainer.mStorage.get()));
       drawTexturedModalRect(x + 5, y + 156, 0, 251, tScale, 5);
     }
+    drawPowerButtonBig(x, y, 154, 22);
   }
 }

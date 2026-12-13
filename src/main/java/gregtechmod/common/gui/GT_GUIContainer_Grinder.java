@@ -54,5 +54,6 @@ public class GT_GUIContainer_Grinder extends GT_GUIContainerMetaTile_Machine {
       if (tScale > 0)
         drawTexturedModalRect(x + 33, y + 33 + 18 - tScale, 176, 33 + 18 - tScale, 18, tScale);
     }
+    drawPowerButton(x, y, 156, 4);
   }
 }

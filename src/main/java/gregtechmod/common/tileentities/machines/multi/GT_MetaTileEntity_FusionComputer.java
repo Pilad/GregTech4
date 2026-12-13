@@ -11,6 +11,7 @@ import gregtechmod.api.recipe.RecipeLogic;
 import gregtechmod.api.util.GT_FluidUtil;
 import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.api.util.GT_Log;
+import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.api.util.InfoBuilder;
 import gregtechmod.api.util.InventoryHandler;
@@ -76,6 +77,11 @@ public class GT_MetaTileEntity_FusionComputer extends MetaTileEntity implements 
   @Override
   public int getInvSize() {
     return 1;
+  }
+
+  @Override
+  public boolean isStructComplete() {
+    return structComplete;
   }
 
   @Override
@@ -283,6 +289,20 @@ public class GT_MetaTileEntity_FusionComputer extends MetaTileEntity implements 
   @Override
   public String getDescription() {
     return "metatileentity.GT_Fusion_Computer.tooltip";
+  }
+
+  @Override
+  public List<String> getMultiblockTooltipInfo() {
+    return new GT_MultiblockTooltipBuilder()
+        .beginStructure(15, 15, 15)
+        .addController("gt.mbtt.pos.back")
+        .addPart(
+            80,
+            GT_MultiblockTooltipBuilder.name(
+                "tile.BlockMetaID_Block.Advanced_Machine_Casing.name"))
+        .addPart(32, GT_MultiblockTooltipBuilder.name("tile.BlockMetaID_Block.Fusioncoil.name"))
+        .addNote("gt.mbtt.fc.parts")
+        .build();
   }
 
   @Override

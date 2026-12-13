@@ -6,6 +6,7 @@ import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BaseMultiFluidWorkable;
 import gregtechmod.api.util.GT_FluidUtil;
 import gregtechmod.api.util.GT_ModHandler;
+import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.ListAdapter;
 import gregtechmod.common.recipe.RecipeMaps;
 import java.util.List;
@@ -83,6 +84,23 @@ public class GT_MetaTileEntity_Sawmill extends BaseMultiFluidWorkable {
   @Override
   public String getDescription() {
     return "metatileentity.GT_Sawmill.tooltip";
+  }
+
+  @Override
+  public List<String> getMultiblockTooltipInfo() {
+    return new GT_MultiblockTooltipBuilder()
+        .beginStructure(3, 3, 1)
+        .addController("gt.mbtt.pos.top_center")
+        .addPart(
+            1,
+            GT_MultiblockTooltipBuilder.name(
+                "tile.BlockMetaID_Block.Reinforced_Machine_Casing.name"))
+        .addPart(
+            8,
+            GT_MultiblockTooltipBuilder.name(
+                "tile.BlockMetaID_Block.Standard_Machine_Casing.name"))
+        .addNote("gt.mbtt.fluid.containers")
+        .build();
   }
 
   @Override

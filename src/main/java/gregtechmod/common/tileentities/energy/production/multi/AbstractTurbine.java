@@ -15,6 +15,7 @@ import gregtechmod.api.recipe.Recipe;
 import gregtechmod.api.recipe.RecipeMap;
 import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.api.util.GT_ModHandler;
+import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.api.util.InfoBuilder;
 import gregtechmod.api.util.ItemStackKey;
@@ -313,6 +314,40 @@ public abstract class AbstractTurbine extends MTEWorkableMultiblock {
   @Override
   public final boolean explodesOnComponentBreak(ItemStack aStack) {
     return true;
+  }
+
+  @Override
+  public List<String> getMultiblockTooltipInfo() {
+    String hullKey;
+    switch (getHull().getValue()) {
+      case 14:
+        hullKey = "tile.BlockMetaID_Block.Reinforced_Machine_Casing.name";
+        break;
+      case 15:
+        hullKey = "tile.BlockMetaID_Block.Advanced_Machine_Casing.name";
+        break;
+      default:
+        hullKey = "tile.BlockMetaID_Block.Standard_Machine_Casing.name";
+    }
+
+    GT_MultiblockTooltipBuilder builder =
+        new GT_MultiblockTooltipBuilder()
+            .beginStructure(4, 3, 3)
+            .addController("gt.mbtt.pos.front")
+            .addPart(24, GT_MultiblockTooltipBuilder.name(hullKey))
+            .addPart(
+                1, GT_MultiblockTooltipBuilder.name("metatileentity.GT_Dynamo_Hatch.name"))
+            .addPart(
+                1,
+                GT_MultiblockTooltipBuilder.name("metatileentity.GT_Maintenance_Hatch.name"));
+    if (NEED_AN_MUFFLER)
+      builder.addPart(
+          1, GT_MultiblockTooltipBuilder.name("metatileentity.GT_Muffler_Hatch.name"));
+    return builder
+        .addNote("gt.mbtt.turbine.hatches")
+        .addNote("gt.mbtt.tools.all")
+        .addNote("gt.mbtt.turbine.rotor")
+        .build();
   }
 
   public interface ITurbineMeta {

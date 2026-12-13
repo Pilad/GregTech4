@@ -74,5 +74,6 @@ public class GT_GUIContainer_MultiMachine extends GT_GUIContainerMetaTile_Machin
     int x = (width - xSize) / 2;
     int y = (height - ySize) / 2;
     drawTexturedModalRect(x, y, 0, 0, xSize, ySize);
+    drawPowerButtonBig(x, y, 152, 25);
   }
 }

@@ -47,5 +47,6 @@ public class GT_GUIContainer_DistillationTower extends GT_GUIContainerMetaTile_M
                           / (cont.mMaxProgressTime.get() < 1 ? 1 : cont.mMaxProgressTime.get())));
       drawTexturedModalRect(x + 80, y + 76 - tScale, 176, 76 - tScale, 16, tScale);
     }
+    drawPowerButton(x, y, 156, 4);
   }
 }

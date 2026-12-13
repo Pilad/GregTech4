@@ -6,6 +6,7 @@ import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BaseMultiWorkable;
 import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.api.util.GT_ModHandler;
+import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.api.util.ListAdapter;
 import gregtechmod.common.recipe.RecipeMaps;
@@ -97,6 +98,23 @@ public class GT_MetaTileEntity_DistillationTower extends BaseMultiWorkable {
   @Override
   public String getDescription() {
     return "metatileentity.GT_DistillationTower.tooltip";
+  }
+
+  @Override
+  public List<String> getMultiblockTooltipInfo() {
+    return new GT_MultiblockTooltipBuilder()
+        .beginStructure(3, 3, 5)
+        .addController("gt.mbtt.pos.bottom_front")
+        .addPart(
+            26,
+            GT_MultiblockTooltipBuilder.name(
+                "tile.BlockMetaID_Block.Standard_Machine_Casing.name"))
+        .addPart(
+            16,
+            GT_MultiblockTooltipBuilder.name(
+                "tile.BlockMetaID_Block.Advanced_Machine_Casing.name"))
+        .addNote("gt.mbtt.dt.air", 3)
+        .build();
   }
 
   @Override

@@ -17,6 +17,7 @@ import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_Hatch_Mu
 import gregtechmod.api.metatileentity.implementations.MTEWorkableMultiblock;
 import gregtechmod.api.recipe.Recipe;
 import gregtechmod.api.recipe.RecipeMap;
+import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.api.util.InfoBuilder;
 import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
@@ -178,6 +179,29 @@ public class GT_MetaTileEntity_Multi_DieselEngine extends MTEWorkableMultiblock 
 	@Override
 	public String getDescription() {
 		return "metatileentity.GT_Multi_DieselEngine.tooltip";
+	}
+
+	@Override
+	public List<String> getMultiblockTooltipInfo() {
+		return new GT_MultiblockTooltipBuilder()
+				.beginStructure(4, 3, 3)
+				.addController("gt.mbtt.pos.front")
+				.addPart(
+						24,
+						GT_MultiblockTooltipBuilder.name(
+								"tile.BlockMetaID_Block.Reinforced_Machine_Casing.name"))
+				.addPart(
+						1,
+						GT_MultiblockTooltipBuilder.name("metatileentity.GT_Dynamo_Hatch.name"))
+				.addPart(
+						1,
+						GT_MultiblockTooltipBuilder.name("metatileentity.GT_Muffler_Hatch.name"))
+				.addPart(
+						1,
+						GT_MultiblockTooltipBuilder.name("metatileentity.GT_Maintenance_Hatch.name"))
+				.addNote("gt.mbtt.de.hatches")
+				.addNote("gt.mbtt.tools.all")
+				.build();
 	}
 
 	@Override

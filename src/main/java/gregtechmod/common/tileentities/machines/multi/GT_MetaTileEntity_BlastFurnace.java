@@ -6,9 +6,11 @@ import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BaseMultiWorkable;
 import gregtechmod.api.recipe.RecipeMap;
 import gregtechmod.api.util.GT_ItemStackUtil;
+import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.GT_OreDictUnificator;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.common.recipe.RecipeMaps;
+import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -143,6 +145,17 @@ public class GT_MetaTileEntity_BlastFurnace extends BaseMultiWorkable {
   @Override
   public String getDescription() {
     return "metatileentity.GT_BlastFurnace.tooltip";
+  }
+
+  @Override
+  public List<String> getMultiblockTooltipInfo() {
+    return new GT_MultiblockTooltipBuilder()
+        .beginStructure(3, 3, 4)
+        .addController("gt.mbtt.pos.bottom_front")
+        .addPart(
+            52, GT_MultiblockTooltipBuilder.name("gt.mbtt.casing.machine"), true, true)
+        .addNote("gt.mbtt.core.lava_air", 2)
+        .build();
   }
 
   @Override

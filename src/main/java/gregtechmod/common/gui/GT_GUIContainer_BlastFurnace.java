@@ -58,5 +58,6 @@ public class GT_GUIContainer_BlastFurnace extends GT_GUIContainerMetaTile_Machin
       if (mContainer.mProgressTime.get() > 0)
         drawTexturedModalRect(x + 58, y + 28, 176, 0, tScale, 11);
     }
+    drawPowerButton(x, y, 156, 4);
   }
 }

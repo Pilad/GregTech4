@@ -17,6 +17,7 @@ import gregtechmod.api.recipe.Recipe;
 import gregtechmod.api.recipe.RecipeMap;
 import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.api.util.GT_ModHandler;
+import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.GT_OreDictUnificator;
 import gregtechmod.api.util.InfoBuilder;
 import gregtechmod.common.recipe.RecipeMaps;
@@ -244,6 +245,23 @@ public class GT_MetaTileEntity_Multi_ThermalBoiler extends MTEWorkableMultiblock
   @Override
   public String getDescription() {
     return "metatileentity.GT_Multi_ThermalBoiler.tooltip";
+  }
+
+  @Override
+  public List<String> getMultiblockTooltipInfo() {
+    return new GT_MultiblockTooltipBuilder()
+        .beginStructure(3, 3, 3)
+        .addController("gt.mbtt.pos.front")
+        .addPart(
+            20,
+            GT_MultiblockTooltipBuilder.name(
+                "tile.BlockMetaID_Block.Reinforced_Machine_Casing.name"))
+        .addPart(
+            1,
+            GT_MultiblockTooltipBuilder.name("metatileentity.GT_Maintenance_Hatch.name"))
+        .addNote("gt.mbtt.tb.hatches")
+        .addNote("gt.mbtt.tools.all")
+        .build();
   }
 
   private static class ThermalBoilerLogic extends GeneratorRecipeLogic {

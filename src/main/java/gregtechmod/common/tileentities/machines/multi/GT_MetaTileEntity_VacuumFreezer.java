@@ -4,6 +4,7 @@ import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BaseMultiWorkable;
+import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.ListAdapter;
 import gregtechmod.common.recipe.RecipeMaps;
 import java.util.List;
@@ -90,5 +91,22 @@ public class GT_MetaTileEntity_VacuumFreezer extends BaseMultiWorkable {
   @Override
   public String getDescription() {
     return "metatileentity.GT_VacuumFreezer.tooltip";
+  }
+
+  @Override
+  public List<String> getMultiblockTooltipInfo() {
+    return new GT_MultiblockTooltipBuilder()
+        .beginStructure(3, 3, 3)
+        .addController("gt.mbtt.pos.top_center")
+        .addPart(
+            6,
+            GT_MultiblockTooltipBuilder.name(
+                "tile.BlockMetaID_Block.Advanced_Machine_Casing.name"))
+        .addPart(
+            20,
+            GT_MultiblockTooltipBuilder.name(
+                "tile.BlockMetaID_Block.Reinforced_Machine_Casing.name"))
+        .addNote("gt.mbtt.core.air", 1)
+        .build();
   }
 }

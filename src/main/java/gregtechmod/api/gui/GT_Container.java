@@ -1,9 +1,12 @@
 package gregtechmod.api.gui;
 
+import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.util.GT_FluidUtil;
 import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.api.util.GT_Log;
+import gregtechmod.api.util.GT_NetworkUtil;
+import gregtechmod.api.util.GT_SoundUtil;
 import gregtechmod.common.network.GT_NetworkHandler;
 import gregtechmod.common.network.packet.FluidInventoryPacket;
 import java.util.ArrayList;
@@ -18,6 +21,7 @@ import net.minecraft.inventory.ICrafting;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ChatComponentTranslation;
 import net.minecraftforge.fluids.FluidStack;
 
 /**
@@ -109,6 +113,29 @@ public class GT_Container extends Container {
     if (aSlotIndex >= 0) {
       aSlot = (Slot) inventorySlots.get(aSlotIndex);
 
+      if (aSlot instanceof GT_Slot_PowerButton) {
+        if (mTileEntity.isServerSide()) {
+          if (mTileEntity.isAllowedToWork()) mTileEntity.disableWorking();
+          else mTileEntity.enableWorking();
+          GT_NetworkUtil.sendChatToPlayer(
+              aPlayer,
+              new ChatComponentTranslation(
+                  "metatileentity.status.working",
+                  new ChatComponentTranslation(
+                      mTileEntity.isAllowedToWork()
+                          ? "metatileentity.enabled"
+                          : "metatileentity.disabled")));
+          GT_SoundUtil.sendSoundToPlayers(
+              mTileEntity.getWorld(),
+              GregTech_API.sSoundList.get(101),
+              1.0F,
+              -1,
+              mTileEntity.getXCoord(),
+              mTileEntity.getYCoord(),
+              mTileEntity.getZCoord());
+        }
+        return null;
+      }
       if (aSlot == null || aSlot instanceof GT_Slot_Holo) return null;
       if (aSlot instanceof GT_FluidSlot)
         if (((GT_FluidSlot) aSlot).onClick(aMouseclick, aShifthold, aPlayer)) {

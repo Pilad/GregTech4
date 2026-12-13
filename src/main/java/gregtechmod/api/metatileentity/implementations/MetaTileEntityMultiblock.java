@@ -85,6 +85,11 @@ public abstract class MetaTileEntityMultiblock extends MetaTileEntity {
   }
 
   @Override
+  public boolean isStructComplete() {
+    return structComplete;
+  }
+
+  @Override
   public boolean allowCoverOnSide(byte aSide, int aCoverID) {
     return aSide != getBaseMetaTileEntity().getFrontFacing();
   }

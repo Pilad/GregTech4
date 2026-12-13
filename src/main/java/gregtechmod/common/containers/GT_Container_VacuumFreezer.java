@@ -1,6 +1,7 @@
 package gregtechmod.common.containers;
 
 import gregtechmod.api.gui.GT_Slot_Output;
+import gregtechmod.api.gui.GT_Slot_PowerButton;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Slot;
@@ -15,6 +16,7 @@ public class GT_Container_VacuumFreezer extends MultiblockContainerBase {
   public void addSlots(InventoryPlayer aInventoryPlayer) {
     addSlotToContainer(new Slot(mTileEntity, 0, 34, 25));
     addSlotToContainer(new GT_Slot_Output(mTileEntity, 1, 86, 25));
+    addSlotToContainer(new GT_Slot_PowerButton(mTileEntity, 156, 4));
   }
 
   public int getSlotCount() {

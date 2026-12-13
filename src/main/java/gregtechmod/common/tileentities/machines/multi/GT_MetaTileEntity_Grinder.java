@@ -5,6 +5,7 @@ import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BaseMultiFluidWorkable;
 import gregtechmod.api.util.GT_FluidUtil;
+import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.api.util.ListAdapter;
 import gregtechmod.common.recipe.RecipeMaps;
@@ -94,6 +95,24 @@ public class GT_MetaTileEntity_Grinder extends BaseMultiFluidWorkable {
   @Override
   public String getDescription() {
     return "metatilentity.GT_Grinder.tooltip";
+  }
+
+  @Override
+  public List<String> getMultiblockTooltipInfo() {
+    return new GT_MultiblockTooltipBuilder()
+        .beginStructure(3, 3, 3)
+        .addController("gt.mbtt.pos.front_center")
+        .addPart(
+            8,
+            GT_MultiblockTooltipBuilder.name(
+                "tile.BlockMetaID_Block.Reinforced_Machine_Casing.name"))
+        .addPart(
+            18,
+            GT_MultiblockTooltipBuilder.name(
+                "tile.BlockMetaID_Block.Standard_Machine_Casing.name"))
+        .addNote("gt.mbtt.core.water", 1)
+        .addNote("gt.mbtt.fluid.containers")
+        .build();
   }
 
   @Override

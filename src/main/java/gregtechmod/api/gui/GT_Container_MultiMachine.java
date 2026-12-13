@@ -17,11 +17,17 @@ public class GT_Container_MultiMachine extends GT_ContainerMetaTile_Machine {
 
   @Override
   public void addSlots(InventoryPlayer aInventoryPlayer) {
+    addSlotToContainer(new GT_Slot_PowerButton(mTileEntity, 152, 25));
     addSlotToContainer(new Slot(mTileEntity, 1, 152, 5));
   }
 
   @Override
   public int getSlotCount() {
+    return 1;
+  }
+
+  @Override
+  public int getSlotStartIndex() {
     return 1;
   }
 

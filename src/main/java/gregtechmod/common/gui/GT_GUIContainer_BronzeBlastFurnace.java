@@ -52,5 +52,6 @@ public class GT_GUIContainer_BronzeBlastFurnace extends GT_GUIContainerMetaTile_
                                 : mContainer.mMaxProgressTime.get()))),
             11);
     }
+    drawPowerButton(x, y, 156, 4);
   }
 }

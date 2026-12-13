@@ -6,8 +6,10 @@ import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BaseMultiWorkable;
 import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.api.util.GT_ModHandler;
+import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.GT_SoundUtil;
 import gregtechmod.common.recipe.RecipeMaps;
+import java.util.List;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -102,5 +104,23 @@ public class GT_MetaTileEntity_ImplosionCompressor extends BaseMultiWorkable {
   @Override
   public String getDescription() {
     return "metatileentity.GT_ImplosionCompressor.tooltip";
+  }
+
+  @Override
+  public List<String> getMultiblockTooltipInfo() {
+    return new GT_MultiblockTooltipBuilder()
+        .beginStructure(3, 3, 3)
+        .addController("gt.mbtt.pos.top_center")
+        .addPart(
+            18,
+            GT_MultiblockTooltipBuilder.name(
+                "tile.BlockMetaID_Block.Reinforced_Machine_Casing.name"))
+        .addPart(
+            8,
+            GT_MultiblockTooltipBuilder.name(
+                "tile.BlockMetaID_Block.Standard_Machine_Casing.name"))
+        .addNote("gt.mbtt.core.air", 1)
+        .addNote("gt.mbtt.ic.tnt")
+        .build();
   }
 }

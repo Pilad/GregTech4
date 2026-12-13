@@ -46,5 +46,6 @@ public class GT_GUIContainer_ImplosionCompressor extends GT_GUIContainerMetaTile
                           / (cont.mMaxProgressTime.get() < 1 ? 1 : cont.mMaxProgressTime.get())));
       this.drawTexturedModalRect(x + 58, y + 28, 176, 0, tScale, 11);
     }
+    drawPowerButton(x, y, 156, 4);
   }
 }

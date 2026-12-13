@@ -26,6 +26,8 @@ public class GT_MetaMachine_Item extends ItemBlock {
       mString5 = new String[GregTech_API.MAXIMUM_METATILE_IDS],
       mString6 = new String[GregTech_API.MAXIMUM_METATILE_IDS];
 
+  private String[][] mExtraTooltip = new String[GregTech_API.MAXIMUM_METATILE_IDS][];
+
   public GT_MetaMachine_Item(Block bl) {
     super(bl);
     setMaxDamage(0);
@@ -113,6 +115,10 @@ public class GT_MetaMachine_Item extends ItemBlock {
                         + (tTileEntity.isRFConverterUpgradable() ? "M " : "")
                         + (tTileEntity.isSteamEngineUpgradable() ? "S " : "");
               mString6[tDamage] = "";
+              gregtechmod.api.interfaces.IMetaTileEntity mte = tTileEntity.getMetaTileEntity();
+              if (mte != null)
+                mExtraTooltip[tDamage] =
+                    mte.getMultiblockTooltipInfo().toArray(new String[0]);
             }
           }
         }
@@ -125,6 +131,8 @@ public class GT_MetaMachine_Item extends ItemBlock {
       if (!mString4[tDamage].equals("")) aList.add(mString4[tDamage]);
       if (!mString5[tDamage].equals("")) aList.add(mString5[tDamage]);
       if (!mString6[tDamage].equals("")) aList.add(mString6[tDamage]);
+      if (mExtraTooltip[tDamage] != null)
+        for (String s : mExtraTooltip[tDamage]) aList.add(s);
 
       NBTTagCompound aNBT = aStack.getTagCompound();
 

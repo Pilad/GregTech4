@@ -44,6 +44,10 @@ public class GT_ContainerMetaTile_Machine extends GT_Container {
   public final SyncedField<Integer> mInput = new SyncedField<>("mInput", new Integer(0));
   public final SyncedField<Integer> mDisplayErrorCode =
       new SyncedField<>("mDisplayErrorCode", new Integer(0));
+  public final SyncedField<Boolean> mAllowedToWork =
+      new SyncedField<>("mAllowedToWork", Boolean.FALSE);
+  public final SyncedField<Boolean> mStructComplete =
+      new SyncedField<>("mStructComplete", Boolean.TRUE);
 
   public int mTimer = 0;
 
@@ -60,6 +64,8 @@ public class GT_ContainerMetaTile_Machine extends GT_Container {
     mProgressTime.set(mTileEntity.getProgress());
     mMaxProgressTime.set(mTileEntity.getMaxProgress());
     mActive.set(mTileEntity.isActive());
+    mAllowedToWork.set(mTileEntity.isAllowedToWork());
+    mStructComplete.set(mTileEntity.getMetaTileEntity().isStructComplete());
     mTimer++;
 
     JsonObject json = new JsonObject();
@@ -84,6 +90,8 @@ public class GT_ContainerMetaTile_Machine extends GT_Container {
     mOutput.writeChanges(data, force);
     mInput.writeChanges(data, force);
     mDisplayErrorCode.writeChanges(data, force);
+    mAllowedToWork.writeChanges(data, force);
+    mStructComplete.writeChanges(data, force);
   }
 
   /** Client side method to read changes from data */
@@ -97,6 +105,8 @@ public class GT_ContainerMetaTile_Machine extends GT_Container {
     mOutput.readChanges(data);
     mInput.readChanges(data);
     mDisplayErrorCode.readChanges(data);
+    mAllowedToWork.readChanges(data);
+    mStructComplete.readChanges(data);
   }
 
   @Override

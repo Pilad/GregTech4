@@ -8,7 +8,9 @@ import gregtechmod.api.metatileentity.implementations.BaseMultiWorkable;
 import gregtechmod.api.recipe.RecipeLogic;
 import gregtechmod.api.recipe.RecipeMap;
 import gregtechmod.api.util.GT_ItemStackUtil;
+import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.common.recipe.RecipeMaps;
+import java.util.List;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -256,6 +258,19 @@ public class GT_MetaTileEntity_BronzeBlastFurnace extends BaseMultiWorkable {
   @Override
   public String getDescription() {
     return "metatileentity.GT_BronzeBlastFurnace.tooltip";
+  }
+
+  @Override
+  public List<String> getMultiblockTooltipInfo() {
+    return new GT_MultiblockTooltipBuilder()
+        .beginStructure(3, 3, 4)
+        .addController("gt.mbtt.pos.front_lower")
+        .addPart(
+            50,
+            GT_MultiblockTooltipBuilder.name(
+                "tile.BlockMetaID_Block2.GT_Bronze_Plated_Bricks.name"))
+        .addNote("gt.mbtt.core.lava_air", 3)
+        .build();
   }
 
   @Override

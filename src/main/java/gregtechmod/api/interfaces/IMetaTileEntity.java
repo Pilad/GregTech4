@@ -238,6 +238,21 @@ public interface IMetaTileEntity extends ISidedInventory, IFluidTank, IFluidHand
   /** get a small Description */
   public String getDescription();
 
+  /**
+   * Extra tooltip lines describing multiblock structure requirements, shown on the machine item.
+   * Only used for client-side item tooltips, implementations must not touch world state.
+   */
+  default List<String> getMultiblockTooltipInfo() {
+    return java.util.Collections.emptyList();
+  }
+
+  /**
+   * Whether a multiblock structure is currently complete. Single-block machines always return true.
+   */
+  default boolean isStructComplete() {
+    return true;
+  }
+
   /** In case the Output Voltage varies. */
   public String getSpecialVoltageToolTip();
 

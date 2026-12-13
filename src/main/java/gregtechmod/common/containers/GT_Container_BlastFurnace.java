@@ -4,6 +4,7 @@ import com.google.gson.JsonObject;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.gui.GT_Slot_Output;
+import gregtechmod.api.gui.GT_Slot_PowerButton;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.common.network.SyncedField;
 import gregtechmod.common.tileentities.machines.multi.GT_MetaTileEntity_BlastFurnace;
@@ -25,6 +26,7 @@ public class GT_Container_BlastFurnace extends MultiblockContainerBase {
     addSlotToContainer(new Slot(mTileEntity, 1, 34, 34));
     addSlotToContainer(new GT_Slot_Output(mTileEntity, 2, 86, 25));
     addSlotToContainer(new GT_Slot_Output(mTileEntity, 3, 104, 25));
+    addSlotToContainer(new GT_Slot_PowerButton(mTileEntity, 156, 4));
   }
 
   @Override

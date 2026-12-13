@@ -2,6 +2,7 @@ package gregtechmod.common.containers;
 
 import gregtechmod.api.gui.GT_ContainerMetaTile_Machine;
 import gregtechmod.api.gui.GT_Slot_Holo;
+import gregtechmod.api.gui.GT_Slot_PowerButton;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import net.minecraft.entity.player.InventoryPlayer;
 
@@ -13,6 +14,7 @@ public class GT_Container_FusionComputer extends GT_ContainerMetaTile_Machine {
   }
 
   public void addSlots(InventoryPlayer aInventoryPlayer) {
+    addSlotToContainer(new GT_Slot_PowerButton(mTileEntity, 154, 22));
     addSlotToContainer(new GT_Slot_Holo(mTileEntity, 0, 155, 23, false, false, 1));
     addSlotToContainer(new GT_Slot_Holo(mTileEntity, 0, 155, 41, false, false, 1));
     addSlotToContainer(new GT_Slot_Holo(mTileEntity, 0, 155, 59, false, false, 1));
