@@ -11,6 +11,7 @@ import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.api.util.GT_LanguageUtil;
 import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_Utility;
+import gregtechmod.common.blocks.GT_BlockMetaID_Block;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -39,6 +40,12 @@ import net.minecraftforge.fluids.FluidTankInfo;
  */
 public abstract class MetaTileEntity implements IMetaTileEntity {
   public static volatile int VERSION = 417;
+
+  /**
+   * Hatch casing override: 0 = legacy texture, 1 = standard (meta 13), 2 = reinforced (meta 14),
+   * 3 = advanced (meta 15).
+   */
+  protected byte mCasingCode = 0;
 
   @Override
   public byte getTileEntityBaseType() {
@@ -135,6 +142,61 @@ public abstract class MetaTileEntity implements IMetaTileEntity {
     return null;
   }
 
+  /** Sets the casing metas used as the base texture for a hatch. */
+  public void updateTexture(int aCasingMeta) {
+    byte code = (byte) (aCasingMeta - 12);
+    if (code < 1 || code > 3) code = 0;
+    if (mCasingCode != code) {
+      mCasingCode = code;
+      if (getBaseMetaTileEntity() != null) getBaseMetaTileEntity().issueTextureUpdate();
+    }
+  }
+
+  public byte getCasingCode() {
+    return mCasingCode;
+  }
+
+  protected void saveCasingData(NBTTagCompound aNBT) {
+    if (mCasingCode != 0) aNBT.setByte("mCasingCode", mCasingCode);
+  }
+
+  protected void loadCasingData(NBTTagCompound aNBT) {
+    mCasingCode = aNBT.getByte("mCasingCode");
+  }
+
+  @Override
+  public IIcon[] getTextureLayers(
+      byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+    if (mCasingCode <= 0) return null;
+    int meta = 12 + mCasingCode;
+    if (meta < 0 || meta >= GT_BlockMetaID_Block.mIcons.length) return null;
+    IIcon base = null;
+    if (getBaseMetaTileEntity() instanceof BaseMetaTileEntity) {
+      BaseMetaTileEntity baseTile = (BaseMetaTileEntity) getBaseMetaTileEntity();
+      if (baseTile.getWorld() != null) {
+        base =
+            GT_BlockMetaID_Block.getConnectedCasingIcon(
+                baseTile.getWorld(),
+                baseTile.getXCoord(),
+                baseTile.getYCoord(),
+                baseTile.getZCoord(),
+                aSide,
+                meta);
+      }
+    }
+    if (base == null) base = GT_BlockMetaID_Block.mIcons[meta];
+    if (base == null) return null;
+    if (aSide != aFacing) return new IIcon[] {base};
+    IIcon overlay = getHatchOverlayIcon(aSide, aFacing, aActive, aRedstone);
+    return overlay == null ? new IIcon[] {base} : new IIcon[] {base, overlay};
+  }
+
+  /** Overlay icon drawn on the front face of a hatch. */
+  protected IIcon getHatchOverlayIcon(
+      byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+    return null;
+  }
+
   @Override
   @SideOnly(Side.CLIENT)
   public void registerIcons(IIconRegister aBlockIconRegister) {
@@ -220,12 +282,12 @@ public abstract class MetaTileEntity implements IMetaTileEntity {
 
   @Override
   public void onValueUpdate(byte aValue) {
-    /*Do nothing*/
+    mCasingCode = (byte) (aValue & 3);
   }
 
   @Override
   public byte getUpdateData() {
-    return 0;
+    return (byte) (mCasingCode & 3);
   }
 
   @Override

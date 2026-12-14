@@ -49,6 +49,23 @@ import net.minecraftforge.fluids.Fluid;
 
 public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugableBlock {
   public static IIcon mIcons[] = new IIcon[420];
+  public static IIcon[] mHatchOverlays = new IIcon[12];
+  public static final int HATCH_OVERLAY_INPUT_FLUID = 0;
+  public static final int HATCH_OVERLAY_OUTPUT_FLUID = 1;
+  public static final int HATCH_OVERLAY_INPUT_ITEM = 2;
+  public static final int HATCH_OVERLAY_OUTPUT_ITEM = 3;
+  public static final int HATCH_OVERLAY_MAINTENANCE = 4;
+  public static final int HATCH_OVERLAY_MUFFLER = 5;
+  public static final int HATCH_OVERLAY_ENERGY_IN = 6;
+  public static final int HATCH_OVERLAY_ENERGY_OUT = 7;
+  public static final int HATCH_OVERLAY_CONTROLLER_SCREEN_ACTIVE = 8;
+  public static final int HATCH_OVERLAY_CONTROLLER_SCREEN_INACTIVE = 9;
+  public static final int HATCH_OVERLAY_CONTROLLER_CONNECTOR = 10;
+  public static final int HATCH_OVERLAY_CONTROLLER_FIRE = 11;
+  /** GT5 energy overlay tints for LV, MV, HV, EV and IV. */
+  public static final int[] ENERGY_HATCH_OVERLAY_COLORS = {
+    0xDCDCDC, 0xFF6400, 0xFFFF1E, 0x808080, 0xF0F0F5
+  };
 
   public GT_BlockMetaID_Machine() {
     super(new GT_MachineMaterial());
@@ -67,6 +84,34 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK
                 + (GT_Config.system ? "troll" : getUnlocalizedName() + "/failed"));
+    mHatchOverlays[HATCH_OVERLAY_INPUT_FLUID] =
+        aIconRegister.registerIcon(GregTech_API.TEXTURE_PATH_BLOCK + "overlays/OVERLAY_PIPE_IN_FLUID");
+    mHatchOverlays[HATCH_OVERLAY_OUTPUT_FLUID] =
+        aIconRegister.registerIcon(GregTech_API.TEXTURE_PATH_BLOCK + "overlays/OVERLAY_PIPE_OUT_FLUID");
+    mHatchOverlays[HATCH_OVERLAY_INPUT_ITEM] =
+        aIconRegister.registerIcon(GregTech_API.TEXTURE_PATH_BLOCK + "overlays/OVERLAY_PIPE_IN_ITEM");
+    mHatchOverlays[HATCH_OVERLAY_OUTPUT_ITEM] =
+        aIconRegister.registerIcon(GregTech_API.TEXTURE_PATH_BLOCK + "overlays/OVERLAY_PIPE_OUT_ITEM");
+    mHatchOverlays[HATCH_OVERLAY_MAINTENANCE] =
+        aIconRegister.registerIcon(GregTech_API.TEXTURE_PATH_BLOCK + "overlays/OVERLAY_MAINTENANCE");
+    mHatchOverlays[HATCH_OVERLAY_MUFFLER] =
+        aIconRegister.registerIcon(GregTech_API.TEXTURE_PATH_BLOCK + "overlays/OVERLAY_MUFFLER");
+    mHatchOverlays[HATCH_OVERLAY_ENERGY_IN] =
+        aIconRegister.registerIcon(GregTech_API.TEXTURE_PATH_BLOCK + "overlays/OVERLAY_ENERGY_IN_MULTI");
+    mHatchOverlays[HATCH_OVERLAY_ENERGY_OUT] =
+        aIconRegister.registerIcon(GregTech_API.TEXTURE_PATH_BLOCK + "overlays/OVERLAY_ENERGY_OUT_MULTI");
+    mHatchOverlays[HATCH_OVERLAY_CONTROLLER_SCREEN_ACTIVE] =
+        aIconRegister.registerIcon(
+            GregTech_API.TEXTURE_PATH_BLOCK + "overlays/controller_screen_active");
+    mHatchOverlays[HATCH_OVERLAY_CONTROLLER_SCREEN_INACTIVE] =
+        aIconRegister.registerIcon(
+            GregTech_API.TEXTURE_PATH_BLOCK + "overlays/controller_screen_inactive");
+    mHatchOverlays[HATCH_OVERLAY_CONTROLLER_CONNECTOR] =
+        aIconRegister.registerIcon(
+            GregTech_API.TEXTURE_PATH_BLOCK + "overlays/controller_connector");
+    mHatchOverlays[HATCH_OVERLAY_CONTROLLER_FIRE] =
+        aIconRegister.registerIcon(
+            GregTech_API.TEXTURE_PATH_BLOCK + "overlays/controller_fire");
 
     mIcons[0] =
         aIconRegister.registerIcon(
@@ -1683,8 +1728,12 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
       } else if (tTileEntity instanceof IGregTechTileEntity) {
         IGregTechTileEntity gregTechTileEntity = (IGregTechTileEntity) tTileEntity;
         if (gregTechTileEntity.getMetaTileEntity() != null) {
-          rIcon = gregTechTileEntity.getTextureIcon((byte) aSide, tMeta);
-          if (rIcon == null) tIndex = gregTechTileEntity.getTextureIndex((byte) aSide, tMeta);
+          IIcon[] layers = gregTechTileEntity.getTextureLayers((byte) aSide, tMeta);
+          if (layers != null && layers.length > 0) rIcon = layers[0];
+          if (rIcon == null) {
+            rIcon = gregTechTileEntity.getTextureIcon((byte) aSide, tMeta);
+            if (rIcon == null) tIndex = gregTechTileEntity.getTextureIndex((byte) aSide, tMeta);
+          }
         } else {
           tIndex = -2;
         }

@@ -3,6 +3,7 @@ package gregtechmod.api.metatileentity.implementations;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
+import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
@@ -78,6 +79,13 @@ public class GT_MetaTileEntity_Hatch_Input extends GT_MetaTileEntity_BasicTank {
     if (aSide == 0) return 32;
     if (aSide == 1) return 29;
     return 40;
+  }
+
+  @Override
+  protected net.minecraft.util.IIcon getHatchOverlayIcon(
+      byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+    return GT_BlockMetaID_Machine.mHatchOverlays[
+        GT_BlockMetaID_Machine.HATCH_OVERLAY_INPUT_FLUID];
   }
 
   @Override

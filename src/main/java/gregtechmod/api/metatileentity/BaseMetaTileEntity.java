@@ -1279,6 +1279,22 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
     return null;
   }
 
+  @Override
+  public IIcon[] getTextureLayers(byte aSide, byte aMeta) {
+    if (hasValidMetaTileEntity())
+      return mMetaTileEntity.getTextureLayers(
+          aSide, getFrontFacing(), mActive, getOutputRedstoneSignal(aSide) > 0);
+    return null;
+  }
+
+  @Override
+  public int getTextureLayerColor(byte aSide, byte aMeta, int aLayer) {
+    if (hasValidMetaTileEntity())
+      return mMetaTileEntity.getHatchOverlayColor(
+          aSide, getFrontFacing(), mActive, getOutputRedstoneSignal(aSide) > 0);
+    return 0xFFFFFF;
+  }
+
   public boolean hasValidMetaTileEntity() {
     return mMetaTileEntity != null && mMetaTileEntity.getBaseMetaTileEntity() == this;
   }

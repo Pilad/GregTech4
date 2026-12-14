@@ -4,6 +4,8 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.interfaces.IMetaTileEntity;
+import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.util.GT_Config;
 import gregtechmod.api.util.GT_OreDictUnificator;
 import gregtechmod.common.tileentities.energy.production.multi.GT_MetaTileEntity_Multi_GasTurbine;
@@ -689,20 +691,18 @@ public class GT_BlockMetaID_Block extends Block {
     }
 
     boolean[] tConnectedSides = {
-      aWorld.getBlock(xCoord, yCoord - 1, zCoord) == this
-          && aWorld.getBlockMetadata(xCoord, yCoord - 1, zCoord) == tMeta,
-      aWorld.getBlock(xCoord, yCoord + 1, zCoord) == this
-          && aWorld.getBlockMetadata(xCoord, yCoord + 1, zCoord) == tMeta,
-      aWorld.getBlock(xCoord + 1, yCoord, zCoord) == this
-          && aWorld.getBlockMetadata(xCoord + 1, yCoord, zCoord) == tMeta,
-      aWorld.getBlock(xCoord, yCoord, zCoord + 1) == this
-          && aWorld.getBlockMetadata(xCoord, yCoord, zCoord + 1) == tMeta,
-      aWorld.getBlock(xCoord - 1, yCoord, zCoord) == this
-          && aWorld.getBlockMetadata(xCoord - 1, yCoord, zCoord) == tMeta,
-      aWorld.getBlock(xCoord, yCoord, zCoord - 1) == this
-          && aWorld.getBlockMetadata(xCoord, yCoord, zCoord - 1) == tMeta
+      isConnectedCasing(aWorld, xCoord, yCoord - 1, zCoord, tMeta),
+      isConnectedCasing(aWorld, xCoord, yCoord + 1, zCoord, tMeta),
+      isConnectedCasing(aWorld, xCoord + 1, yCoord, zCoord, tMeta),
+      isConnectedCasing(aWorld, xCoord, yCoord, zCoord + 1, tMeta),
+      isConnectedCasing(aWorld, xCoord - 1, yCoord, zCoord, tMeta),
+      isConnectedCasing(aWorld, xCoord, yCoord, zCoord - 1, tMeta)
     };
 
+    return getConnectedCasingVariant(tConnectedSides, aSide, tStartIndex);
+  }
+  private static IIcon getConnectedCasingVariant(
+      boolean[] tConnectedSides, int aSide, int tStartIndex) {
     switch (aSide) {
       case 0:
         if (tConnectedSides[0]) return mIcons[tStartIndex + 7];
@@ -890,4 +890,40 @@ public class GT_BlockMetaID_Block extends Block {
         return mIcons[tStartIndex + 7];
     }
   }
+
+  public static boolean isConnectedCasing(
+      IBlockAccess aWorld, int aX, int aY, int aZ, int aMeta) {
+    Block aBlock = aWorld.getBlock(aX, aY, aZ);
+    if (aBlock instanceof GT_BlockMetaID_Block) {
+      return aWorld.getBlockMetadata(aX, aY, aZ) == aMeta;
+    }
+    if (aBlock instanceof GT_BlockMetaID_Machine) {
+      TileEntity aTileEntity = aWorld.getTileEntity(aX, aY, aZ);
+      if (aTileEntity instanceof IGregTechTileEntity) {
+        IMetaTileEntity aMetaTileEntity =
+            ((IGregTechTileEntity) aTileEntity).getMetaTileEntity();
+        if (aMetaTileEntity instanceof MetaTileEntity) {
+          int code = ((MetaTileEntity) aMetaTileEntity).getCasingCode();
+          return code > 0 && code + 12 == aMeta;
+        }
+      }
+    }
+    return false;
+  }
+
+  public static IIcon getConnectedCasingIcon(
+      IBlockAccess aWorld, int aX, int aY, int aZ, int aSide, int aMeta) {
+    if (aMeta < 13 || aMeta > 15 || !mConnectedMachineTextures) return mIcons[aMeta];
+    boolean[] tConnectedSides = {
+      isConnectedCasing(aWorld, aX, aY - 1, aZ, aMeta),
+      isConnectedCasing(aWorld, aX, aY + 1, aZ, aMeta),
+      isConnectedCasing(aWorld, aX + 1, aY, aZ, aMeta),
+      isConnectedCasing(aWorld, aX, aY, aZ + 1, aMeta),
+      isConnectedCasing(aWorld, aX - 1, aY, aZ, aMeta),
+      isConnectedCasing(aWorld, aX, aY, aZ - 1, aMeta)
+    };
+    int tStartIndex = (aMeta == 15 ? 40 : aMeta == 14 ? 28 : 16);
+    return getConnectedCasingVariant(tConnectedSides, aSide, tStartIndex);
+  }
+
 }

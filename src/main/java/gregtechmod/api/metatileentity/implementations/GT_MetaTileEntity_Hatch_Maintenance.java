@@ -6,6 +6,7 @@ import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_OreDictUnificator;
+import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -67,21 +68,31 @@ public class GT_MetaTileEntity_Hatch_Maintenance extends MetaTileEntity {
   @Override
   public void saveNBTData(NBTTagCompound aNBT) {
     aNBT.setBoolean("mDuctTape", mDuctTape);
+    saveCasingData(aNBT);
   }
 
   @Override
   public void loadNBTData(NBTTagCompound aNBT) {
     mDuctTape = aNBT.getBoolean("mDuctTape");
+    loadCasingData(aNBT);
   }
 
   @Override
   public void onValueUpdate(byte aValue) {
-    mDuctTape = ((aValue & 1) != 0);
+    mDuctTape = ((aValue & 4) != 0);
+    mCasingCode = (byte) (aValue & 3);
   }
 
   @Override
   public byte getUpdateData() {
-    return mDuctTape ? (byte) 1 : 0;
+    return (byte) ((mDuctTape ? 1 : 0) << 2 | (mCasingCode & 3));
+  }
+
+  @Override
+  protected net.minecraft.util.IIcon getHatchOverlayIcon(
+      byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+    return GT_BlockMetaID_Machine.mHatchOverlays[
+        GT_BlockMetaID_Machine.HATCH_OVERLAY_MAINTENANCE];
   }
 
   public void onToolClick(ItemStack aStack, EntityLivingBase aPlayer) {

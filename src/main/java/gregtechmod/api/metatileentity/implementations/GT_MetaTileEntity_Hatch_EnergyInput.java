@@ -4,6 +4,7 @@ import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.util.GT_Utility;
+import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -87,11 +88,13 @@ public class GT_MetaTileEntity_Hatch_EnergyInput extends MetaTileEntity {
   @Override
   public void saveNBTData(NBTTagCompound aNBT) {
     aNBT.setByte("mTier", mTier);
+    saveCasingData(aNBT);
   }
 
   @Override
   public void loadNBTData(NBTTagCompound aNBT) {
     mTier = aNBT.getByte("mTier");
+    loadCasingData(aNBT);
   }
 
   @Override
@@ -104,12 +107,13 @@ public class GT_MetaTileEntity_Hatch_EnergyInput extends MetaTileEntity {
 
   @Override
   public void onValueUpdate(byte aValue) {
-    mTier = aValue;
+    super.onValueUpdate(aValue);
+    mTier = (byte) ((aValue >> 3) & 7);
   }
 
   @Override
   public byte getUpdateData() {
-    return mTier;
+    return (byte) ((mTier & 7) << 3 | (mCasingCode & 3));
   }
 
   @Override
@@ -135,6 +139,20 @@ public class GT_MetaTileEntity_Hatch_EnergyInput extends MetaTileEntity {
     }
     if (mTier == 1) return 9;
     return 16;
+  }
+
+  @Override
+  protected net.minecraft.util.IIcon getHatchOverlayIcon(
+      byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+    return GT_BlockMetaID_Machine.mHatchOverlays[
+        GT_BlockMetaID_Machine.HATCH_OVERLAY_ENERGY_IN];
+  }
+
+  @Override
+  public int getHatchOverlayColor(
+      byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+    return GT_BlockMetaID_Machine.ENERGY_HATCH_OVERLAY_COLORS[
+        Math.max(0, Math.min(4, mTier))];
   }
 
   @Override

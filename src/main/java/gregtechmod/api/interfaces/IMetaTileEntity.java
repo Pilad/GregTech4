@@ -282,6 +282,21 @@ public interface IMetaTileEntity extends ISidedInventory, IFluidTank, IFluidHand
   public IIcon getTextureIcon(byte aSide, byte aFacing, boolean aActive, boolean aRedstone);
 
   /**
+   * Optional layered block texture (base casing + overlay) used by the block renderer. Return null
+   * to keep the legacy single-icon rendering.
+   */
+  default IIcon[] getTextureLayers(
+      byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+    return null;
+  }
+
+  /** RGB tint for hatch overlay layers (0xRRGGBB). */
+  default int getHatchOverlayColor(
+      byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+    return 0xFFFFFF;
+  }
+
+  /**
    * Register Icons here. This gets called when the Icons get initialized by the Base Block Best is
    * you put your Icons in a static Array for quick and easy access without relying on the
    * MetaTileList.

@@ -3,6 +3,7 @@ package gregtechmod.common.render;
 import cpw.mods.fml.client.registry.ISimpleBlockRenderingHandler;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import gregtechmod.api.GregTech_API;
+import gregtechmod.api.interfaces.ITexturesTileEntity;
 import gregtechmod.api.metatileentity.BaseMetaPipeEntity;
 import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
 import net.minecraft.block.Block;
@@ -106,9 +107,168 @@ public class GT_Block_Renderer implements ISimpleBlockRenderingHandler {
       case 3:
         return renderPipeBlock(aWorld, aX, aY, aZ, aBlock, aModelID, aRenderer);
       default:
+        TileEntity tileEntity = aWorld.getTileEntity(aX, aY, aZ);
+        if (tileEntity instanceof ITexturesTileEntity) {
+          ITexturesTileEntity textureTile = (ITexturesTileEntity) tileEntity;
+          boolean hasOverlay = false;
+          for (byte side = 0; side < 6; side++) {
+            IIcon[] layers = textureTile.getTextureLayers(side, (byte) 0);
+            if (layers != null && layers.length > 1) {
+              hasOverlay = true;
+              break;
+            }
+          }
+          if (hasOverlay) {
+            return new OverlayRenderBlocks(aWorld, textureTile)
+                .renderStandardBlock(aBlock, aX, aY, aZ);
+          }
+        }
         aBlock.colorMultiplier(aWorld, aX, aY, aZ);
-
         return aRenderer.renderStandardBlock(aBlock, aX, aY, aZ);
+    }
+  }
+
+  /**
+   * RenderBlocks subclass that draws the base block normally, then draws each extra texture layer
+   * immediately after the corresponding face. Because this happens inside the standard AO pass,
+   * overlays inherit exactly the same color (AO) and brightness fields as the casing underneath.
+   */
+  private static class OverlayRenderBlocks extends RenderBlocks {
+    private final IIcon[] overlayIcons = new IIcon[6];
+    private final int[] overlayColors = new int[6];
+
+    OverlayRenderBlocks(IBlockAccess aWorld, ITexturesTileEntity aTileEntity) {
+      super(aWorld);
+      setRenderBounds(0.0D, 0.0D, 0.0D, 1.0D, 1.0D, 1.0D);
+      for (byte side = 0; side < 6; side++) {
+        IIcon[] layers = aTileEntity.getTextureLayers(side, (byte) 0);
+        if (layers != null && layers.length > 1 && layers[1] != null) {
+          overlayIcons[side] = layers[1];
+          overlayColors[side] = aTileEntity.getTextureLayerColor(side, (byte) 0, 1);
+        }
+      }
+    }
+
+    private void renderOverlay(Block aBlock, double aX, double aY, double aZ, int aSide) {
+      IIcon icon = overlayIcons[aSide];
+      if (icon == null) return;
+
+      double minX = renderMinX, maxX = renderMaxX;
+      double minY = renderMinY, maxY = renderMaxY;
+      double minZ = renderMinZ, maxZ = renderMaxZ;
+      float rTL = colorRedTopLeft, rBL = colorRedBottomLeft, rBR = colorRedBottomRight,
+          rTR = colorRedTopRight;
+      float gTL = colorGreenTopLeft, gBL = colorGreenBottomLeft, gBR = colorGreenBottomRight,
+          gTR = colorGreenTopRight;
+      float bTL = colorBlueTopLeft, bBL = colorBlueBottomLeft, bBR = colorBlueBottomRight,
+          bTR = colorBlueTopRight;
+
+      int color = overlayColors[aSide];
+      float tintR = ((color >> 16) & 255) / 255.0F;
+      float tintG = ((color >> 8) & 255) / 255.0F;
+      float tintB = (color & 255) / 255.0F;
+      colorRedTopLeft *= tintR;
+      colorRedBottomLeft *= tintR;
+      colorRedBottomRight *= tintR;
+      colorRedTopRight *= tintR;
+      colorGreenTopLeft *= tintG;
+      colorGreenBottomLeft *= tintG;
+      colorGreenBottomRight *= tintG;
+      colorGreenTopRight *= tintG;
+      colorBlueTopLeft *= tintB;
+      colorBlueBottomLeft *= tintB;
+      colorBlueBottomRight *= tintB;
+      colorBlueTopRight *= tintB;
+
+      renderMinX = -0.001D;
+      renderMaxX = 1.001D;
+      renderMinY = -0.001D;
+      renderMaxY = 1.001D;
+      renderMinZ = -0.001D;
+      renderMaxZ = 1.001D;
+
+      GL11.glPushAttrib(GL11.GL_ENABLE_BIT);
+      GL11.glEnable(GL11.GL_BLEND);
+      GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+      GL11.glDisable(GL11.GL_LIGHTING);
+      switch (aSide) {
+        case 0:
+          super.renderFaceYNeg(aBlock, aX, aY, aZ, icon);
+          break;
+        case 1:
+          super.renderFaceYPos(aBlock, aX, aY, aZ, icon);
+          break;
+        case 2:
+          super.renderFaceZNeg(aBlock, aX, aY, aZ, icon);
+          break;
+        case 3:
+          super.renderFaceZPos(aBlock, aX, aY, aZ, icon);
+          break;
+        case 4:
+          super.renderFaceXNeg(aBlock, aX, aY, aZ, icon);
+          break;
+        case 5:
+          super.renderFaceXPos(aBlock, aX, aY, aZ, icon);
+          break;
+        default:
+          break;
+      }
+      GL11.glPopAttrib();
+
+      renderMinX = minX;
+      renderMaxX = maxX;
+      renderMinY = minY;
+      renderMaxY = maxY;
+      renderMinZ = minZ;
+      renderMaxZ = maxZ;
+      colorRedTopLeft = rTL;
+      colorRedBottomLeft = rBL;
+      colorRedBottomRight = rBR;
+      colorRedTopRight = rTR;
+      colorGreenTopLeft = gTL;
+      colorGreenBottomLeft = gBL;
+      colorGreenBottomRight = gBR;
+      colorGreenTopRight = gTR;
+      colorBlueTopLeft = bTL;
+      colorBlueBottomLeft = bBL;
+      colorBlueBottomRight = bBR;
+      colorBlueTopRight = bTR;
+    }
+
+    @Override
+    public void renderFaceYNeg(Block aBlock, double aX, double aY, double aZ, IIcon aIcon) {
+      super.renderFaceYNeg(aBlock, aX, aY, aZ, aIcon);
+      renderOverlay(aBlock, aX, aY, aZ, 0);
+    }
+
+    @Override
+    public void renderFaceYPos(Block aBlock, double aX, double aY, double aZ, IIcon aIcon) {
+      super.renderFaceYPos(aBlock, aX, aY, aZ, aIcon);
+      renderOverlay(aBlock, aX, aY, aZ, 1);
+    }
+
+    @Override
+    public void renderFaceZNeg(Block aBlock, double aX, double aY, double aZ, IIcon aIcon) {
+      super.renderFaceZNeg(aBlock, aX, aY, aZ, aIcon);
+      renderOverlay(aBlock, aX, aY, aZ, 2);
+    }
+
+    @Override
+    public void renderFaceZPos(Block aBlock, double aX, double aY, double aZ, IIcon aIcon) {
+      super.renderFaceZPos(aBlock, aX, aY, aZ, aIcon);
+      renderOverlay(aBlock, aX, aY, aZ, 3);
+    }
+
+    @Override
+    public void renderFaceXNeg(Block aBlock, double aX, double aY, double aZ, IIcon aIcon) {
+      super.renderFaceXNeg(aBlock, aX, aY, aZ, aIcon);
+      renderOverlay(aBlock, aX, aY, aZ, 4);
+    }
+
+    @Override
+    public void renderFaceXPos(Block aBlock, double aX, double aY, double aZ, IIcon aIcon) {
+      super.renderFaceXPos(aBlock, aX, aY, aZ, aIcon);
+      renderOverlay(aBlock, aX, aY, aZ, 5);
     }
   }
 

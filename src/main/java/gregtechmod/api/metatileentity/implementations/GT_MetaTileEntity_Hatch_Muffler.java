@@ -2,6 +2,7 @@ package gregtechmod.api.metatileentity.implementations;
 
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
+import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -40,12 +41,12 @@ public class GT_MetaTileEntity_Hatch_Muffler extends MetaTileEntity {
 
   @Override
   public void saveNBTData(NBTTagCompound aNBT) {
-    //
+    saveCasingData(aNBT);
   }
 
   @Override
   public void loadNBTData(NBTTagCompound aNBT) {
-    //
+    loadCasingData(aNBT);
   }
 
   @Override
@@ -54,6 +55,13 @@ public class GT_MetaTileEntity_Hatch_Muffler extends MetaTileEntity {
     if (aSide == 0) return 32;
     if (aSide == 1) return 29;
     return 40;
+  }
+
+  @Override
+  protected net.minecraft.util.IIcon getHatchOverlayIcon(
+      byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+    return GT_BlockMetaID_Machine.mHatchOverlays[
+        GT_BlockMetaID_Machine.HATCH_OVERLAY_MUFFLER];
   }
 
   @Override

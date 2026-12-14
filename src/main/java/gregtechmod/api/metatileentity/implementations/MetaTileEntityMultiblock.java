@@ -218,9 +218,16 @@ public abstract class MetaTileEntityMultiblock extends MetaTileEntity {
   }
 
   public boolean addToMachineList(IGregTechTileEntity aTileEntity) {
+    return addToMachineList(aTileEntity, 0);
+  }
+
+  public boolean addToMachineList(IGregTechTileEntity aTileEntity, int aCasingMeta) {
     if (aTileEntity == null) return false;
     IMetaTileEntity aMetaTileEntity = aTileEntity.getMetaTileEntity();
     if (aMetaTileEntity == null) return false;
+    if (aCasingMeta > 0 && aMetaTileEntity instanceof MetaTileEntity) {
+      ((MetaTileEntity) aMetaTileEntity).updateTexture(aCasingMeta);
+    }
     if (aMetaTileEntity instanceof GT_MetaTileEntity_Hatch_Input)
       return mInputHatches.add((GT_MetaTileEntity_Hatch_Input) aMetaTileEntity);
     if (aMetaTileEntity instanceof GT_MetaTileEntity_Hatch_InputBus)

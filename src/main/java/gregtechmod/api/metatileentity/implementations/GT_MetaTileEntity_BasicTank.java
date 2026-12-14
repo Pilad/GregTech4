@@ -48,11 +48,13 @@ public abstract class GT_MetaTileEntity_BasicTank extends MetaTileEntity {
         /*Do nothing*/
       }
     }
+    saveCasingData(aNBT);
   }
 
   @Override
   public void loadNBTData(NBTTagCompound aNBT) {
     mFluid[0] = FluidStack.loadFluidStackFromNBT(aNBT.getCompoundTag("mLiquid"));
+    loadCasingData(aNBT);
   }
 
   @Override

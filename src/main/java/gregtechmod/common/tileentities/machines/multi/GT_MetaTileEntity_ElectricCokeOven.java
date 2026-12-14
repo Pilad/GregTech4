@@ -18,12 +18,16 @@ import gregtechmod.api.recipe.Recipe;
 import gregtechmod.api.recipe.RecipeMap;
 import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.GT_Utility;
+import gregtechmod.api.metatileentity.BaseMetaTileEntity;
+import gregtechmod.common.blocks.GT_BlockMetaID_Block;
+import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
 import gregtechmod.common.recipe.RecipeMaps;
 import gregtechmod.common.render.GT_StructureHologramBuilder;
 import java.util.List;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.IIcon;
 import net.minecraftforge.common.util.ForgeDirection;
 
 /**
@@ -50,6 +54,49 @@ public class GT_MetaTileEntity_ElectricCokeOven extends MTEWorkableMultiblock
 
   public GT_MetaTileEntity_ElectricCokeOven() {
     super(RecipeMaps.ELECTRIC_COKE_OVEN);
+  }
+
+  @Override
+  public byte getCasingCode() {
+    return 1; // standard casing
+  }
+
+  @Override
+  public IIcon[] getTextureLayers(
+      byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+    IIcon casing = null;
+    if (getBaseMetaTileEntity() instanceof BaseMetaTileEntity) {
+      BaseMetaTileEntity baseTile = (BaseMetaTileEntity) getBaseMetaTileEntity();
+      if (baseTile.getWorld() != null) {
+        casing =
+            GT_BlockMetaID_Block.getConnectedCasingIcon(
+                baseTile.getWorld(),
+                baseTile.getXCoord(),
+                baseTile.getYCoord(),
+                baseTile.getZCoord(),
+                aSide,
+                13);
+      }
+    }
+    if (casing == null) casing = GT_BlockMetaID_Block.mIcons[13];
+    IIcon overlay;
+    if (aSide == aFacing) {
+      overlay =
+          aActive
+              ? GT_BlockMetaID_Machine.mHatchOverlays[
+                  GT_BlockMetaID_Machine.HATCH_OVERLAY_CONTROLLER_SCREEN_ACTIVE]
+              : GT_BlockMetaID_Machine.mHatchOverlays[
+                  GT_BlockMetaID_Machine.HATCH_OVERLAY_CONTROLLER_SCREEN_INACTIVE];
+    } else if (GT_Utility.getOppositeSide(aSide) == aFacing) {
+      overlay =
+          GT_BlockMetaID_Machine.mHatchOverlays[
+              GT_BlockMetaID_Machine.HATCH_OVERLAY_CONTROLLER_CONNECTOR];
+    } else {
+      overlay =
+          GT_BlockMetaID_Machine.mHatchOverlays[
+              GT_BlockMetaID_Machine.HATCH_OVERLAY_CONTROLLER_FIRE];
+    }
+    return overlay == null ? new IIcon[] {casing} : new IIcon[] {casing, overlay};
   }
 
   @Override
@@ -116,7 +163,7 @@ public class GT_MetaTileEntity_ElectricCokeOven extends MTEWorkableMultiblock
               IGregTechTileEntity tTile = base.getIGregTechTileEntity(worldX, worldY, worldZ);
               if (tTile != null) {
                 IMetaTileEntity mte = tTile.getMetaTileEntity();
-                if (isBottomLayerHatch(mte) && addToMachineList(tTile)) return;
+                if (isBottomLayerHatch(mte) && addToMachineList(tTile, 13)) return;
                 valid[0] = false;
                 return;
               }
@@ -159,7 +206,8 @@ public class GT_MetaTileEntity_ElectricCokeOven extends MTEWorkableMultiblock
               IGregTechTileEntity tTile = base.getIGregTechTileEntity(worldX, worldY, worldZ);
               if (tTile != null) {
                 IMetaTileEntity mte = tTile.getMetaTileEntity();
-                if (mte instanceof GT_MetaTileEntity_Hatch_Muffler && addToMachineList(tTile)) {
+                if (mte instanceof GT_MetaTileEntity_Hatch_Muffler
+                    && addToMachineList(tTile, 13)) {
                   return;
                 }
               }

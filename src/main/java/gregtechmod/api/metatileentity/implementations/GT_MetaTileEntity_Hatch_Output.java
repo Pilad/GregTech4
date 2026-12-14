@@ -4,6 +4,7 @@ import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.util.GT_NetworkUtil;
+import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -48,12 +49,14 @@ public class GT_MetaTileEntity_Hatch_Output extends GT_MetaTileEntity_BasicTank 
   public void saveNBTData(NBTTagCompound aNBT) {
     super.saveNBTData(aNBT);
     aNBT.setByte("mMode", mMode);
+    saveCasingData(aNBT);
   }
 
   @Override
   public void loadNBTData(NBTTagCompound aNBT) {
     super.loadNBTData(aNBT);
     mMode = aNBT.getByte("mMode");
+    loadCasingData(aNBT);
   }
 
   @Override
@@ -96,6 +99,13 @@ public class GT_MetaTileEntity_Hatch_Output extends GT_MetaTileEntity_BasicTank 
     if (aSide == 0) return 32;
     if (aSide == 1) return 29;
     return 40;
+  }
+
+  @Override
+  protected net.minecraft.util.IIcon getHatchOverlayIcon(
+      byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+    return GT_BlockMetaID_Machine.mHatchOverlays[
+        GT_BlockMetaID_Machine.HATCH_OVERLAY_OUTPUT_FLUID];
   }
 
   @Override
