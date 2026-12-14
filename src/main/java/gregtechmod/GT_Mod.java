@@ -183,6 +183,7 @@ public class GT_Mod implements IGT_Mod {
       mAlreadyPlayed = false,
       mDoNotInit = false;
   public static int sItemDespawnTime = 6000,
+      sHologramRenderTime = 30000,
       sUpgradeCount = 4,
       sBlockStackSize = 64,
       sOreStackSize = 64,
@@ -554,6 +555,8 @@ public class GT_Mod implements IGT_Mod {
         tConfig1.get("general", "show_all_metaitems_in_creative_and_NEI", false).getBoolean(false);
 
     sItemDespawnTime = tConfig1.get("general", "ItemDespawnTime", 6000).getInt(6000);
+    sHologramRenderTime =
+        tConfig1.get("general", "HologramRenderTime", 30000).getInt(30000);
     sNerfDustCrafting = tConfig1.get("general", "NerfDustCrafting", true).getBoolean(true);
     sIncreaseDungeonLoot = tConfig1.get("general", "IncreaseDungeonLoot", true).getBoolean(true);
     sAxeWhenAdventure = tConfig1.get("general", "AdventureModeStartingAxe", true).getBoolean(true);

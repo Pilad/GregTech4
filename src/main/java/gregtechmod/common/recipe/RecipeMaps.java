@@ -55,6 +55,9 @@ public class RecipeMaps {
       new RecipeMap<>(1, 2, 1, 2, new SimpleRecipeFactory());
   public static final RecipeMap<SimpleRecipeFactory> HAMMER =
       new RecipeMap<>(1, 2, 1, 2, new SimpleRecipeFactory());
+  /** Electric Coke Oven - wood/charcoal pyrolysis with creosote as a fluid output. */
+  public static final RecipeMap<SimpleRecipeFactory> ELECTRIC_COKE_OVEN =
+      new RecipeMap<>(1, 1, 1, 2, 0, 0, 1, 1, new SimpleRecipeFactory());
   public static final RecipeMapPrinter PRINTER = new RecipeMapPrinter(1, 3, 1, 2);
   public static final PulverizerRecipeMap PULVERIZING = new PulverizerRecipeMap(1, 2, 1, 4);
 

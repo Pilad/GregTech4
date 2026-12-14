@@ -1,7 +1,9 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.common.render.hologram.DistillationTower;
 
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.interfaces.IHologramProvider;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BaseMultiWorkable;
 import gregtechmod.api.util.GT_ItemStackUtil;
@@ -17,7 +19,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class GT_MetaTileEntity_DistillationTower extends BaseMultiWorkable {
+public class GT_MetaTileEntity_DistillationTower extends BaseMultiWorkable  implements IHologramProvider {
 
   public GT_MetaTileEntity_DistillationTower(int aID, String mName) {
     super(aID, mName, RecipeMaps.DISTILLATION);
@@ -128,4 +130,15 @@ public class GT_MetaTileEntity_DistillationTower extends BaseMultiWorkable {
         ? aIndex == 1
         : aIndex == 0;
   }
+  @Override
+  public gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition
+      getHologramDefinition() {
+    return new DistillationTower();
+  }
+
+  @Override
+  public byte getHologramFacing() {
+    return getBaseMetaTileEntity().getBackFacing();
+  }
+
 }

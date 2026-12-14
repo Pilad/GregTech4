@@ -1,7 +1,9 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.common.render.hologram.BronzeBlastFurnace;
 
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.interfaces.IHologramProvider;
 import gregtechmod.api.interfaces.IRecipeWorkable;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BaseMultiWorkable;
@@ -16,7 +18,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class GT_MetaTileEntity_BronzeBlastFurnace extends BaseMultiWorkable {
+public class GT_MetaTileEntity_BronzeBlastFurnace extends BaseMultiWorkable  implements IHologramProvider {
 
   public GT_MetaTileEntity_BronzeBlastFurnace(int aID, String mName) {
     super(aID, mName, RecipeMaps.BRONZE_BLAST_FURNACE);
@@ -331,4 +333,15 @@ public class GT_MetaTileEntity_BronzeBlastFurnace extends BaseMultiWorkable {
       return false;
     }
   }
+  @Override
+  public gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition
+      getHologramDefinition() {
+    return new BronzeBlastFurnace();
+  }
+
+  @Override
+  public byte getHologramFacing() {
+    return getBaseMetaTileEntity().getBackFacing();
+  }
+
 }

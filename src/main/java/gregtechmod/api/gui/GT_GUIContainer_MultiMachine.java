@@ -57,7 +57,9 @@ public class GT_GUIContainer_MultiMachine extends GT_GUIContainerMetaTile_Machin
             StatCollector.translateToLocalFormatted("metatileentity.status.malfunction.6"), 10, 64, 16448255);
 
       if (errorCode == 0) {
-        if (m.mActive.get()) {
+        // "Running" means an actual recipe is in progress. mActive is also used as a
+        // structure-ready indicator by some multiblocks, so it cannot be used here.
+        if (m.mProgressTime.get() > 0) {
           fontRenderer.drawString(
               StatCollector.translateToLocalFormatted("metatileentity.status.multiblock.running"), 10, 16, 16448255);
         } else {

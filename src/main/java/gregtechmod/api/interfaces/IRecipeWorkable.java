@@ -30,4 +30,12 @@ public interface IRecipeWorkable {
   public List<FluidStack> getFluidInputs();
 
   public List<FluidStack> getFluidOutputs();
+
+  /**
+   * True for machines whose input/output lists only become available after the multiblock structure
+   * is formed. Their recipe map cannot be validated during construction.
+   */
+  default boolean hasDynamicInventory() {
+    return false;
+  }
 }

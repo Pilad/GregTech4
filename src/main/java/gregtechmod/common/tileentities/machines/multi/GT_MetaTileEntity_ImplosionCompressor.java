@@ -1,7 +1,9 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.common.render.hologram.ImplosionCompressor;
 
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.interfaces.IHologramProvider;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BaseMultiWorkable;
 import gregtechmod.api.util.GT_ItemStackUtil;
@@ -14,7 +16,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 
-public class GT_MetaTileEntity_ImplosionCompressor extends BaseMultiWorkable {
+public class GT_MetaTileEntity_ImplosionCompressor extends BaseMultiWorkable  implements IHologramProvider {
 
   public GT_MetaTileEntity_ImplosionCompressor(int aID, String mName) {
     super(aID, mName, RecipeMaps.IMPLOSION_COMPRESSOR);
@@ -123,4 +125,15 @@ public class GT_MetaTileEntity_ImplosionCompressor extends BaseMultiWorkable {
         .addNote("gt.mbtt.ic.tnt")
         .build();
   }
+  @Override
+  public gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition
+      getHologramDefinition() {
+    return new ImplosionCompressor();
+  }
+
+  @Override
+  public byte getHologramFacing() {
+    return getBaseMetaTileEntity().getFrontFacing();
+  }
+
 }

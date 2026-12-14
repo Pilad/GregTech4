@@ -84,6 +84,7 @@ import gregtechmod.common.tileentities.machines.basic.GT_MetaTileEntity_Wiremill
 import gregtechmod.common.tileentities.machines.multi.GT_MetaTileEntity_BlastFurnace;
 import gregtechmod.common.tileentities.machines.multi.GT_MetaTileEntity_BronzeBlastFurnace;
 import gregtechmod.common.tileentities.machines.multi.GT_MetaTileEntity_DistillationTower;
+import gregtechmod.common.tileentities.machines.multi.GT_MetaTileEntity_ElectricCokeOven;
 import gregtechmod.common.tileentities.machines.multi.GT_MetaTileEntity_FusionComputer;
 import gregtechmod.common.tileentities.machines.multi.GT_MetaTileEntity_FusionEnergyInjector;
 import gregtechmod.common.tileentities.machines.multi.GT_MetaTileEntity_FusionExtractor;
@@ -249,6 +250,7 @@ public class GT_MetaTileEntityLoader implements Runnable {
     new GT_MetaTileEntity_ElectricRetrieverAdvanced(116, "GT_RetrieverAdvanced");
     new MultiPlasmaTurbine(117, "GT_Multi_PlasmaTurbine");
     new GT_MetaTileEntity_Multi_DieselEngine(118, "GT_Multi_DieselEngine");
+    new GT_MetaTileEntity_ElectricCokeOven(119, "GT_ElectricCokeOven");
 
     new GT_MetaTileEntity_ElectricTypeFilter(126, "GT_E_T_Filter");
     new GT_MetaTileEntity_ElectricFilter(127, "GT_E_Filter");

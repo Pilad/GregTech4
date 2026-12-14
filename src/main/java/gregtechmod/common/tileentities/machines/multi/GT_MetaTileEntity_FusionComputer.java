@@ -2,6 +2,7 @@ package gregtechmod.common.tileentities.machines.multi;
 
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.interfaces.IHologramProvider;
 import gregtechmod.api.interfaces.IRecipeWorkable;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_BasicTank;
@@ -31,7 +32,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidStack;
 import gregtechmod.api.util.GT_DebugUtil;
 
-public class GT_MetaTileEntity_FusionComputer extends MetaTileEntity implements IRecipeWorkable {
+public class GT_MetaTileEntity_FusionComputer extends MetaTileEntity implements IRecipeWorkable, IHologramProvider {
 
   /* STRUCTURE STATUS */
   protected boolean structComplete = false;
@@ -915,4 +916,15 @@ public class GT_MetaTileEntity_FusionComputer extends MetaTileEntity implements 
   public ItemStack getStackIn(int slotIdx) {
     return super.getStackInSlot(slotIdx);
   }
+  @Override
+  public gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition
+      getHologramDefinition() {
+    return new gregtechmod.common.render.hologram.FusionComputer();
+  }
+
+  @Override
+  public byte getHologramFacing() {
+    return getBaseMetaTileEntity().getBackFacing();
+  }
+
 }

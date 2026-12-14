@@ -24,6 +24,7 @@ import gregtechmod.integration.nei.handlers.CentrifugeRecipeHandler;
 import gregtechmod.integration.nei.handlers.ChemicalRecipeHandler;
 import gregtechmod.integration.nei.handlers.CutterRecipeHandler;
 import gregtechmod.integration.nei.handlers.DistillationRecipeHandler;
+import gregtechmod.integration.nei.handlers.ElectricCokeOvenRecipeHandler;
 import gregtechmod.integration.nei.handlers.ElectrolyzerRecipeHandler;
 import gregtechmod.integration.nei.handlers.ExtruderRecipeHandler;
 import gregtechmod.integration.nei.handlers.FusionRecipeHandler;
@@ -33,6 +34,7 @@ import gregtechmod.integration.nei.handlers.ImplosionRecipeHandler;
 import gregtechmod.integration.nei.handlers.LatheRecipeHandler;
 import gregtechmod.integration.nei.handlers.MaceratorRecipeHandler;
 import gregtechmod.integration.nei.handlers.SawmillRecipeHandler;
+import gregtechmod.integration.nei.handlers.ThermalBoilerRecipeHandler;
 import gregtechmod.integration.nei.handlers.VacuumFreezerRecipeHandler;
 import gregtechmod.integration.nei.handlers.WiremillRecipeHandler;
 
@@ -50,9 +52,11 @@ public class NEI_GregTech_Config implements IConfigureNEI {
     new BlastRecipeHandler();
     new BronzeBlastRecipeHandler();
     new SawmillRecipeHandler();
+    new ThermalBoilerRecipeHandler();
     new ImplosionRecipeHandler();
     new FusionRecipeHandler();
     new DistillationRecipeHandler();
+    new ElectricCokeOvenRecipeHandler();
     new WiremillRecipeHandler();
     new AlloySmelterRecipeHandler();
     new CannerRecipeHandler();

@@ -1,7 +1,9 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.common.render.hologram.Grinder;
 
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.interfaces.IHologramProvider;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BaseMultiFluidWorkable;
 import gregtechmod.api.util.GT_FluidUtil;
@@ -15,7 +17,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class GT_MetaTileEntity_Grinder extends BaseMultiFluidWorkable {
+public class GT_MetaTileEntity_Grinder extends BaseMultiFluidWorkable  implements IHologramProvider {
 
   public GT_MetaTileEntity_Grinder(int aID, String mName) {
     super(aID, mName, RecipeMaps.GRINDER, 1, 0);
@@ -124,4 +126,15 @@ public class GT_MetaTileEntity_Grinder extends BaseMultiFluidWorkable {
   public int getCapacity() {
     return 10000;
   }
+  @Override
+  public gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition
+      getHologramDefinition() {
+    return new Grinder();
+  }
+
+  @Override
+  public byte getHologramFacing() {
+    return getBaseMetaTileEntity().getBackFacing();
+  }
+
 }

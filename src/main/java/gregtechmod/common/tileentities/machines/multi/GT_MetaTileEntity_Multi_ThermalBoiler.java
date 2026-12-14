@@ -1,10 +1,12 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.common.render.hologram.ThermalBoiler;
 
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.enums.GT_Items;
 import gregtechmod.api.enums.Materials;
 import gregtechmod.api.enums.OrePrefixes;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.interfaces.IHologramProvider;
 import gregtechmod.api.interfaces.IMetaTileEntity;
 import gregtechmod.api.interfaces.IRecipeWorkable;
 import gregtechmod.api.metatileentity.MetaTileEntity;
@@ -33,7 +35,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
-public class GT_MetaTileEntity_Multi_ThermalBoiler extends MTEWorkableMultiblock {
+public class GT_MetaTileEntity_Multi_ThermalBoiler extends MTEWorkableMultiblock  implements IHologramProvider {
 
   @Override
   public boolean isFacingValid(byte aFacing) {
@@ -367,4 +369,15 @@ public class GT_MetaTileEntity_Multi_ThermalBoiler extends MTEWorkableMultiblock
       }
     }
   }
+  @Override
+  public gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition
+      getHologramDefinition() {
+    return new ThermalBoiler();
+  }
+
+  @Override
+  public byte getHologramFacing() {
+    return getBaseMetaTileEntity().getBackFacing();
+  }
+
 }

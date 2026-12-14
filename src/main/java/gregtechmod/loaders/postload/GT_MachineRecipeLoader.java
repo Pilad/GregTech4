@@ -19,6 +19,7 @@ public class GT_MachineRecipeLoader implements Runnable {
     FusionReactorRecipes.load();
     ImplosionCompressorRecipes.load();
     DistillationRecipes.load();
+    ElectricCokeOvenRecipes.load();
     ElectrolyzerRecipes.load();
     MiscMachineRecipes.removeObsoleteRecipes();
     ChemicalRecipes.load();

@@ -1,6 +1,7 @@
 package gregtechmod.api.recipe;
 
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.interfaces.IMetaTileEntity;
 import gregtechmod.api.interfaces.IRecipeWorkable;
 import gregtechmod.api.util.GT_FluidUtil;
 import gregtechmod.api.util.GT_ItemStackUtil;
@@ -45,12 +46,25 @@ public class RecipeLogic {
   protected boolean wasNoEnergy;
 
   public RecipeLogic(RecipeMap<?> recipeMap, IRecipeWorkable machine) {
-    int inputs = machine.getInputItems().size();
-    int outputs = machine.getOutputItems().size();
-    int fluidIn = machine.getFluidInputs().size();
-    int fluidOut = machine.getFluidOutputs().size();
+    /*
+     * Hatch-based multiblocks expose their inventories only after the structure is formed, so at
+     * construction time their input/output lists are empty. Do not validate the recipe map for an
+     * unformed multiblock, otherwise every such machine would fail during registration.
+     */
+    boolean validateMap = recipeMap != null;
+    if (validateMap && machine.hasDynamicInventory()) {
+      if (!(machine instanceof IMetaTileEntity)
+          || !((IMetaTileEntity) machine).isStructComplete()) {
+        validateMap = false;
+      }
+    }
 
-    if (recipeMap != null) {
+    if (validateMap) {
+      int inputs = machine.getInputItems().size();
+      int outputs = machine.getOutputItems().size();
+      int fluidIn = machine.getFluidInputs().size();
+      int fluidOut = machine.getFluidOutputs().size();
+
       if (inputs < recipeMap.minInputs
           || inputs > recipeMap.maxInputs
           || outputs < recipeMap.minOutputs
@@ -73,7 +87,7 @@ public class RecipeLogic {
                 + "\n"
                 + recipeMap.toString());
       }
-    } else {
+    } else if (recipeMap == null) {
       GT_Log.log.warn(
           "RecipeMap for machine with class name "
               + machine.getClass().getSimpleName()

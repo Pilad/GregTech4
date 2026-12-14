@@ -1,7 +1,9 @@
 package gregtechmod.common.tileentities.energy.production.multi;
+import gregtechmod.common.render.hologram.GasTurbine;
 
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.interfaces.IHologramProvider;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.common.blocks.GT_BlockMetaID_Block;
 import gregtechmod.common.recipe.RecipeMaps;
@@ -10,7 +12,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import org.apache.commons.lang3.tuple.Pair;
 
-public class GT_MetaTileEntity_Multi_GasTurbine extends AbstractTurbine {
+public class GT_MetaTileEntity_Multi_GasTurbine extends AbstractTurbine  implements IHologramProvider {
 
   public GT_MetaTileEntity_Multi_GasTurbine(int aID, String mName) {
     super(aID, mName, RecipeMaps.TURBINE_FUELS);
@@ -52,4 +54,15 @@ public class GT_MetaTileEntity_Multi_GasTurbine extends AbstractTurbine {
   public String getDescription() {
     return "metatileentity.GT_Multi_GasTurbine.tooltip";
   }
+  @Override
+  public gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition
+      getHologramDefinition() {
+    return new GasTurbine();
+  }
+
+  @Override
+  public byte getHologramFacing() {
+    return getBaseMetaTileEntity().getBackFacing();
+  }
+
 }

@@ -1,7 +1,9 @@
 package gregtechmod.common.tileentities.energy.production.multi;
+import gregtechmod.common.render.hologram.PlasmaTurbine;
 
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.interfaces.IHologramProvider;
 import gregtechmod.api.interfaces.IMetaTileEntity;
 import gregtechmod.common.blocks.GT_BlockMetaID_Block;
 import gregtechmod.common.recipe.RecipeMaps;
@@ -11,7 +13,7 @@ import net.minecraft.util.IIcon;
 import org.apache.commons.lang3.tuple.Pair;
 
 /** @author TheDarkDnKTv */
-public class MultiPlasmaTurbine extends AbstractTurbine {
+public class MultiPlasmaTurbine extends AbstractTurbine  implements IHologramProvider {
 
   public MultiPlasmaTurbine(int aID, String aName) {
     super(aID, aName, RecipeMaps.PLASMA_FUELS);
@@ -51,4 +53,15 @@ public class MultiPlasmaTurbine extends AbstractTurbine {
   public int getPollutionPerTick(ItemStack aStack) {
     return 0;
   }
+  @Override
+  public gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition
+      getHologramDefinition() {
+    return new PlasmaTurbine();
+  }
+
+  @Override
+  public byte getHologramFacing() {
+    return getBaseMetaTileEntity().getBackFacing();
+  }
+
 }

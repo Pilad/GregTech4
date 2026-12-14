@@ -293,7 +293,9 @@ public class GT_GUIHandler implements IGuiHandler {
       return new GT_Container_MaintenanceHatch(player.inventory, (IGregTechTileEntity) tTileEntity);
     if (ID == 156)
       return new GT_Container_MultiMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    // free 157-158
+    if (ID == 157)
+      return new GT_Container_MultiMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
+    // free 158
     if (ID == 159)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
     if (ID == 160)
@@ -549,7 +551,9 @@ public class GT_GUIHandler implements IGuiHandler {
           player.inventory, (IGregTechTileEntity) tTileEntity);
     if (ID == 156)
       return new GT_GUIContainer_MultiMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    // free 157-158
+    if (ID == 157)
+      return new GT_GUIContainer_MultiMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
+    // free 158
     if (ID == 159)
       return new GT_GUIContainer_BasicMachine_Lathe(
           player.inventory, (IGregTechTileEntity) tTileEntity, "GT_Lathe.name", "Lathe.png");

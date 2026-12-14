@@ -1,7 +1,9 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.common.render.hologram.VacuumFreezer;
 
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.interfaces.IHologramProvider;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BaseMultiWorkable;
 import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
@@ -11,7 +13,7 @@ import java.util.List;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 
-public class GT_MetaTileEntity_VacuumFreezer extends BaseMultiWorkable {
+public class GT_MetaTileEntity_VacuumFreezer extends BaseMultiWorkable  implements IHologramProvider {
 
   public GT_MetaTileEntity_VacuumFreezer(int aID, String mName) {
     super(aID, mName, RecipeMaps.VACUUM_FREEZER);
@@ -109,4 +111,15 @@ public class GT_MetaTileEntity_VacuumFreezer extends BaseMultiWorkable {
         .addNote("gt.mbtt.core.air", 1)
         .build();
   }
+  @Override
+  public gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition
+      getHologramDefinition() {
+    return new VacuumFreezer();
+  }
+
+  @Override
+  public byte getHologramFacing() {
+    return getBaseMetaTileEntity().getFrontFacing();
+  }
+
 }

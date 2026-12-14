@@ -274,6 +274,10 @@ public enum GT_Items implements IItemContainer {
   Pipe_Platinum_Medium,
   Pipe_Platinum_Large,
 
+  Hologram_Projector,
+
+  Coke,
+
   NULL;
 
   public static final GT_Items[] SPRAY_CAN_DYES = {

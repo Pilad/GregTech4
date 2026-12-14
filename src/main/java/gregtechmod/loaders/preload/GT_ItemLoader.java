@@ -10,6 +10,7 @@ import gregtechmod.api.enums.OrePrefixes;
 import gregtechmod.api.items.GT_Durable_Item;
 import gregtechmod.api.items.GT_File_Item;
 import gregtechmod.api.items.GT_Generic_Item;
+import gregtechmod.api.items.GT_Hologram_Projector_Item;
 import gregtechmod.api.items.GT_Saw_Item;
 import gregtechmod.api.items.GT_Scoop_Item;
 import gregtechmod.api.items.GT_Screwdriver_Item;
@@ -448,6 +449,9 @@ public class GT_ItemLoader implements Runnable {
             "mc_guffim_239",
             "item.GregTech_MetaGenerated_Item_01.mc_guffim_239.tooltip",
             null));
+    GT_Items.Coke.set(
+        tMetaGenerated.addItem(
+            730, "coke", "", null, "fuelCoke", "itemCoke"));
     if (GregTech_API.DEBUG_MODE) {
       tMetaGenerated.addItem(
           700,
@@ -910,6 +914,8 @@ public class GT_ItemLoader implements Runnable {
         GregTech_API.constructEmptyElectricToolItem("Empty_Screwdriver_Electric", 16, 140);
     GT_Items.Tool_Hammer_Plastic.set(
         (GregTech_API.sItemList[142] = new GT_SoftHammer_Item("GT_Hammer_Plastic", 1280, 5)));
+    GT_Items.Hologram_Projector.set(
+        (GregTech_API.sItemList[143] = new GT_Hologram_Projector_Item("GT_Hologram_Projector")));
 
     GT_Log.log.info("Register items");
     GameRegistry.registerItem(GregTech_API.sItemList[0], "materials");
@@ -1035,6 +1041,7 @@ public class GT_ItemLoader implements Runnable {
     GameRegistry.registerItem(GregTech_API.sItemList[140], "electric_screwdriver");
     GameRegistry.registerItem(GregTech_API.sItemList[141], "empty_electric_screwdriver");
     GameRegistry.registerItem(GregTech_API.sItemList[142], "plastic_mallet");
+    GameRegistry.registerItem(GregTech_API.sItemList[143], "hologram_projector");
 
     GT_Log.log.info("Loading tools");
     for (Item item : GregTech_API.sItemList) {

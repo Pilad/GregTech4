@@ -41,6 +41,11 @@ public abstract class MTEWorkableMultiblock extends MetaTileEntityMultiblock
   }
 
   @Override
+  public boolean hasDynamicInventory() {
+    return true;
+  }
+
+  @Override
   public boolean isGivingInformation() {
     return true;
   }
@@ -218,7 +223,7 @@ public abstract class MTEWorkableMultiblock extends MetaTileEntityMultiblock
 
     @Override
     protected boolean updateRecipeProgress() {
-      if (!getMachine1()
+      if (getMachine1()
           .drainEnergyInput((int) (EUt * (2.0D - (getMachine1().mEfficiency / 100.0D))))) {
         if ((progressTime +=
                 progressTimeManipulator.applyAsInt((int) Math.pow(2, overclockersCount)))

@@ -261,7 +261,7 @@ public class GregTech_API {
       VOLTAGE_INSANE = 8192,
       VOLTAGE_LUDICROUS = 32768,
       VOLTAGE_ZPM = 131072,
-      VOLTAGE_ULTIMATE = 1000000;
+      VOLTAGE_ULTIMATE = 524288;
 
   public static final int[] VOLTAGES =
       new int[] {

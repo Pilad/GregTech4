@@ -3,6 +3,7 @@ package gregtechmod.common;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import gregtechmod.GT_Mod;
 import gregtechmod.api.util.GT_ItemStackUtil;
+import gregtechmod.common.render.GT_HologramRenderer;
 import gregtechmod.common.render.GT_MetaGenerated_Item_Renderer;
 import gregtechmod.common.render.GT_Renderer;
 import net.minecraft.client.Minecraft;
@@ -26,6 +27,7 @@ public class GT_Client extends GT_Proxy {
   @Override
   public boolean registerRenderers() {
     new GT_MetaGenerated_Item_Renderer();
+    net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new GT_HologramRenderer());
     return true;
   }
 

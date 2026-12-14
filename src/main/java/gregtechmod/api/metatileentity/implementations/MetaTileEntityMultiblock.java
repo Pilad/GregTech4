@@ -575,7 +575,7 @@ public abstract class MetaTileEntityMultiblock extends MetaTileEntity {
       }
     }
 
-    return energy <= value;
+    return energy >= value;
   }
 
   public boolean hasInventoryBeenModified() {

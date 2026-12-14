@@ -1,7 +1,9 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.common.render.hologram.BlastFurnace;
 
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.interfaces.IHologramProvider;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BaseMultiWorkable;
 import gregtechmod.api.recipe.RecipeMap;
@@ -18,7 +20,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
 
-public class GT_MetaTileEntity_BlastFurnace extends BaseMultiWorkable {
+public class GT_MetaTileEntity_BlastFurnace extends BaseMultiWorkable  implements IHologramProvider {
 
   public int mHeatCapacity = 0, mHeatingCoilTier = 0;
 
@@ -167,4 +169,15 @@ public class GT_MetaTileEntity_BlastFurnace extends BaseMultiWorkable {
   public boolean allowPutStack(int aIndex, byte aSide, ItemStack aStack) {
     return aIndex < 2 && !GT_ItemStackUtil.areStacksEqual(aStack, mInventory[aIndex == 0 ? 1 : 0]);
   }
+  @Override
+  public gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition
+      getHologramDefinition() {
+    return new BlastFurnace();
+  }
+
+  @Override
+  public byte getHologramFacing() {
+    return getBaseMetaTileEntity().getBackFacing();
+  }
+
 }

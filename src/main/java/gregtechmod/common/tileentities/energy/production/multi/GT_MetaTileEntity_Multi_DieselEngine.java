@@ -1,4 +1,5 @@
 package gregtechmod.common.tileentities.energy.production.multi;
+import gregtechmod.common.render.hologram.DieselEngine;
 
 import java.lang.ref.WeakReference;
 import java.util.List;
@@ -7,6 +8,7 @@ import java.util.function.IntSupplier;
 
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.interfaces.IHologramProvider;
 import gregtechmod.api.interfaces.IMetaTileEntity;
 import gregtechmod.api.interfaces.IRecipeWorkable;
 import gregtechmod.api.metatileentity.MetaTileEntity;
@@ -39,7 +41,7 @@ import net.minecraftforge.fluids.FluidStack;
  * Fuel is piped into an Input Hatch, and the exhaust has to be vented through a Muffler Hatch,
  * otherwise the structure will not form.
  */
-public class GT_MetaTileEntity_Multi_DieselEngine extends MTEWorkableMultiblock {
+public class GT_MetaTileEntity_Multi_DieselEngine extends MTEWorkableMultiblock  implements IHologramProvider {
 
 	/** EU/t this engine pushes into the Dynamo Hatches */
 	public static final int ENGINE_OUTPUT_EU = 2048;
@@ -349,4 +351,15 @@ public class GT_MetaTileEntity_Multi_DieselEngine extends MTEWorkableMultiblock 
 			return (GT_MetaTileEntity_Multi_DieselEngine) metaTileEntity.get();
 		}
 	}
+  @Override
+  public gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition
+      getHologramDefinition() {
+    return new DieselEngine();
+  }
+
+  @Override
+  public byte getHologramFacing() {
+    return getBaseMetaTileEntity().getBackFacing();
+  }
+
 }
