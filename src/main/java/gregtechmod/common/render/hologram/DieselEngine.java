@@ -1,11 +1,12 @@
 package gregtechmod.common.render.hologram;
 
+import gregtechmod.api.enums.GT_Casings;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition;
 import net.minecraft.block.Block;
 
 /**
- * Diesel Engine: 3x3x4 reinforced-casing (meta 14) hull behind the controller. Middle rings allow
+ * Diesel Engine: 3x3x4 reinforced casing (GT_Casings.REINFORCED) hull behind the controller. Middle rings allow
  * Input/Maintenance/Muffler hatches ('H'), the last ring is closed by a Dynamo Hatch ('D'). The
  * center bore is hollow. Uses the back facing.
  */
@@ -30,7 +31,7 @@ public class DieselEngine implements IStructureDefinition {
 
   @Override
   public int getMeta(char c) {
-    return (c == 'B' || c == 'H') ? 14 : 0;
+    return (c == 'B' || c == 'H') ? GT_Casings.REINFORCED.META : 0;
   }
 
   @Override

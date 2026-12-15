@@ -1,11 +1,12 @@
 package gregtechmod.common.render.hologram;
 
+import gregtechmod.api.enums.GT_Casings;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition;
 import net.minecraft.block.Block;
 
 /**
- * Plasma Turbine: 3x3x4 advanced-casing (meta 15) hull behind the controller. Middle rings allow
+ * Plasma Turbine: 3x3x4 advanced casing (GT_Casings.ADVANCED) hull behind the controller. Middle rings allow
  * Input/Output/Maintenance hatches ('H'), the last ring is closed by a Dynamo Hatch ('D'). The
  * center bore is hollow. Uses the back facing.
  */
@@ -30,7 +31,7 @@ public class PlasmaTurbine implements IStructureDefinition {
 
   @Override
   public int getMeta(char c) {
-    return (c == 'C' || c == 'H') ? 15 : 0;
+    return (c == 'C' || c == 'H') ? GT_Casings.ADVANCED.META : 0;
   }
 
   @Override

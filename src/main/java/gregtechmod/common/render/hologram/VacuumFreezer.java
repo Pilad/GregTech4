@@ -1,12 +1,13 @@
 package gregtechmod.common.render.hologram;
 
+import gregtechmod.api.enums.GT_Casings;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition;
 import net.minecraft.block.Block;
 
 /**
  * Vacuum Freezer: 3x3x3 casing box below the controller, hollow center. The 6 face-center cells
- * use advanced casing (meta 15), the rest reinforced (meta 14).
+ * use advanced casing (GT_Casings.ADVANCED), the rest reinforced casing (GT_Casings.REINFORCED).
  */
 public class VacuumFreezer implements IStructureDefinition {
 
@@ -30,8 +31,8 @@ public class VacuumFreezer implements IStructureDefinition {
 
   @Override
   public int getMeta(char c) {
-    if (c == 'B') return 15;
-    if (c == 'A') return 14;
+    if (c == 'B') return GT_Casings.ADVANCED.META;
+    if (c == 'A') return GT_Casings.REINFORCED.META;
     return 0;
   }
 

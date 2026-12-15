@@ -1,11 +1,12 @@
 package gregtechmod.common.render.hologram;
 
+import gregtechmod.api.enums.GT_Casings;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition;
 import net.minecraft.block.Block;
 
 /**
- * Fusion Reactor: coil ring ('L', meta 1) inside an advanced-casing (meta 15) hull. E/I/O mark
+ * Fusion Reactor: coil ring ('L', meta 1) inside an advanced casing (GT_Casings.ADVANCED) hull. E/I/O mark
  * positions that accept an Energy Injector / Plasma Injector / Plasma Extractor instead of plain
  * casing. The controller forms the fourth cardinal pillar.
  */
@@ -80,7 +81,7 @@ public class FusionComputer implements IStructureDefinition {
   @Override
   public int getMeta(char c) {
     if (c == 'L') return 1;
-    if (c == 'A' || c == 'E' || c == 'I' || c == 'O') return 15;
+    if (c == 'A' || c == 'E' || c == 'I' || c == 'O') return GT_Casings.ADVANCED.META;
     return 0;
   }
 

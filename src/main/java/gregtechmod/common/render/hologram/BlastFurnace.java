@@ -1,5 +1,6 @@
 package gregtechmod.common.render.hologram;
 
+import gregtechmod.api.enums.GT_Casings;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition;
 import net.minecraft.block.Block;
@@ -29,7 +30,7 @@ public class BlastFurnace implements IStructureDefinition {
 
   @Override
   public int getMeta(char c) {
-    return c == 'A' ? 13 : 0;
+    return c == 'A' ? GT_Casings.STANDARD.META : 0;
   }
 
   @Override

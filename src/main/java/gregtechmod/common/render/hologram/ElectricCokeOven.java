@@ -1,5 +1,6 @@
 package gregtechmod.common.render.hologram;
 
+import gregtechmod.api.enums.GT_Casings;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.common.render.GT_StructureHologramBuilder.IStructureDefinition;
 import net.minecraft.block.Block;
@@ -41,7 +42,7 @@ public class ElectricCokeOven implements IStructureDefinition {
   @Override
   public int getMeta(char c) {
     // '2' is the middle layer, which may mix casings; show the reinforced one as the default.
-    return c == '2' ? 14 : 13;
+    return c == '2' ? GT_Casings.REINFORCED.META : GT_Casings.STANDARD.META;
   }
 
   @Override
