@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.interfaces.ICoverable;
@@ -37,12 +38,12 @@ public class GT_GUICoverDoesWork extends GT_GUICover {
         (coverData & 0x2) > 0 ? "Machine idle" : "Recipe progress",
         START_X + 3 * SPACE_X,
         4 + START_Y,
-        0x555555);
+        GT_Colors.DARK_GRAY);
     fontRendererObj.drawString(
         (coverData & 0x1) > 0 ? "Inverted" : "Normal",
         START_X + 3 * SPACE_X,
         4 + START_Y + SPACE_Y,
-        0x555555);
+        GT_Colors.DARK_GRAY);
   }
 
   @Override

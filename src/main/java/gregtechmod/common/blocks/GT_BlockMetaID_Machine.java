@@ -1,5 +1,6 @@
 package gregtechmod.common.blocks;
 
+import gregtechmod.api.util.GT_Colors;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.GregTech_API;
@@ -68,7 +69,7 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
   public static final int HATCH_OVERLAY_THERMAL_BOILER_GLASS_ACTIVE = 13;
   /** GT5 energy overlay tints for LV, MV, HV, EV and IV. */
   public static final int[] ENERGY_HATCH_OVERLAY_COLORS = {
-    0xDCDCDC, 0xFF6400, 0xFFFF1E, 0x808080, 0xF0F0F5
+    GT_Colors.ENERGY_LV, GT_Colors.ENERGY_MV, GT_Colors.ENERGY_HV, GT_Colors.GRAY, GT_Colors.ENERGY_IV
   };
 
   public GT_BlockMetaID_Machine() {

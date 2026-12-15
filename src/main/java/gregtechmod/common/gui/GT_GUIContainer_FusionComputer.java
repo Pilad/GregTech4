@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.gui.GT_GUIContainerMetaTile_Machine;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
@@ -22,7 +23,7 @@ public class GT_GUIContainer_FusionComputer extends GT_GUIContainerMetaTile_Mach
       GT_Container_FusionComputer m = (GT_Container_FusionComputer) mContainer;
       if (m.mDisplayErrorCode.get() > 0)
         fontRenderer.drawString(
-            StatCollector.translateToLocalFormatted("metatileentity.status.malfunction.6"), 7, 100, 0xF00000);
+            StatCollector.translateToLocalFormatted("metatileentity.status.malfunction.6"), 7, 100, GT_Colors.DARK_RED);
     }
   }
 

@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.gui.GT_GUIContainerMetaTile_Machine;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
@@ -27,7 +28,7 @@ public class GT_GUIContainer_VacuumFreezer extends GT_GUIContainerMetaTile_Machi
     fontRenderer.drawString(StatCollector.translateToLocalFormatted("metatileentity.GT_VacuumFreezer.name"), 8, 4, 4210752);
     if (!((GT_Container_VacuumFreezer) mContainer).mMachine.get())
       fontRenderer.drawString(
-          StatCollector.translateToLocalFormatted("metatileentity.status.multiblock.incomplete"), 8, ySize - 103, 0xF00000);
+          StatCollector.translateToLocalFormatted("metatileentity.status.multiblock.incomplete"), 8, ySize - 103, GT_Colors.DARK_RED);
   }
 
   @Override

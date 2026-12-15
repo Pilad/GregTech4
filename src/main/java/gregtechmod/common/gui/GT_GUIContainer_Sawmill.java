@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.gui.GT_GUIContainerMetaTile_Machine;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
@@ -21,7 +22,7 @@ public class GT_GUIContainer_Sawmill extends GT_GUIContainerMetaTile_Machine {
     fontRenderer.drawString(StatCollector.translateToLocalFormatted("metatileentity.GT_Sawmill.name"), 8, 4, 4210752);
     if (!((GT_Container_Sawmill) mContainer).mMachine.get())
       fontRenderer.drawString(
-          StatCollector.translateToLocalFormatted("metatileentity.status.multiblock.incomplete"), 8, ySize - 104, 0xF00000);
+          StatCollector.translateToLocalFormatted("metatileentity.status.multiblock.incomplete"), 8, ySize - 104, GT_Colors.DARK_RED);
     if (((mContainer).mDisplayErrorCode.get() & 1) != 0)
       fontRenderer.drawString(
           StatCollector.translateToLocalFormatted("metatileentity.NOT_ENOUGH_ENERGY"), 8, ySize - 94, 4210752);

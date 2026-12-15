@@ -1,5 +1,6 @@
 package gregtechmod.integration.nei.handlers;
 
+import gregtechmod.api.util.GT_Colors;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.recipe.Recipe;
 import gregtechmod.api.recipe.RecipeMap;
@@ -103,19 +104,19 @@ public class FusionRecipeHandler extends GT_RecipeHandler {
         30,
         80,
         StatCollector.translateToLocalFormatted("nei.fusion_reactor.info.1", GT_Utility.parseNumberToString(t.mStartEU)),
-        0xFF000000,
+        GT_Colors.ARGB_BLACK,
         false);
     drawText(
         30,
         90,
         StatCollector.translateToLocalFormatted("nei.extras.eut", GT_Utility.parseNumberToString(t.mEUt)),
-        0xFF000000,
+        GT_Colors.ARGB_BLACK,
         false);
     drawText(
         30,
         100,
         StatCollector.translateToLocalFormatted("nei.extras.time", GT_Utility.parseNumberToString(t.mDuration * 1.0D / 20.0D)),
-        0xFF000000,
+        GT_Colors.ARGB_BLACK,
         false);
     if (t.mEUt < 0)
       drawText(
@@ -123,7 +124,7 @@ public class FusionRecipeHandler extends GT_RecipeHandler {
           110,
           StatCollector.translateToLocalFormatted(
               "nei.fusion_reactor.info.2", GT_Utility.parseNumberToString(-t.mEUt * t.mDuration)),
-          0xFF000000,
+          GT_Colors.ARGB_BLACK,
           false);
     else
       drawText(
@@ -131,7 +132,7 @@ public class FusionRecipeHandler extends GT_RecipeHandler {
           110,
           StatCollector.translateToLocalFormatted(
               "nei.fusion_reactor.info.2", GT_Utility.parseNumberToString(t.mEUt * t.mDuration)),
-          0xFF000000,
+          GT_Colors.ARGB_BLACK,
           false);
   }
 }

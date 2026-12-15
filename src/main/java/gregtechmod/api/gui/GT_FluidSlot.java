@@ -1,5 +1,6 @@
 package gregtechmod.api.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -134,7 +135,7 @@ public class GT_FluidSlot extends Slot {
       if (renderAmount) {
         int amount = fluid.amount / 1000;
         if (amount > 0)
-          GTRenderHelper.drawStackAmount(posX, posY, 0xFFFFFF, Integer.toString(amount));
+          GTRenderHelper.drawStackAmount(posX, posY, GT_Colors.WHITE, Integer.toString(amount));
       }
     }
 

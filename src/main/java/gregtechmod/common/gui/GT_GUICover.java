@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.GregTech_API;
@@ -112,7 +113,7 @@ public abstract class GT_GUICover extends GuiScreen {
   }
 
   protected void drawExtras(int mouseX, int mouseY, float partialTicks) {
-    fontRendererObj.drawString(header, 25, 9, 0x222222);
+    fontRendererObj.drawString(header, 25, 9, GT_Colors.DARK_TEXT);
   }
 
   protected void sendData(int newData) {

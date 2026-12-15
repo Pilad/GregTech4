@@ -1,5 +1,6 @@
 package gregtechmod.api.metatileentity;
 
+import gregtechmod.api.util.GT_Colors;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.enums.GT_Items;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
@@ -1309,7 +1310,7 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
     if (hasValidMetaTileEntity())
       return mMetaTileEntity.getHatchOverlayColor(
           aSide, getFrontFacing(), mActive, getOutputRedstoneSignal(aSide) > 0);
-    return 0xFFFFFF;
+    return GT_Colors.WHITE;
   }
 
   public boolean hasValidMetaTileEntity() {

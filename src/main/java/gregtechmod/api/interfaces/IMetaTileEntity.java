@@ -1,5 +1,6 @@
 package gregtechmod.api.interfaces;
 
+import gregtechmod.api.util.GT_Colors;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.util.GT_Config;
@@ -293,7 +294,7 @@ public interface IMetaTileEntity extends ISidedInventory, IFluidTank, IFluidHand
   /** RGB tint for hatch overlay layers (0xRRGGBB). */
   default int getHatchOverlayColor(
       byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
-    return 0xFFFFFF;
+    return GT_Colors.WHITE;
   }
 
   /**

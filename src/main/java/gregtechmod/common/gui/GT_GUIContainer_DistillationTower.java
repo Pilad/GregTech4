@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.gui.GT_GUIContainerMetaTile_Machine;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
@@ -22,7 +23,7 @@ public class GT_GUIContainer_DistillationTower extends GT_GUIContainerMetaTile_M
         StatCollector.translateToLocalFormatted("metatileentity.GT_DistillationTower.name"), 116, 4, 60, 4210752);
     if (!((GT_Container_DistillationTower) mContainer).mMachine.get())
       fontRenderer.drawSplitString(
-          StatCollector.translateToLocalFormatted("metatileentity.status.multiblock.incomplete"), 116, 30, 60, 0xF00000);
+          StatCollector.translateToLocalFormatted("metatileentity.status.multiblock.incomplete"), 116, 30, 60, GT_Colors.DARK_RED);
     if (((mContainer).mDisplayErrorCode.get() & 1) != 0)
       fontRenderer.drawSplitString(
           StatCollector.translateToLocalFormatted("metatileentity.NOT_ENOUGH_ENERGY"), 116, 48, 60, 4210752);

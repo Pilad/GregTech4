@@ -1,5 +1,6 @@
 package gregtechmod.integration.nei.handlers;
 
+import gregtechmod.api.util.GT_Colors;
 import gregtechmod.api.recipe.Recipe;
 import gregtechmod.api.recipe.RecipeMap;
 import gregtechmod.api.util.GT_Log;
@@ -84,7 +85,7 @@ public class BronzeBlastRecipeHandler extends BlastRecipeHandler {
         30,
         90,
         StatCollector.translateToLocalFormatted("nei.extras.time", GT_Utility.parseNumberToString(time * 1.0D / 20.0D)),
-        0xFF000000,
+        GT_Colors.ARGB_BLACK,
         false);
   }
 }

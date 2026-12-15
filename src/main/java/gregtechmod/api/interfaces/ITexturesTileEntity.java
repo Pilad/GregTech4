@@ -1,5 +1,6 @@
 package gregtechmod.api.interfaces;
 
+import gregtechmod.api.util.GT_Colors;
 import net.minecraft.util.IIcon;
 
 public interface ITexturesTileEntity {
@@ -13,6 +14,6 @@ public interface ITexturesTileEntity {
   }
 
   default int getTextureLayerColor(byte aSide, byte aMeta, int aLayer) {
-    return 0xFFFFFF;
+    return GT_Colors.WHITE;
   }
 }

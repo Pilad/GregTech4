@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.interfaces.ICoverable;
@@ -26,7 +27,7 @@ public class GT_GUICoverWireless extends GT_GUICover {
   @Override
   protected void drawExtras(int mouseX, int mouseY, float partialTicks) {
     super.drawExtras(mouseX, mouseY, partialTicks);
-    fontRendererObj.drawString("Frequency", START_X + 4 * SPACE_X, 4 + START_Y, 0x555555);
+    fontRendererObj.drawString("Frequency", START_X + 4 * SPACE_X, 4 + START_Y, GT_Colors.DARK_GRAY);
     if (field != null) field.drawTextBox();
   }
 

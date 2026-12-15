@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.gui.GT_GUIContainerMetaTile_Machine;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
@@ -29,7 +30,7 @@ public class GT_GUIContainer_BlastFurnace extends GT_GUIContainerMetaTile_Machin
           4210752);
     else
       fontRenderer.drawString(
-          StatCollector.translateToLocalFormatted("metatileentity.status.multiblock.incomplete"), 8, ySize - 103, 0xF00000);
+          StatCollector.translateToLocalFormatted("metatileentity.status.multiblock.incomplete"), 8, ySize - 103, GT_Colors.DARK_RED);
     if (((mContainer).mDisplayErrorCode.get() & 1) != 0)
       fontRenderer.drawString(
           StatCollector.translateToLocalFormatted("metatileentity.NOT_ENOUGH_ENERGY"), 8, ySize - 94, 4210752);

@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.interfaces.ICoverable;
@@ -33,11 +34,11 @@ public class GT_GUICoverControlsWork extends GT_GUICover {
   protected void drawExtras(int mouseX, int mouseY, float partialTicks) {
     super.drawExtras(mouseX, mouseY, partialTicks);
     fontRendererObj.drawString(
-        "Enable with Redstone", START_X + 2 * SPACE_X, 4 + START_Y, 0x555555);
+        "Enable with Redstone", START_X + 2 * SPACE_X, 4 + START_Y, GT_Colors.DARK_GRAY);
     fontRendererObj.drawString(
-        "Disable with Redstone", START_X + 2 * SPACE_X, 4 + START_Y + SPACE_Y, 0x555555);
+        "Disable with Redstone", START_X + 2 * SPACE_X, 4 + START_Y + SPACE_Y, GT_Colors.DARK_GRAY);
     fontRendererObj.drawString(
-        "Disable machine", START_X + 2 * SPACE_X, 4 + START_Y + 2 * SPACE_Y, 0x555555);
+        "Disable machine", START_X + 2 * SPACE_X, 4 + START_Y + 2 * SPACE_Y, GT_Colors.DARK_GRAY);
   }
 
   @Override

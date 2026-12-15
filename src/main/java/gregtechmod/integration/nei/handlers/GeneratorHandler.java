@@ -1,5 +1,6 @@
 package gregtechmod.integration.nei.handlers;
 
+import gregtechmod.api.util.GT_Colors;
 import codechicken.nei.recipe.TemplateRecipeHandler;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.recipe.Recipe;
@@ -113,7 +114,7 @@ public class GeneratorHandler extends GT_RecipeHandler {
         80,
         StatCollector.translateToLocalFormatted(
             "nei.extras.eu_total", GT_Utility.parseNumberToString(rec.mDuration * rec.mEUt)),
-        0xFF000000,
+        GT_Colors.ARGB_BLACK,
         false);
   }
 }

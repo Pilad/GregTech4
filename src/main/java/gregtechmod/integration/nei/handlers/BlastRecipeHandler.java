@@ -1,5 +1,6 @@
 package gregtechmod.integration.nei.handlers;
 
+import gregtechmod.api.util.GT_Colors;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.recipe.Recipe;
 import gregtechmod.api.recipe.RecipeMap;
@@ -95,13 +96,13 @@ public class BlastRecipeHandler extends GT_RecipeHandler {
         StatCollector.translateToLocalFormatted(
             "nei.extras.eu_total",
             GT_Utility.parseNumberToString(time * ((CachedBlastRecipe) arecipes.get(recipe)).mEUt)),
-        0xFF000000,
+        GT_Colors.ARGB_BLACK,
         false);
     drawText(
         30,
         90,
         StatCollector.translateToLocalFormatted("nei.extras.time", GT_Utility.parseNumberToString(time * 1.0D / 20.0D)),
-        0xFF000000,
+        GT_Colors.ARGB_BLACK,
         false);
     drawText(
         30,
@@ -109,7 +110,7 @@ public class BlastRecipeHandler extends GT_RecipeHandler {
         StatCollector.translateToLocalFormatted(
             "nei.extras.eut",
             GT_Utility.parseNumberToString(((CachedBlastRecipe) arecipes.get(recipe)).mEUt)),
-        0xFF000000,
+        GT_Colors.ARGB_BLACK,
         false);
     drawText(
         30,
@@ -117,7 +118,7 @@ public class BlastRecipeHandler extends GT_RecipeHandler {
         StatCollector.translateToLocalFormatted(
             "nei.blast_furnance.info",
             GT_Utility.parseNumberToString(((CachedBlastRecipe) arecipes.get(recipe)).minTemp)),
-        0xFF000000,
+        GT_Colors.ARGB_BLACK,
         false);
   }
 }

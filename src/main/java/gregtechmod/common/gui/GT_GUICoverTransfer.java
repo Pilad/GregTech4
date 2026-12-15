@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.interfaces.ICoverable;
@@ -44,9 +45,9 @@ public class GT_GUICoverTransfer extends GT_GUICover {
   @Override
   protected void drawExtras(int mouseX, int mouseY, float partialTicks) {
     super.drawExtras(mouseX, mouseY, partialTicks);
-    fontRendererObj.drawString("Import/Export", START_X + 3 * SPACE_X, 3 + START_Y, 0x555555);
-    fontRendererObj.drawString("Conditional", START_X + 3 * SPACE_X, 3 + START_Y + SPACE_Y, 0x555555);
-    fontRendererObj.drawString("Enable Input", START_X + 3 * SPACE_X, 3 + START_Y + 2 * SPACE_Y, 0x555555);
+    fontRendererObj.drawString("Import/Export", START_X + 3 * SPACE_X, 3 + START_Y, GT_Colors.DARK_GRAY);
+    fontRendererObj.drawString("Conditional", START_X + 3 * SPACE_X, 3 + START_Y + SPACE_Y, GT_Colors.DARK_GRAY);
+    fontRendererObj.drawString("Enable Input", START_X + 3 * SPACE_X, 3 + START_Y + 2 * SPACE_Y, GT_Colors.DARK_GRAY);
   }
 
   @Override

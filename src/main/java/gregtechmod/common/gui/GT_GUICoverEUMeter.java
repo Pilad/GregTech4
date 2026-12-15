@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.interfaces.ICoverable;
@@ -44,20 +45,20 @@ public class GT_GUICoverEUMeter extends GT_GUICover {
   @Override
   protected void drawExtras(int mouseX, int mouseY, float partialTicks) {
     super.drawExtras(mouseX, mouseY, partialTicks);
-    fontRendererObj.drawString("Int. EU", START_X + SPACE_X, 4 + START_Y, 0x555555);
-    fontRendererObj.drawString("Universal", START_X + SPACE_X, 4 + START_Y + SPACE_Y, 0x555555);
-    fontRendererObj.drawString("Steam", START_X + SPACE_X, 4 + START_Y + 2 * SPACE_Y, 0x555555);
+    fontRendererObj.drawString("Int. EU", START_X + SPACE_X, 4 + START_Y, GT_Colors.DARK_GRAY);
+    fontRendererObj.drawString("Universal", START_X + SPACE_X, 4 + START_Y + SPACE_Y, GT_Colors.DARK_GRAY);
+    fontRendererObj.drawString("Steam", START_X + SPACE_X, 4 + START_Y + 2 * SPACE_Y, GT_Colors.DARK_GRAY);
     fontRendererObj.drawString(
-        "Avg. Input", START_X + 5 * SPACE_X, 4 + START_Y + SPACE_Y, 0x555555);
+        "Avg. Input", START_X + 5 * SPACE_X, 4 + START_Y + SPACE_Y, GT_Colors.DARK_GRAY);
     fontRendererObj.drawString(
-        "Avg. Output", START_X + 5 * SPACE_X, 4 + START_Y + 2 * SPACE_Y, 0x555555);
+        "Avg. Output", START_X + 5 * SPACE_X, 4 + START_Y + 2 * SPACE_Y, GT_Colors.DARK_GRAY);
     fontRendererObj.drawString(
-        "RF Storage", START_X + 5 * SPACE_X, 4 + START_Y, 0x555555);
+        "RF Storage", START_X + 5 * SPACE_X, 4 + START_Y, GT_Colors.DARK_GRAY);
     fontRendererObj.drawString(
         (coverData & 0x1) > 0 ? "Inverted" : "Normal",
         START_X + SPACE_X,
         8 + START_Y + 3 * SPACE_Y,
-        0x555555);
+        GT_Colors.DARK_GRAY);
   }
 
   @Override

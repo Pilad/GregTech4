@@ -1,5 +1,6 @@
 package gregtechmod.integration.nei.handlers;
 
+import gregtechmod.api.util.GT_Colors;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.recipe.Recipe;
 import gregtechmod.api.recipe.RecipeMap;
@@ -120,14 +121,14 @@ public class CentrifugeRecipeHandler extends GT_RecipeHandler {
         30,
         90,
         StatCollector.translateToLocalFormatted("nei.extras.eu_total", GT_Utility.parseNumberToString(rec.mDuration * 5)),
-        0xFF000000,
+        GT_Colors.ARGB_BLACK,
         false);
     drawText(
         30,
         100,
         StatCollector.translateToLocalFormatted(
             "nei.extras.time", GT_Utility.parseNumberToString(rec.mDuration * 1.0D / 20.0D)),
-        0xFF000000,
+        GT_Colors.ARGB_BLACK,
         false);
   }
 }

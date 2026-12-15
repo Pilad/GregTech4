@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.interfaces.ICoverable;
@@ -63,17 +64,17 @@ public class GT_GUICoverConfig extends GuiScreen {
   public void drawScreen(int mouseX, int mouseY, float partialTicks) {
     drawDefaultBackground();
     super.drawScreen(mouseX, mouseY, partialTicks);
-    drawCenteredString(fontRendererObj, displayName(), width / 2, height / 2 - 72, 0xFFFFFF);
+    drawCenteredString(fontRendererObj, displayName(), width / 2, height / 2 - 72, GT_Colors.WHITE);
     String mode =
         modeCount > 1
             ? "Mode: " + coverData
             : modeCount < 0 ? "Channel / value:" : "Value: " + coverData;
-    drawCenteredString(fontRendererObj, mode, width / 2, height / 2 - 52, 0xA0A0A0);
+    drawCenteredString(fontRendererObj, mode, width / 2, height / 2 - 52, GT_Colors.LIGHT_GRAY);
     if (cover != null) {
       String description = cover.getDescription(side, coverID, coverData, tile);
       if (description != null && !description.isEmpty()) {
         drawCenteredString(
-            fontRendererObj, description, width / 2, height / 2 - 34, 0x808080);
+            fontRendererObj, description, width / 2, height / 2 - 34, GT_Colors.GRAY);
       }
     }
     if (field != null) field.drawTextBox();

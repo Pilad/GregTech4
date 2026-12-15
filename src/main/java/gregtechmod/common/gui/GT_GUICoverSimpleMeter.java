@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.interfaces.ICoverable;
@@ -33,7 +34,7 @@ public class GT_GUICoverSimpleMeter extends GT_GUICover {
         coverData == 0 ? "Normal" : "Inverted",
         START_X + SPACE_X,
         4 + START_Y,
-        0x555555);
+        GT_Colors.DARK_GRAY);
   }
 
   @Override

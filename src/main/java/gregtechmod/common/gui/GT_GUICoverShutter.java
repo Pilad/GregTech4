@@ -1,5 +1,6 @@
 package gregtechmod.common.gui;
 
+import gregtechmod.api.util.GT_Colors;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.interfaces.ICoverable;
@@ -52,7 +53,7 @@ public class GT_GUICoverShutter extends GT_GUICover {
     super.drawExtras(mouseX, mouseY, partialTicks);
     for (int i = 0; i < 4; i++) {
       fontRendererObj.drawString(
-          LABELS[i], START_X + SPACE_X + 3, 4 + START_Y + i * SPACE_Y, 0x555555);
+          LABELS[i], START_X + SPACE_X + 3, 4 + START_Y + i * SPACE_Y, GT_Colors.DARK_GRAY);
     }
   }
 
