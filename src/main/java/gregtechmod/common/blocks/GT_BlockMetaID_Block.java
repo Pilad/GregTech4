@@ -6,6 +6,7 @@ import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.interfaces.IMetaTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
+import gregtechmod.api.enums.GT_Casings;
 import gregtechmod.api.util.GT_Config;
 import gregtechmod.api.util.GT_OreDictUnificator;
 import gregtechmod.common.tileentities.energy.production.multi.GT_MetaTileEntity_Multi_GasTurbine;
@@ -206,9 +207,12 @@ public class GT_BlockMetaID_Block extends Block {
   @Override
   public IIcon getIcon(IBlockAccess aWorld, int xCoord, int yCoord, int zCoord, int aSide) {
     int tMeta = aWorld.getBlockMetadata(xCoord, yCoord, zCoord);
-    if (tMeta < 13 || (xCoord == 0 && yCoord == 0 && zCoord == 0) || !mConnectedMachineTextures)
+    if (tMeta < GT_Casings.STANDARD.META
+        || tMeta > GT_Casings.ADVANCED.META
+        || (xCoord == 0 && yCoord == 0 && zCoord == 0)
+        || !mConnectedMachineTextures)
       return this.getIcon(aSide, tMeta);
-    int tStartIndex = (tMeta == 15 ? 40 : tMeta == 14 ? 28 : 16);
+    int tStartIndex = GT_Casings.byMeta(tMeta).TEXTURE_START;
 
     if (tMeta == 13) {
       TileEntity tTileEntity;
@@ -904,7 +908,7 @@ public class GT_BlockMetaID_Block extends Block {
             ((IGregTechTileEntity) aTileEntity).getMetaTileEntity();
         if (aMetaTileEntity instanceof MetaTileEntity) {
           int code = ((MetaTileEntity) aMetaTileEntity).getCasingCode();
-          return code > 0 && code + 12 == aMeta;
+          return code > 0 && code + GT_Casings.META_OFFSET == aMeta;
         }
       }
     }
@@ -913,7 +917,9 @@ public class GT_BlockMetaID_Block extends Block {
 
   public static IIcon getConnectedCasingIcon(
       IBlockAccess aWorld, int aX, int aY, int aZ, int aSide, int aMeta) {
-    if (aMeta < 13 || aMeta > 15 || !mConnectedMachineTextures) return mIcons[aMeta];
+    if (aMeta < GT_Casings.STANDARD.META
+        || aMeta > GT_Casings.ADVANCED.META
+        || !mConnectedMachineTextures) return mIcons[aMeta];
     boolean[] tConnectedSides = {
       isConnectedCasing(aWorld, aX, aY - 1, aZ, aMeta),
       isConnectedCasing(aWorld, aX, aY + 1, aZ, aMeta),
@@ -922,7 +928,7 @@ public class GT_BlockMetaID_Block extends Block {
       isConnectedCasing(aWorld, aX - 1, aY, aZ, aMeta),
       isConnectedCasing(aWorld, aX, aY, aZ - 1, aMeta)
     };
-    int tStartIndex = (aMeta == 15 ? 40 : aMeta == 14 ? 28 : 16);
+    int tStartIndex = GT_Casings.byMeta(aMeta).TEXTURE_START;
     return getConnectedCasingVariant(tConnectedSides, aSide, tStartIndex);
   }
 

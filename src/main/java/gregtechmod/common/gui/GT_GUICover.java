@@ -57,6 +57,11 @@ public abstract class GT_GUICover extends GuiScreen {
     onInitGui();
   }
 
+  @Override
+  public boolean doesGuiPauseGame() {
+    return false;
+  }
+
   protected abstract void onInitGui();
 
   protected abstract void buttonClicked(GuiButton button);

@@ -1,4 +1,5 @@
 package gregtechmod.common.tileentities.energy.production.multi;
+import gregtechmod.api.enums.GT_Casings;
 import gregtechmod.common.render.hologram.DieselEngine;
 
 import java.lang.ref.WeakReference;
@@ -48,7 +49,7 @@ public class GT_MetaTileEntity_Multi_DieselEngine extends MTEWorkableMultiblock 
 	/** EU/t this engine pushes into the Dynamo Hatches */
 	public static final int ENGINE_OUTPUT_EU = 2048;
 	/** Meta of the Machine Casing block, which the hull of this engine is built from */
-	public static final int HULL_META = 14;
+	public static final int HULL_META = GT_Casings.REINFORCED.META;
 	/** Amount of pollution this engine blows out every tick, while running */
 	public static final int POLLUTION_PER_TICK = 10;
 	/** Length of the engine body, counted from the controller block */
@@ -80,7 +81,7 @@ public class GT_MetaTileEntity_Multi_DieselEngine extends MTEWorkableMultiblock 
 
 	@Override
 	public byte getCasingCode() {
-		return (byte) (HULL_META - 12); // reinforced casing, matching the engine hull
+		return GT_Casings.REINFORCED.CODE; // reinforced casing, matching the engine hull
 	}
 
 	@Override

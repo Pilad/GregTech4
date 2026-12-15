@@ -38,6 +38,11 @@ public class GT_GUICoverConfig extends GuiScreen {
   }
 
   @Override
+  public boolean doesGuiPauseGame() {
+    return false;
+  }
+
+  @Override
   public void initGui() {
     buttonList.clear();
     int cx = width / 2;

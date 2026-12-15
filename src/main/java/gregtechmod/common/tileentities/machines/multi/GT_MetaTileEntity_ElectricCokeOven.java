@@ -1,4 +1,5 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.api.enums.GT_Casings;
 import gregtechmod.common.render.hologram.ElectricCokeOven;
 
 import gregtechmod.api.GregTech_API;
@@ -58,7 +59,7 @@ public class GT_MetaTileEntity_ElectricCokeOven extends MTEWorkableMultiblock
 
   @Override
   public byte getCasingCode() {
-    return 1; // standard casing
+    return GT_Casings.STANDARD.CODE;
   }
 
   @Override
@@ -75,7 +76,7 @@ public class GT_MetaTileEntity_ElectricCokeOven extends MTEWorkableMultiblock
                 baseTile.getYCoord(),
                 baseTile.getZCoord(),
                 aSide,
-                13);
+                GT_Casings.STANDARD.META);
       }
     }
     if (casing == null) casing = GT_BlockMetaID_Block.mIcons[13];

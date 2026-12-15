@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.energy.production.multi;
 
+import gregtechmod.api.enums.GT_Casings;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.enums.GT_Items;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
@@ -96,7 +97,7 @@ public abstract class AbstractTurbine extends MTEWorkableMultiblock {
 
   @Override
   public byte getCasingCode() {
-    return (byte) (getHull().getValue() - 12);
+    return (byte) (getHull().getValue() - GT_Casings.META_OFFSET);
   }
 
   @Override

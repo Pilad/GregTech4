@@ -4,6 +4,7 @@ import gregtechmod.api.util.GT_Colors;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import gregtechmod.api.GregTech_API;
+import gregtechmod.api.enums.GT_CoverIcons;
 import gregtechmod.api.interfaces.ICoverable;
 import gregtechmod.api.interfaces.IDebugableBlock;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
@@ -69,7 +70,7 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
   public static final int HATCH_OVERLAY_THERMAL_BOILER_GLASS_ACTIVE = 13;
   /** GT5 energy overlay tints for LV, MV, HV, EV and IV. */
   public static final int[] ENERGY_HATCH_OVERLAY_COLORS = {
-    GT_Colors.ENERGY_LV, GT_Colors.ENERGY_MV, GT_Colors.ENERGY_HV, GT_Colors.GRAY, GT_Colors.ENERGY_IV
+    GT_Colors.ENERGY_LV, GT_Colors.ENERGY_MV, GT_Colors.ENERGY_HV, GT_Colors.ENERGY_EV, GT_Colors.ENERGY_IV
   };
 
   public GT_BlockMetaID_Machine() {
@@ -732,7 +733,7 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
     mIcons[47] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/adv_machine_screen");
-    mIcons[48] =
+    mIcons[GT_CoverIcons.COMPUTER_MONITOR.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/adv_machine_screen_random1");
     mIcons[49] =
@@ -1289,73 +1290,73 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/lamp_on");
 
-    mIcons[51] =
+    mIcons[GT_CoverIcons.REDSTONE_COVER.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover");
-    mIcons[95] =
+    mIcons[GT_CoverIcons.NO_REDSTONE_COVER.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_noredstone");
-    mIcons[260] =
+    mIcons[GT_CoverIcons.ACTIVE_MACHINE_DETECTOR.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_redstone_emitter");
-    mIcons[261] =
+    mIcons[GT_CoverIcons.REDSTONE_MACHINE_CONTROLLER.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_redstone_controller");
-    mIcons[262] =
+    mIcons[GT_CoverIcons.REDSTONE_ENERGY_METER.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_redstone_eumeter");
-    mIcons[263] =
+    mIcons[GT_CoverIcons.CONVEYOR_MODULE.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_conveyor");
-    mIcons[264] =
+    mIcons[GT_CoverIcons.REDSTONE_RECEIVER_IN.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_redstone_receiver_in");
-    mIcons[265] =
+    mIcons[GT_CoverIcons.REDSTONE_RECEIVER_OUT.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK
                 + getUnlocalizedName()
                 + "/cover_redstone_receiver_out");
-    mIcons[266] =
+    mIcons[GT_CoverIcons.REDSTONE_TRANSMITTER_IN.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK
                 + getUnlocalizedName()
                 + "/cover_redstone_transmitter_in");
-    mIcons[267] =
+    mIcons[GT_CoverIcons.REDSTONE_TRANSMITTER_OUT.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK
                 + getUnlocalizedName()
                 + "/cover_redstone_transmitter_out");
-    mIcons[268] =
+    mIcons[GT_CoverIcons.REDSTONE_CONDUCTOR.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_redstone_conductor");
-    mIcons[269] =
+    mIcons[GT_CoverIcons.REDSTONE_SIGNALIZER.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_redstone_signalizer");
-    mIcons[280] =
+    mIcons[GT_CoverIcons.PUMP_MODULE.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_valve");
-    mIcons[283] =
+    mIcons[GT_CoverIcons.ITEM_TRANSPORT_VALVE.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_itemvalve");
-    mIcons[284] =
+    mIcons[GT_CoverIcons.DRAIN.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_drain");
-    mIcons[285] =
+    mIcons[GT_CoverIcons.SOLAR_PANEL.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_solar_0");
-    mIcons[286] =
+    mIcons[GT_CoverIcons.REDSTONE_ITEM_DETECTOR.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_redstone_itemmeter");
-    mIcons[287] =
+    mIcons[GT_CoverIcons.REDSTONE_LIQUID_DETECTOR.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_redstone_liquidmeter");
-    mIcons[288] =
+    mIcons[GT_CoverIcons.DATA_CONTROL_CIRCUIT.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_datacircuit");
-    mIcons[289] =
+    mIcons[GT_CoverIcons.ENERGY_FLOW_CIRCUIT.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_energycircuit");
-    mIcons[290] =
+    mIcons[GT_CoverIcons.CRAFTING_MODULE.INDEX] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/cover_crafting");
 

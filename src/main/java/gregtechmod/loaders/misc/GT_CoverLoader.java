@@ -1,6 +1,8 @@
 package gregtechmod.loaders.misc;
 
 import gregtechmod.api.GregTech_API;
+import gregtechmod.api.enums.GT_CoverIDs;
+import gregtechmod.api.enums.GT_CoverIcons;
 import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_OreDictUnificator;
 import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
@@ -13,60 +15,60 @@ import net.minecraft.util.IIcon;
 public class GT_CoverLoader implements Runnable {
   @Override
   public void run() {
-    GregTech_API.sCovers.put(-1, GT_BlockMetaID_Machine.mIcons[51]);
-    GregTech_API.sCovers.put(-2, GT_BlockMetaID_Machine.mIcons[95]);
+    GregTech_API.sCovers.put(-1, GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.REDSTONE_COVER.INDEX]);
+    GregTech_API.sCovers.put(-2, GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.NO_REDSTONE_COVER.INDEX]);
 
     GregTech_API.registerCover(
-        GT_MetaItem_Material.instance.getStack(15, 1), GT_BlockMetaID_Machine.mIcons[10]);
+        GT_MetaItem_Material.instance.getStack(GT_CoverIDs.REDSTONE_ENERGY_METER.ID, 1), GT_BlockMetaID_Machine.mIcons[10]);
 
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(30, 1), GT_BlockMetaID_Machine.mIcons[260]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.ACTIVE_MACHINE_DETECTOR.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.ACTIVE_MACHINE_DETECTOR.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(31, 1), GT_BlockMetaID_Machine.mIcons[261]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.REDSTONE_MACHINE_CONTROLLER.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.REDSTONE_MACHINE_CONTROLLER.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(15, 1), GT_BlockMetaID_Machine.mIcons[262]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.REDSTONE_ENERGY_METER.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.REDSTONE_ENERGY_METER.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(0, 1), GT_BlockMetaID_Machine.mIcons[289]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.ENERGY_FLOW_CIRCUIT.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.ENERGY_FLOW_CIRCUIT.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(1, 1), GT_BlockMetaID_Machine.mIcons[288]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.DATA_CONTROL_CIRCUIT.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.DATA_CONTROL_CIRCUIT.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(4, 1), GT_BlockMetaID_Machine.mIcons[48]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.COMPUTER_MONITOR.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.COMPUTER_MONITOR.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(5, 1), GT_BlockMetaID_Machine.mIcons[263]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.CONVEYOR_MODULE.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.CONVEYOR_MODULE.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(6, 1), GT_BlockMetaID_Machine.mIcons[280]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.PUMP_MODULE.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.PUMP_MODULE.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(7, 1), GT_BlockMetaID_Machine.mIcons[285]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.SOLAR_PANEL.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.SOLAR_PANEL.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(8, 1), GT_BlockMetaID_Machine.mIcons[283]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.ITEM_TRANSPORT_VALVE.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.ITEM_TRANSPORT_VALVE.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(9, 1), GT_BlockMetaID_Machine.mIcons[284]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.DRAIN.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.DRAIN.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(10, 1), GT_BlockMetaID_Machine.mIcons[287]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.REDSTONE_LIQUID_DETECTOR.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.REDSTONE_LIQUID_DETECTOR.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(11, 1), GT_BlockMetaID_Machine.mIcons[286]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.REDSTONE_ITEM_DETECTOR.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.REDSTONE_ITEM_DETECTOR.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(64, 1), GT_BlockMetaID_Machine.mIcons[290]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.CRAFTING_MODULE.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.CRAFTING_MODULE.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(65, 1), GT_BlockMetaID_Machine.mIcons[285]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.LV_SOLAR_PANEL.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.SOLAR_PANEL.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(66, 1), GT_BlockMetaID_Machine.mIcons[285]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.MV_SOLAR_PANEL.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.SOLAR_PANEL.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(67, 1), GT_BlockMetaID_Machine.mIcons[285]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.HV_SOLAR_PANEL.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.SOLAR_PANEL.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(69, 1), GT_BlockMetaID_Machine.mShutterCoverIcon);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.SHUTTER.ID, 1), GT_BlockMetaID_Machine.mShutterCoverIcon);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(82, 1), GT_BlockMetaID_Machine.mIcons[264]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.REDSTONE_RECEIVER_IN.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.REDSTONE_RECEIVER_IN.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(83, 1), GT_BlockMetaID_Machine.mIcons[265]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.REDSTONE_RECEIVER_OUT.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.REDSTONE_RECEIVER_OUT.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(84, 1), GT_BlockMetaID_Machine.mIcons[266]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.REDSTONE_TRANSMITTER_IN.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.REDSTONE_TRANSMITTER_IN.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(85, 1), GT_BlockMetaID_Machine.mIcons[267]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.REDSTONE_TRANSMITTER_OUT.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.REDSTONE_TRANSMITTER_OUT.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(86, 1), GT_BlockMetaID_Machine.mIcons[268]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.REDSTONE_CONDUCTOR.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.REDSTONE_CONDUCTOR.INDEX]);
     GregTech_API.registerCover(
-        GT_MetaItem_Component.instance.getStack(87, 1), GT_BlockMetaID_Machine.mIcons[269]);
+        GT_MetaItem_Component.instance.getStack(GT_CoverIDs.REDSTONE_SIGNALIZER.ID, 1), GT_BlockMetaID_Machine.mIcons[GT_CoverIcons.REDSTONE_SIGNALIZER.INDEX]);
 
     try {
       GregTech_API.registerCover(

@@ -11,6 +11,7 @@ import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.api.util.GT_LanguageUtil;
 import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_Utility;
+import gregtechmod.api.enums.GT_Casings;
 import gregtechmod.common.blocks.GT_BlockMetaID_Block;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -144,8 +145,8 @@ public abstract class MetaTileEntity implements IMetaTileEntity {
 
   /** Sets the casing metas used as the base texture for a hatch. */
   public void updateTexture(int aCasingMeta) {
-    byte code = (byte) (aCasingMeta - 12);
-    if (code < 1 || code > 3) code = 0;
+    GT_Casings casing = GT_Casings.byMeta(aCasingMeta);
+    byte code = casing == null ? 0 : (byte) casing.CODE;
     if (mCasingCode != code) {
       mCasingCode = code;
       if (getBaseMetaTileEntity() != null) getBaseMetaTileEntity().issueTextureUpdate();
@@ -168,7 +169,7 @@ public abstract class MetaTileEntity implements IMetaTileEntity {
   public IIcon[] getTextureLayers(
       byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
     if (mCasingCode <= 0) return null;
-    int meta = 12 + mCasingCode;
+    int meta = GT_Casings.META_OFFSET + mCasingCode;
     if (meta < 0 || meta >= GT_BlockMetaID_Block.mIcons.length) return null;
     IIcon base = null;
     if (getBaseMetaTileEntity() instanceof BaseMetaTileEntity) {

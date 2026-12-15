@@ -1,4 +1,5 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.api.enums.GT_Casings;
 import gregtechmod.common.render.hologram.ThermalBoiler;
 
 import gregtechmod.api.GregTech_API;
@@ -66,7 +67,7 @@ public class GT_MetaTileEntity_Multi_ThermalBoiler extends MTEWorkableMultiblock
 
   @Override
   public byte getCasingCode() {
-    return 2; // reinforced casing
+    return GT_Casings.REINFORCED.CODE;
   }
 
   @Override
@@ -83,7 +84,7 @@ public class GT_MetaTileEntity_Multi_ThermalBoiler extends MTEWorkableMultiblock
                 baseTile.getYCoord(),
                 baseTile.getZCoord(),
                 aSide,
-                14);
+                GT_Casings.REINFORCED.META);
       }
     }
     if (casing == null) casing = GT_BlockMetaID_Block.mIcons[14];
@@ -167,7 +168,7 @@ public class GT_MetaTileEntity_Multi_ThermalBoiler extends MTEWorkableMultiblock
         if (tTileEntity != null && tTileEntity instanceof IGregTechTileEntity) {
           IMetaTileEntity mte = ((IGregTechTileEntity) tTileEntity).getMetaTileEntity();
           if (mte != null) {
-            if (mte instanceof MetaTileEntity) ((MetaTileEntity) mte).updateTexture(14);
+            if (mte instanceof MetaTileEntity) ((MetaTileEntity) mte).updateTexture(GT_Casings.REINFORCED.META);
             if (mte instanceof GT_MetaTileEntity_Hatch_Maintenance) {
               maintenanceHatch = new WeakReference<>((GT_MetaTileEntity_Hatch_Maintenance) mte);
             } else if (mte instanceof GT_MetaTileEntity_Hatch_Input) {
@@ -212,7 +213,7 @@ public class GT_MetaTileEntity_Multi_ThermalBoiler extends MTEWorkableMultiblock
                   if (tTileEntity != null && tTileEntity instanceof IGregTechTileEntity) {
                     IMetaTileEntity mte = ((IGregTechTileEntity) tTileEntity).getMetaTileEntity();
                     if (mte != null) {
-                      if (mte instanceof MetaTileEntity) ((MetaTileEntity) mte).updateTexture(14);
+                      if (mte instanceof MetaTileEntity) ((MetaTileEntity) mte).updateTexture(GT_Casings.REINFORCED.META);
                       if (mte instanceof GT_MetaTileEntity_Hatch_Maintenance) {
                         maintenanceHatch =
                             new WeakReference<>((GT_MetaTileEntity_Hatch_Maintenance) mte);
