@@ -24,13 +24,13 @@ public class GT_MultiblockTooltipBuilder {
 
   private static final String TAB = "   ";
   private static final String COLON = ": ";
+  public static final int MAX_LINE_WIDTH = 60;
 
   private final List<String> lines = new ArrayList<>();
 
   /** Free-form gray info line (shown above the structure block). */
   public GT_MultiblockTooltipBuilder addInfo(String aKey, Object... aArgs) {
-    lines.add(
-        EnumChatFormatting.GRAY + StatCollector.translateToLocalFormatted(aKey, aArgs));
+    addWrapped(EnumChatFormatting.GRAY.toString(), translate(aKey, aArgs));
     return this;
   }
 
@@ -81,7 +81,7 @@ public class GT_MultiblockTooltipBuilder {
             + StatCollector.translateToLocal("gt.mbtt.controller")
             + COLON
             + EnumChatFormatting.GRAY
-            + StatCollector.translateToLocalFormatted(aKey, aArgs));
+            + translate(aKey, aArgs));
     return this;
   }
 
@@ -112,17 +112,47 @@ public class GT_MultiblockTooltipBuilder {
 
   /** Adds an indented gray note line with a translated lang key. */
   public GT_MultiblockTooltipBuilder addNote(String aKey, Object... aArgs) {
-    lines.add(
-        TAB
-            + EnumChatFormatting.GRAY
-            + StatCollector.translateToLocalFormatted(aKey, aArgs));
+    addWrapped(TAB + EnumChatFormatting.GRAY, translate(aKey, aArgs));
     return this;
   }
 
   /** Adds an indented gray note line with literal (already localized) text. */
   public GT_MultiblockTooltipBuilder addNoteRaw(String aText) {
-    lines.add(TAB + EnumChatFormatting.GRAY + aText);
+    addWrapped(TAB + EnumChatFormatting.GRAY, aText);
     return this;
+  }
+
+  private void addWrapped(String aPrefix, String aText) {
+    for (String line : wrap(aText, MAX_LINE_WIDTH)) lines.add(aPrefix + line);
+  }
+
+  private static String translate(String aKey, Object... aArgs) {
+    return aArgs != null && aArgs.length > 0
+        ? StatCollector.translateToLocalFormatted(aKey, aArgs)
+        : StatCollector.translateToLocal(aKey);
+  }
+
+  /** Wraps localized text into tooltip-sized lines without breaking words. */
+  public static List<String> wrap(String aText, int aMaxWidth) {
+    List<String> result = new ArrayList<>();
+    if (aText == null) return result;
+    for (String paragraph : aText.split("\\n", -1)) {
+      if (paragraph.isEmpty()) {
+        result.add("");
+        continue;
+      }
+      StringBuilder line = new StringBuilder();
+      for (String word : paragraph.split(" ")) {
+        if (line.length() > 0 && line.length() + 1 + word.length() > aMaxWidth) {
+          result.add(line.toString());
+          line.setLength(0);
+        }
+        if (line.length() > 0) line.append(' ');
+        line.append(word);
+      }
+      if (line.length() > 0) result.add(line.toString());
+    }
+    return result;
   }
 
   /** Translates a lang key, used to pass block/machine names into {@link #addPart}. */

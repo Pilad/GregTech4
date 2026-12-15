@@ -6,6 +6,7 @@ import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.util.GT_LanguageManager;
 import gregtechmod.api.util.GT_Log;
+import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import java.util.List;
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.texture.IIconRegister;
@@ -124,7 +125,13 @@ public class GT_MetaMachine_Item extends ItemBlock {
         }
       }
 
-      if (!mString0[tDamage].equals("")) aList.add(mString0[tDamage]);
+      if (!mString0[tDamage].equals("")) {
+        for (String line :
+            GT_MultiblockTooltipBuilder.wrap(
+                mString0[tDamage], GT_MultiblockTooltipBuilder.MAX_LINE_WIDTH)) {
+          aList.add(line);
+        }
+      }
       if (!mString1[tDamage].equals("")) aList.add(mString1[tDamage]);
       if (!mString2[tDamage].equals("")) aList.add(mString2[tDamage]);
       if (!mString3[tDamage].equals("")) aList.add(mString3[tDamage]);

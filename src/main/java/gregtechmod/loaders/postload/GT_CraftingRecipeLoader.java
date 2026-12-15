@@ -7590,6 +7590,17 @@ public class GT_CraftingRecipeLoader implements Runnable {
           OrePrefixes.stick.get(Materials.StainlessSteel)
         });
 
+    GT_ModHandler.addCraftingRecipe(
+        GT_Items.Hologram_Projector.get(1),
+        new Object[] {
+          "RY",
+          "YR",
+          'R',
+          new ItemStack(Items.dye, 1, 1),
+          'Y',
+          new ItemStack(Items.dye, 1, 11)
+        });
+
     GT_Log.log.info("Removing Q-Armor Recipes if configured.");
     if (GregTech_API.sRecipeFile.get(GT_ConfigCategories.Recipes.disabledrecipes, "QHelmet", false))
       GT_ModHandler.removeRecipe(GT_ModHandler.getIC2Item("quantumHelmet", 1));

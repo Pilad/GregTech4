@@ -21,6 +21,7 @@ import gregtechmod.api.util.GT_FluidUtil;
 import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.api.util.GT_Utility;
 import java.awt.Point;
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -36,6 +37,7 @@ import net.minecraft.util.StatCollector;
 public abstract class GT_RecipeHandler extends TemplateRecipeHandler {
 
   public static int sOffsetX = 5, sOffsetY = 11;
+  private static final Method RECIPE_MOUSE_POSITION_METHOD = findRecipeMousePositionMethod();
 
   public GT_RecipeHandler() {
     if (!NEI_GregTech_Config.sIsAdded) {
@@ -50,6 +52,35 @@ public abstract class GT_RecipeHandler extends TemplateRecipeHandler {
       GuiCraftingRecipe.craftinghandlers.add(this);
       GuiUsageRecipe.usagehandlers.add(this);
     }
+  }
+
+  private static Method findRecipeMousePositionMethod() {
+    try {
+      return GuiRecipe.class.getMethod("getRecipeMousePosition", int.class);
+    } catch (Throwable ignored) {
+      return null;
+    }
+  }
+
+  /**
+   * Returns the mouse position relative to a recipe. GTNH NEI provides a dedicated helper because
+   * its recipe window is not the classic centered 176x166 panel; stock NEI 1.0.5 does not have it,
+   * so keep the old coordinate calculation as a fallback.
+   */
+  protected static Point getRecipeMousePosition(GuiRecipe gui, int recipeId) {
+    if (RECIPE_MOUSE_POSITION_METHOD != null) {
+      try {
+        Object result = RECIPE_MOUSE_POSITION_METHOD.invoke(gui, recipeId);
+        if (result instanceof Point) return (Point) result;
+      } catch (Throwable ignored) {
+        /* fall back to stock NEI coordinates */
+      }
+    }
+    Point mouse = GuiDraw.getMousePosition();
+    Point offset = gui.getRecipePosition(recipeId);
+    return new Point(
+        mouse.x - (gui.width - 176) / 2 - offset.x,
+        mouse.y - (gui.height - 166) / 2 - offset.y);
   }
 
   public class CachedGT_Recipe extends CachedRecipe {
@@ -219,12 +250,7 @@ public abstract class GT_RecipeHandler extends TemplateRecipeHandler {
               StatCollector.translateToLocalFormatted("item.chanced.tooltip", GT_Utility.parseChanceString(stackInt)));
         }
       } else {
-        Point mouse = GuiDraw.getMousePosition();
-        Point offset = gui.getRecipePosition(recipeId);
-        Point relMouse =
-            new Point(
-                mouse.x - (gui.width - 176) / 2 - offset.x,
-                mouse.y - (gui.height - 166) / 2 - offset.y);
+        Point relMouse = getRecipeMousePosition(gui, recipeId);
         provideTooltip(gui, stack, currenttip, recipe, relMouse);
       }
     }
@@ -262,12 +288,7 @@ public abstract class GT_RecipeHandler extends TemplateRecipeHandler {
 
   protected boolean transferFluid(GuiRecipe guiRecipe, int recipe, boolean usage) {
     CachedGT_Recipe crecipe = (CachedGT_Recipe) this.arecipes.get(recipe);
-    Point mousepos = GuiDraw.getMousePosition();
-    Point offset = guiRecipe.getRecipePosition(recipe);
-    Point relMouse =
-        new Point(
-            mousepos.x - (guiRecipe.width - 176) / 2 - offset.x,
-            mousepos.y - (guiRecipe.height - 166) / 2 - offset.y);
+    Point relMouse = getRecipeMousePosition(guiRecipe, recipe);
 
     for (PositionedFluidStack stack : crecipe.fluidResources) {
       if (stack.fits(relMouse)) {
