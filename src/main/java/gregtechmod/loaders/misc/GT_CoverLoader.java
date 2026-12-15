@@ -54,6 +54,8 @@ public class GT_CoverLoader implements Runnable {
     GregTech_API.registerCover(
         GT_MetaItem_Component.instance.getStack(67, 1), GT_BlockMetaID_Machine.mIcons[285]);
     GregTech_API.registerCover(
+        GT_MetaItem_Component.instance.getStack(69, 1), GT_BlockMetaID_Machine.mShutterCoverIcon);
+    GregTech_API.registerCover(
         GT_MetaItem_Component.instance.getStack(82, 1), GT_BlockMetaID_Machine.mIcons[264]);
     GregTech_API.registerCover(
         GT_MetaItem_Component.instance.getStack(83, 1), GT_BlockMetaID_Machine.mIcons[265]);

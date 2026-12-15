@@ -305,6 +305,11 @@ public class GT_Block_Renderer implements ISimpleBlockRenderingHandler {
       for (byte i = 0; i < 6; i++)
         if ((tTileEntity.mConnections & (1 << i)) != 0) tConnections |= (1 << ((i + 2) % 6));
 
+      // Covers on pipes should always look attached to the pipe, even if the cover behavior
+      // does not allow transport through that side.
+      for (byte i = 0; i < 6; i++)
+        if (tTileEntity.getCoverIDAtSide(i) != 0) tConnections |= (1 << ((i + 2) % 6));
+
       IIcon tIcons[] = new IIcon[6], tCovers[] = new IIcon[6];
       boolean tIsCovered[] = new boolean[6];
       for (byte i = 0; i < 6; i++) tIsCovered[i] = (tTileEntity.getCoverIDAtSide(i) != 0);

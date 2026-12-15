@@ -19,6 +19,7 @@ import gregtechmod.common.covers.GT_Cover_RedstoneReceiverInternal;
 import gregtechmod.common.covers.GT_Cover_RedstoneSignalizer;
 import gregtechmod.common.covers.GT_Cover_RedstoneTransmitterExternal;
 import gregtechmod.common.covers.GT_Cover_RedstoneTransmitterInternal;
+import gregtechmod.common.covers.GT_Cover_Shutter;
 import gregtechmod.common.covers.GT_Cover_Screen;
 import gregtechmod.common.covers.GT_Cover_SolarPanel;
 import gregtechmod.common.covers.GT_Cover_Valve;
@@ -60,6 +61,7 @@ public class GT_CoverBehaviorLoader implements Runnable {
     new GT_Cover_SolarPanel(GT_MetaItem_Component.instance.getStack(65, 1), 32 * 5, 32);
     new GT_Cover_SolarPanel(GT_MetaItem_Component.instance.getStack(66, 1), 32 * 64, 32 * 8);
     new GT_Cover_SolarPanel(GT_MetaItem_Component.instance.getStack(67, 1), 32 * 512, 32 * 64);
+    new GT_Cover_Shutter(GT_MetaItem_Component.instance.getStack(69, 1));
     new GT_Cover_RedstoneReceiverInternal(GT_MetaItem_Component.instance.getStack(82, 1));
     new GT_Cover_RedstoneReceiverExternal(GT_MetaItem_Component.instance.getStack(83, 1));
     new GT_Cover_RedstoneTransmitterInternal(GT_MetaItem_Component.instance.getStack(84, 1));

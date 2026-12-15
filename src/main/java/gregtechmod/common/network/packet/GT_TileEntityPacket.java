@@ -24,6 +24,7 @@ public class GT_TileEntityPacket extends GT_Packet {
   public int aZ;
   public short aID;
   public int[] aCovers = new int[6];
+  public int[] aCoverData = new int[6];
   public byte aTextureData;
   public byte aUpdateData;
   public byte aRedstoneData;
@@ -37,6 +38,7 @@ public class GT_TileEntityPacket extends GT_Packet {
     aZ = buf.readInt();
     aID = buf.readShort();
     for (int i = 0; i < 6; i++) aCovers[i] = buf.readInt();
+    for (int i = 0; i < 6; i++) aCoverData[i] = buf.readInt();
     aTextureData = buf.readByte();
     aUpdateData = buf.readByte();
     aRedstoneData = buf.readByte();
@@ -52,6 +54,7 @@ public class GT_TileEntityPacket extends GT_Packet {
     buf.writeInt(aZ);
     buf.writeShort(aID);
     for (int i = 0; i < 6; i++) buf.writeInt(aCovers[i]);
+    for (int i = 0; i < 6; i++) buf.writeInt(aCoverData[i]);
     buf.writeByte(aTextureData);
     buf.writeByte(aUpdateData);
     buf.writeByte(aRedstoneData);
@@ -96,11 +99,11 @@ public class GT_TileEntityPacket extends GT_Packet {
           if (tTile instanceof BaseMetaTileEntity) {
             ((BaseMetaTileEntity) tTile)
                 .receiveMetaTileEntityData(
-                    aID, aCovers, aTextureData, aUpdateData, aRedstoneData, aColorData);
+                    aID, aCovers, aCoverData, aTextureData, aUpdateData, aRedstoneData, aColorData);
           } else if (tTile instanceof BaseMetaPipeEntity) {
             ((BaseMetaPipeEntity) tTile)
                 .receiveMetaTileEntityData(
-                    aID, aCovers, aTextureData, aUpdateData, aRedstoneData, aColorData);
+                    aID, aCovers, aCoverData, aTextureData, aUpdateData, aRedstoneData, aColorData);
           }
         }
       }

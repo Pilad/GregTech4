@@ -148,4 +148,11 @@ public class GT_Cover_Drain extends GT_CoverBehavior {
   public short getTickRate(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
     return aCoverVariable < 3 ? (short) 50 : 1;
   }
+
+  @Override
+  public boolean alwaysLookConnected(
+      byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
+    return true;
+  }
+
 }

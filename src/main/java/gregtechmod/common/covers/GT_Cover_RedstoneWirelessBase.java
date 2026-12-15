@@ -1,5 +1,6 @@
 package gregtechmod.common.covers;
 
+import gregtechmod.common.gui.GT_GUICoverWireless;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.ICoverable;
 import gregtechmod.api.util.GT_CoverBehavior;
@@ -151,4 +152,33 @@ public abstract class GT_Cover_RedstoneWirelessBase extends GT_CoverBehavior {
   public short getTickRate(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
     return 1;
   }
+
+  @Override
+  public boolean hasCoverGUI() {
+    return true;
+  }
+
+  @Override
+  public int getCoverGUIModeCount(
+      byte aSide, int aCoverID, int aCoverVariable, gregtechmod.api.interfaces.ICoverable aTileEntity) {
+    return -1;
+  }
+
+  @Override
+  public void onCoverDataChanged(
+      byte aSide,
+      int aCoverID,
+      int aOldData,
+      int aNewData,
+      gregtechmod.api.interfaces.ICoverable aTileEntity) {
+    GregTech_API.sWirelessRedstone.put(aOldData, (byte) 0);
+  }
+
+
+  @Override
+  public Object getClientGUI(
+      byte aSide, int aCoverID, int aCoverVariable, gregtechmod.api.interfaces.ICoverable aTileEntity) {
+    return new GT_GUICoverWireless(aTileEntity, aSide);
+  }
+
 }

@@ -6,6 +6,7 @@ import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.ICoverable;
 import gregtechmod.api.interfaces.IDebugableBlock;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
+import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.api.interfaces.IMetaTileEntity;
 import gregtechmod.api.interfaces.ITexturesTileEntity;
 import gregtechmod.api.metatileentity.BaseMetaPipeEntity;
@@ -50,6 +51,7 @@ import net.minecraftforge.fluids.Fluid;
 public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugableBlock {
   public static IIcon mIcons[] = new IIcon[420];
   public static IIcon[] mHatchOverlays = new IIcon[14];
+  public static IIcon mShutterCoverIcon;
   public static final int HATCH_OVERLAY_INPUT_FLUID = 0;
   public static final int HATCH_OVERLAY_OUTPUT_FLUID = 1;
   public static final int HATCH_OVERLAY_INPUT_ITEM = 2;
@@ -120,6 +122,8 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
     mHatchOverlays[HATCH_OVERLAY_THERMAL_BOILER_GLASS_ACTIVE] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + "overlays/thermalboiler_glass_orange");
+    mShutterCoverIcon =
+        aIconRegister.registerIcon(GregTech_API.TEXTURE_PATH_BLOCK + "overlays/shutter_cover");
 
     mIcons[0] =
         aIconRegister.registerIcon(
@@ -1836,12 +1840,21 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
       float par2,
       float par3) {
     TileEntity tTileEntity = aWorld.getTileEntity(aX, aY, aZ);
-    if (tTileEntity != null
-        && !aPlayer.isSneaking()
-        && tTileEntity instanceof IGregTechTileEntity) {
+    if (tTileEntity != null && tTileEntity instanceof IGregTechTileEntity) {
       IGregTechTileEntity machine = (IGregTechTileEntity) tTileEntity;
-      return machine.isUseableByPlayer(aPlayer)
-          && machine.onRightclick(aPlayer, (byte) aSide, par1, par2, par3);
+      if (aPlayer.isSneaking()) {
+        ItemStack stack = aPlayer.inventory.getCurrentItem();
+        if (stack != null
+            && !GT_ItemStackUtil.isItemStackInList(stack, GregTech_API.sScrewdriverList, true)
+            && !GT_ItemStackUtil.isItemStackInList(stack, GregTech_API.sWrenchList, true)
+            && !GT_ItemStackUtil.isItemStackInList(stack, GregTech_API.sSolderingToolList, true)
+            && !GT_ItemStackUtil.isItemStackInIntList(stack, GregTech_API.sCovers.keySet())) {
+          return false;
+        }
+      }
+      if (machine.getTimer() < 5L) return false;
+      if (!aWorld.isRemote && !machine.isUseableByPlayer(aPlayer)) return true;
+      return machine.onRightclick(aPlayer, (byte) aSide, par1, par2, par3);
     }
 
     return false;

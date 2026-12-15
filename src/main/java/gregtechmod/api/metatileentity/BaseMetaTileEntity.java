@@ -18,6 +18,8 @@ import gregtechmod.api.util.GT_UpgradeHelper;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.common.covers.GT_Cover_None;
 import gregtechmod.common.network.packet.GT_TileEntityPacket;
+import gregtechmod.common.network.GT_NetworkHandler;
+import gregtechmod.common.network.packet.GT_CoverOpenGuiPacket;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -26,6 +28,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockFire;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -728,6 +731,7 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
     tOut.aZ = getZCoord();
     tOut.aID = mID;
     tOut.aCovers = mCovers.getCoverSides();
+    tOut.aCoverData = mCovers.getCoverData();
     tOut.aTextureData =
         (byte)
             ((getFrontFacing() & 7)
@@ -769,6 +773,19 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
     receiveClientEvent(1, aUpdateData);
     receiveClientEvent(3, aRedstoneData);
     receiveClientEvent(2, aColorData);
+  }
+
+  public final void receiveMetaTileEntityData(
+      short aID,
+      int[] aCovers,
+      int[] aCoverData,
+      byte aTextureData,
+      byte aUpdateData,
+      byte aRedstoneData,
+      byte aColorData) {
+    receiveMetaTileEntityData(
+        aID, aCovers, aTextureData, aUpdateData, aRedstoneData, aColorData);
+    if (aCoverData != null && aCoverData.length == 6) mCovers.setCoverData(aCoverData);
   }
 
   @Override
@@ -1429,6 +1446,36 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
 
   @Override
   public boolean onRightclick(EntityPlayer aPlayer, byte aSide, float aX, float aY, float aZ) {
+    byte tCoverSide =
+        (getCoverIDAtSide(aSide) == 0)
+            ? GT_Utility.determineWrenchingSide(aSide, aX, aY, aZ)
+            : aSide;
+    GT_CoverBehavior tCover =
+        tCoverSide < 0 ? null : getCoverBehaviorAtSide(tCoverSide);
+    ItemStack tCurrentItem = aPlayer.inventory.getCurrentItem();
+    boolean tCoverConfigItem =
+        tCurrentItem == null
+            || GT_ItemStackUtil.isItemStackInIntList(tCurrentItem, GregTech_API.sCovers.keySet())
+            || GT_ItemStackUtil.isItemStackInList(
+                tCurrentItem, GregTech_API.sScrewdriverList, true);
+    if (aPlayer.isSneaking()
+        && tCoverConfigItem
+        && tCover != null
+        && getCoverIDAtSide(tCoverSide) != 0
+        && tCover.hasCoverGUI()) {
+      if (isServerSide() && aPlayer instanceof EntityPlayerMP) {
+        GT_NetworkHandler.sendPacket(
+            new GT_CoverOpenGuiPacket(xCoord, yCoord, zCoord, tCoverSide),
+            (EntityPlayerMP) aPlayer);
+      }
+      return true;
+    }
+    if (aPlayer.isSneaking() && aPlayer.inventory.getCurrentItem() == null) return false;
+    if (aPlayer.isSneaking()
+        && tCurrentItem != null
+        && GT_ItemStackUtil.isItemStackInIntList(tCurrentItem, GregTech_API.sCovers.keySet())) {
+      return false;
+    }
     if (isClientSide()) {
       GT_CoverBehavior cover = this.getCoverBehaviorAtSide(aSide);
       if (!(cover instanceof GT_Cover_None)) {
@@ -1444,7 +1491,7 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
         if (tryHardHammer(aPlayer)) return true;
         if (trySoftHammer(aPlayer)) return true;
         if (trySolderingIron(aPlayer, aSide, aX, aY, aZ)) return true;
-        if (tryCoverInteraction(aSide, aPlayer)) return true;
+        if (tryCoverInteraction(aSide, aPlayer, aX, aY, aZ)) return true;
 
         if (getCoverBehaviorAtSide(aSide)
             .onCoverRightclick(
@@ -1607,15 +1654,21 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
     return true;
   }
 
-  private boolean tryCoverInteraction(byte aSide, EntityPlayer aPlayer) {
-    if (getCoverIDAtSide(aSide) == 0) {
+  private boolean tryCoverInteraction(
+      byte aSide, EntityPlayer aPlayer, float aX, float aY, float aZ) {
+    byte tSide =
+        getCoverIDAtSide(aSide) == 0
+            ? GT_Utility.determineWrenchingSide(aSide, aX, aY, aZ)
+            : aSide;
+    if (tSide < 0) return false;
+    if (getCoverIDAtSide(tSide) == 0) {
       if (GT_ItemStackUtil.isItemStackInIntList(
           aPlayer.inventory.getCurrentItem(), GregTech_API.sCovers.keySet())) {
         int cover = GT_ItemStackUtil.stackUniversalId(aPlayer.inventory.getCurrentItem());
         if (GregTech_API.getCoverBehavior(aPlayer.inventory.getCurrentItem())
-                .isCoverPlaceable(aSide, cover, this)
-            && mMetaTileEntity.allowCoverOnSide(aSide, cover)) {
-          setCoverItemAtSide(aSide, aPlayer.inventory.getCurrentItem());
+                .isCoverPlaceable(tSide, cover, this)
+            && mMetaTileEntity.allowCoverOnSide(tSide, cover)) {
+          setCoverItemAtSide(tSide, aPlayer.inventory.getCurrentItem());
           if (!aPlayer.capabilities.isCreativeMode) {
             aPlayer.inventory.getCurrentItem().stackSize--;
           }
@@ -1632,7 +1685,7 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
             aPlayer.inventory.getCurrentItem(), 1, 1000, aPlayer)) {
           GT_SoundUtil.sendSoundToPlayers(
               worldObj, GregTech_API.sSoundList.get(0), 1.0F, -1, xCoord, yCoord, zCoord);
-          dropCover(aSide, aSide, false);
+          dropCover(tSide, tSide, false);
         }
         return true;
       }
@@ -2078,6 +2131,7 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
   @Override
   public void setCoverDataAtSide(byte aSide, int aData) {
     mCovers.setCoverDataAtSide(aSide, aData);
+    if (isServerSide()) issueClientUpdate();
   }
 
   @Override

@@ -44,4 +44,11 @@ public class GT_Cover_SolarPanel extends GT_CoverBehavior {
   public short getTickRate(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
     return 32;
   }
+
+  @Override
+  public boolean alwaysLookConnected(
+      byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
+    return true;
+  }
+
 }

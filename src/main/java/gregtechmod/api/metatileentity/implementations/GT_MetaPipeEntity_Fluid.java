@@ -91,6 +91,17 @@ public abstract class GT_MetaPipeEntity_Fluid extends MetaPipeEntity {
         mConnections = 0;
 
         for (byte i = 0; i < 6; i++) {
+          if (getBaseMetaTileEntity().getCoverIDAtSide(i) != 0
+              && getBaseMetaTileEntity()
+                  .getCoverBehaviorAtSide(i)
+                  .alwaysLookConnected(
+                      i,
+                      getBaseMetaTileEntity().getCoverIDAtSide(i),
+                      getBaseMetaTileEntity().getCoverDataAtSide(i),
+                      getBaseMetaTileEntity())) {
+            mConnections |= (1 << i);
+            continue;
+          }
           IFluidHandler tTileEntity = getBaseMetaTileEntity().getITankContainerAtSide(i);
           if (tTileEntity != null) {
             if (tTileEntity instanceof IGregTechTileEntity) {

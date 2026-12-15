@@ -199,4 +199,31 @@ public abstract class GT_CoverBehavior {
   public boolean isSimpleCover() {
     return false;
   }
+
+  /** True when Shift+Rightclick with an empty hand (or a screwdriver) should open a cover GUI. */
+  public boolean hasCoverGUI() {
+    return false;
+  }
+
+  /** Returns a client-side GuiScreen object for this cover, or null to use the fallback GUI. */
+  public Object getClientGUI(
+      byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
+    return null;
+  }
+
+  /**
+   * Number of selectable modes for the generic cover GUI. A negative value means the cover uses a
+   * free numeric value (for example a wireless channel).
+   */
+  public int getCoverGUIModeCount(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
+    return 1;
+  }
+
+  /** Called after a GUI/packet changes the cover data, e.g. to release a wireless channel. */
+  public void onCoverDataChanged(
+      byte aSide,
+      int aCoverID,
+      int aOldData,
+      int aNewData,
+      ICoverable aTileEntity) {}
 }

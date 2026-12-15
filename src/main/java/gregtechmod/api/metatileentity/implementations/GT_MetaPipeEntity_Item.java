@@ -79,6 +79,17 @@ public abstract class GT_MetaPipeEntity_Item extends MetaPipeEntity {
       if (getBaseMetaTileEntity().getTimer() % 20 == 0) mTransferredItems = 0;
 
       for (byte i = 0; i < 6; i++) {
+        if (getBaseMetaTileEntity().getCoverIDAtSide(i) != 0
+            && getBaseMetaTileEntity()
+                .getCoverBehaviorAtSide(i)
+                .alwaysLookConnected(
+                    i,
+                    getBaseMetaTileEntity().getCoverIDAtSide(i),
+                    getBaseMetaTileEntity().getCoverDataAtSide(i),
+                    getBaseMetaTileEntity())) {
+          mConnections |= (1 << i);
+          continue;
+        }
         TileEntity tTileEntity = getBaseMetaTileEntity().getTileEntityAtSide(i);
         if (tTileEntity != null) {
           boolean temp =

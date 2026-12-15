@@ -38,4 +38,11 @@ public class GT_Cover_Vent extends GT_CoverBehavior {
   public short getTickRate(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
     return 60;
   }
+
+  @Override
+  public boolean alwaysLookConnected(
+      byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
+    return true;
+  }
+
 }

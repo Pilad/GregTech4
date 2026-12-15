@@ -1,6 +1,7 @@
 package gregtechmod.api.metatileentity;
 
 import gregtechmod.api.GregTech_API;
+import gregtechmod.GT_Mod;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.interfaces.IMetaTileEntity;
 import gregtechmod.api.util.GT_CoverBehavior;
@@ -12,6 +13,8 @@ import gregtechmod.api.util.GT_OreDictUnificator;
 import gregtechmod.api.util.GT_SoundUtil;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.common.network.packet.GT_TileEntityPacket;
+import gregtechmod.common.network.GT_NetworkHandler;
+import gregtechmod.common.network.packet.GT_CoverOpenGuiPacket;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -20,6 +23,7 @@ import java.util.Map;
 import net.minecraft.block.Block;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -411,6 +415,7 @@ public class BaseMetaPipeEntity extends BaseTileEntity implements IGregTechTileE
     tOut.aZ = getZCoord();
     tOut.aID = mID;
     tOut.aCovers = mCoverSides;
+    tOut.aCoverData = mCoverData;
     tOut.aTextureData = (oTextureData = mConnections);
     tOut.aUpdateData =
         (oUpdateData = hasValidMetaTileEntity() ? mMetaTileEntity.getUpdateData() : 0);
@@ -446,6 +451,21 @@ public class BaseMetaPipeEntity extends BaseTileEntity implements IGregTechTileE
     receiveClientEvent(1, aUpdateData);
     receiveClientEvent(3, aRedstoneData);
     receiveClientEvent(2, aColorData);
+  }
+
+  public final void receiveMetaTileEntityData(
+      short aID,
+      int[] aCover,
+      int[] aCoverData,
+      byte aTextureData,
+      byte aUpdateData,
+      byte aRedstoneData,
+      byte aColorData) {
+    receiveMetaTileEntityData(
+        aID, aCover, aTextureData, aUpdateData, aRedstoneData, aColorData);
+    if (aCoverData != null && aCoverData.length == 6) {
+      mCoverData = Arrays.copyOf(aCoverData, aCoverData.length);
+    }
   }
 
   @Override
@@ -974,6 +994,36 @@ public class BaseMetaPipeEntity extends BaseTileEntity implements IGregTechTileE
 
   @Override
   public boolean onRightclick(EntityPlayer aPlayer, byte aSide, float aX, float aY, float aZ) {
+    byte tCoverSide =
+        (getCoverIDAtSide(aSide) == 0)
+            ? GT_Utility.determineWrenchingSide(aSide, aX, aY, aZ)
+            : aSide;
+    GT_CoverBehavior tCover =
+        tCoverSide < 0 ? null : getCoverBehaviorAtSide(tCoverSide);
+    ItemStack tCurrentItem = aPlayer.inventory.getCurrentItem();
+    boolean tCoverConfigItem =
+        tCurrentItem == null
+            || GT_ItemStackUtil.isItemStackInIntList(tCurrentItem, GregTech_API.sCovers.keySet())
+            || GT_ItemStackUtil.isItemStackInList(
+                tCurrentItem, GregTech_API.sScrewdriverList, true);
+    if (aPlayer.isSneaking()
+        && tCoverConfigItem
+        && tCover != null
+        && getCoverIDAtSide(tCoverSide) != 0
+        && tCover.hasCoverGUI()) {
+      if (isServerSide() && aPlayer instanceof EntityPlayerMP) {
+        GT_NetworkHandler.sendPacket(
+            new GT_CoverOpenGuiPacket(xCoord, yCoord, zCoord, tCoverSide),
+            (EntityPlayerMP) aPlayer);
+      }
+      return true;
+    }
+    if (aPlayer.isSneaking() && aPlayer.inventory.getCurrentItem() == null) return false;
+    if (aPlayer.isSneaking()
+        && tCurrentItem != null
+        && GT_ItemStackUtil.isItemStackInIntList(tCurrentItem, GregTech_API.sCovers.keySet())) {
+      return false;
+    }
     if (isClientSide()) {
       if (getCoverBehaviorAtSide(aSide).onCoverRightclickClient(aSide, this, aPlayer, aX, aY, aZ))
         return true;
@@ -1444,7 +1494,10 @@ public class BaseMetaPipeEntity extends BaseTileEntity implements IGregTechTileE
 
   @Override
   public void setCoverDataAtSide(byte aSide, int aData) {
-    if (aSide >= 0 && aSide < 6) mCoverData[aSide] = aData;
+    if (aSide >= 0 && aSide < 6) {
+      mCoverData[aSide] = aData;
+      if (isServerSide()) issueClientUpdate();
+    }
   }
 
   @Override
@@ -1747,4 +1800,6 @@ public class BaseMetaPipeEntity extends BaseTileEntity implements IGregTechTileE
       return Collections.emptyMap();
     }
   }
+
+
 }

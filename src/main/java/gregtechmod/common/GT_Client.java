@@ -6,7 +6,10 @@ import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.common.render.GT_HologramRenderer;
 import gregtechmod.common.render.GT_MetaGenerated_Item_Renderer;
 import gregtechmod.common.render.GT_Renderer;
+import gregtechmod.api.interfaces.ICoverable;
+import gregtechmod.common.gui.GT_GUICoverConfig;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
@@ -28,6 +31,8 @@ public class GT_Client extends GT_Proxy {
   public boolean registerRenderers() {
     new GT_MetaGenerated_Item_Renderer();
     net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new GT_HologramRenderer());
+    net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(
+        new gregtechmod.common.render.GT_CoverHighlightHandler());
     return true;
   }
 
@@ -38,6 +43,22 @@ public class GT_Client extends GT_Proxy {
     } catch (Throwable e) {
       return null;
     }
+  }
+
+  @Override
+  public void openCoverGui(EntityPlayer aPlayer, ICoverable aTileEntity, byte aSide) {
+    if (!aTileEntity.getCoverBehaviorAtSide(aSide).hasCoverGUI()) return;
+    Object custom =
+        aTileEntity
+            .getCoverBehaviorAtSide(aSide)
+            .getClientGUI(
+                aSide,
+                aTileEntity.getCoverIDAtSide(aSide),
+                aTileEntity.getCoverDataAtSide(aSide),
+                aTileEntity);
+    GuiScreen gui =
+        custom instanceof GuiScreen ? (GuiScreen) custom : new GT_GUICoverConfig(aTileEntity, aSide);
+    Minecraft.getMinecraft().displayGuiScreen(gui);
   }
 
   @Override

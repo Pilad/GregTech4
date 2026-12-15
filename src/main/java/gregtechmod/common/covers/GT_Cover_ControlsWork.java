@@ -1,5 +1,6 @@
 package gregtechmod.common.covers;
 
+import gregtechmod.common.gui.GT_GUICoverControlsWork;
 import gregtechmod.api.interfaces.ICoverable;
 import gregtechmod.api.interfaces.IMachineProgress;
 import gregtechmod.api.util.GT_CoverBehavior;
@@ -91,4 +92,23 @@ public class GT_Cover_ControlsWork extends GT_CoverBehavior {
   public short getTickRate(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
     return 1;
   }
+
+  @Override
+  public boolean hasCoverGUI() {
+    return true;
+  }
+
+  @Override
+  public int getCoverGUIModeCount(
+      byte aSide, int aCoverID, int aCoverVariable, gregtechmod.api.interfaces.ICoverable aTileEntity) {
+    return 3;
+  }
+
+
+  @Override
+  public Object getClientGUI(
+      byte aSide, int aCoverID, int aCoverVariable, gregtechmod.api.interfaces.ICoverable aTileEntity) {
+    return new GT_GUICoverControlsWork(aTileEntity, aSide);
+  }
+
 }

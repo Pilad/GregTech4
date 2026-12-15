@@ -12,6 +12,8 @@ import gregtechmod.api.GregTech_API;
 import gregtechmod.api.util.GT_Log;
 import gregtechmod.common.network.packet.FluidInventoryPacket;
 import gregtechmod.common.network.packet.GT_Packet;
+import gregtechmod.common.network.packet.GT_CoverDataPacket;
+import gregtechmod.common.network.packet.GT_CoverOpenGuiPacket;
 import gregtechmod.common.network.packet.GT_SoundPacket;
 import gregtechmod.common.network.packet.GT_TileEntityPacket;
 import gregtechmod.common.network.packet.MachineUIPacket;
@@ -34,6 +36,7 @@ public final class GT_NetworkHandler implements Runnable {
 
   public void run() {
     registerHandler(GENERIC_CHANNEL, Side.CLIENT);
+    registerHandler(GENERIC_CHANNEL, Side.SERVER);
     registerHandler(TILEENTITY_PACKET_CHANNEL, Side.CLIENT);
     registerHandler(SOUND_PACKET_CHANNEL, Side.CLIENT);
 
@@ -41,6 +44,8 @@ public final class GT_NetworkHandler implements Runnable {
     registerType(TILEENTITY_PACKET_CHANNEL, GT_TileEntityPacket.class);
     registerType(SOUND_PACKET_CHANNEL, GT_SoundPacket.class);
     registerType(GENERIC_CHANNEL, FluidInventoryPacket.class);
+    registerType(GENERIC_CHANNEL, GT_CoverDataPacket.class);
+    registerType(GENERIC_CHANNEL, GT_CoverOpenGuiPacket.class);
   }
 
   /** Used to send packet to specify player SERVER -> CLIENT */

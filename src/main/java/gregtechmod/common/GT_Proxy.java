@@ -1,6 +1,7 @@
 package gregtechmod.common;
 
 import cpw.mods.fml.common.FMLCommonHandler;
+import gregtechmod.api.interfaces.ICoverable;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
@@ -33,6 +34,9 @@ public abstract class GT_Proxy {
   public EntityPlayer getThePlayer() {
     return null;
   }
+
+  /** Opens the client-side cover configuration screen; implemented by the client proxy. */
+  public void openCoverGui(EntityPlayer aPlayer, ICoverable aTileEntity, byte aSide) {}
 
   static {
     mTickHandler = new GT_TickHandler();

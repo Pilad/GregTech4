@@ -1,5 +1,6 @@
 package gregtechmod.common.covers;
 
+import gregtechmod.common.gui.GT_GUICoverEUMeter;
 import gregtechmod.api.interfaces.ICoverable;
 import gregtechmod.api.util.GT_CoverBehavior;
 import gregtechmod.api.util.GT_NetworkUtil;
@@ -149,4 +150,23 @@ public class GT_Cover_EUMeter extends GT_CoverBehavior {
   public short getTickRate(byte aSide, int aCoverID, int aCoverVariable, ICoverable aTileEntity) {
     return 5;
   }
+
+  @Override
+  public boolean hasCoverGUI() {
+    return true;
+  }
+
+  @Override
+  public int getCoverGUIModeCount(
+      byte aSide, int aCoverID, int aCoverVariable, gregtechmod.api.interfaces.ICoverable aTileEntity) {
+    return 12;
+  }
+
+
+  @Override
+  public Object getClientGUI(
+      byte aSide, int aCoverID, int aCoverVariable, gregtechmod.api.interfaces.ICoverable aTileEntity) {
+    return new GT_GUICoverEUMeter(aTileEntity, aSide);
+  }
+
 }
