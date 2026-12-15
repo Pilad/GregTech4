@@ -1,4 +1,5 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.common.render.hologram.VacuumFreezer;
 
 import gregtechmod.api.GregTech_API;
@@ -35,7 +36,7 @@ public class GT_MetaTileEntity_VacuumFreezer extends BaseMultiWorkable  implemen
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 122);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.VACUUM_FREEZER.ID);
   }
 
   @Override

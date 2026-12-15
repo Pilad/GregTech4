@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines.steam;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
@@ -22,7 +23,7 @@ public class GT_MetaTileEntity_BronzeCompressor extends GT_MetaTileEntity_BasicM
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 168);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.BRONZE_COMPRESSOR.ID);
   }
 
   @Override

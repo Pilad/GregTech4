@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.enums.GT_ConfigCategories;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
@@ -110,7 +111,7 @@ public class GT_MetaTileEntity_Teleporter extends MetaTileEntity {
     if (GT_ItemStackUtil.isDebugItem(aPlayer.getCurrentEquippedItem())) {
       mDebug = true;
     } else if (aSide != getBaseMetaTileEntity().getFrontFacing()) {
-      getBaseMetaTileEntity().openGUI(aPlayer, 152);
+      getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.TELEPORTER.ID);
     }
     return true;
   }

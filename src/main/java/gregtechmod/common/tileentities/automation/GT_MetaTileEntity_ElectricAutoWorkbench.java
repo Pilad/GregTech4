@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.automation;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.enums.OrePrefixes;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
@@ -119,7 +120,7 @@ public class GT_MetaTileEntity_ElectricAutoWorkbench extends GT_MetaTileEntity_B
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 100);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.ELECTRIC_AUTO_WORKBENCH.ID);
   }
 
   @Override

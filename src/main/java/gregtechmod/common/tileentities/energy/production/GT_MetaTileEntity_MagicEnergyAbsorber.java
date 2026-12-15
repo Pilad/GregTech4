@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.energy.production;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.GT_Mod;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.enums.GT_ConfigCategories;
@@ -90,7 +91,7 @@ public class GT_MetaTileEntity_MagicEnergyAbsorber extends MetaTileEntity {
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 126);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.MAGIC_ENERGY_ABSORBER.ID);
   }
 
   @Override

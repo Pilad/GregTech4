@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.automation;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.GT_MetaPipeEntity_Item;
@@ -86,7 +87,7 @@ public class GT_MetaTileEntity_ElectricRetrieverAdvanced extends MetaTileEntity 
   }
 
   public void onRightclick(EntityPlayer aPlayer) {
-    this.getBaseMetaTileEntity().openGUI(aPlayer, 182);
+    this.getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.ELECTRIC_RETRIEVER_ADVANCED.ID);
   }
 
   public boolean isValidSlot(int aIndex) {

@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.BaseTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
@@ -93,7 +94,7 @@ public class GT_MetaTileEntity_AdvancedPump extends GT_MetaTileEntity_BasicTank 
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 130);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.ADVANCED_PUMP.ID);
   }
 
   @Override

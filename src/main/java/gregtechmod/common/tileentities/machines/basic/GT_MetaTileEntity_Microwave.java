@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines.basic;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import com.mojang.authlib.GameProfile;
 import gregtechmod.api.enums.GT_Items;
 import gregtechmod.api.enums.Materials;
@@ -38,7 +39,7 @@ public class GT_MetaTileEntity_Microwave extends GT_MetaTileEntity_BasicMachine 
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 148);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.MICROWAVE.ID);
   }
 
   @Override

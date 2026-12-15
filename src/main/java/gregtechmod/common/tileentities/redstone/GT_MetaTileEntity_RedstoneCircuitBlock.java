@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.redstone;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.ICoverable;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
@@ -107,7 +108,7 @@ public class GT_MetaTileEntity_RedstoneCircuitBlock extends MetaTileEntity
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 147);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.REDSTONE_CIRCUIT_BLOCK.ID);
   }
 
   @Override

@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines.steam;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
@@ -76,7 +77,7 @@ public class GT_MetaTileEntity_Boiler_Steel extends GT_MetaTileEntity_BasicTank 
         fill(GT_ModHandler.getWater(1000 * aPlayer.getCurrentEquippedItem().stackSize), true);
         aPlayer.getCurrentEquippedItem().func_150996_a(Items.bucket);
       } else {
-        getBaseMetaTileEntity().openGUI(aPlayer, 171);
+        getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.STEEL_BOILER.ID);
       }
     }
   }

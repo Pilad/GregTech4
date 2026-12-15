@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.BasicFluidWorkable;
@@ -53,7 +54,7 @@ public class GT_MetaTileEntity_Centrifuge extends BasicFluidWorkable {
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 146);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.CENTRIFUGE.ID);
   }
 
   @Override

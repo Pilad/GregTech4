@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_BasicMachine;
@@ -42,7 +43,7 @@ public class GT_MetaTileEntity_ChemicalReactor extends GT_MetaTileEntity_BasicMa
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 124);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.CHEMICAL_REACTOR.ID);
   }
 
   @Override

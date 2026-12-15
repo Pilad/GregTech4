@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.automation;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.util.GT_PipeUtil;
@@ -108,7 +109,7 @@ public class GT_MetaTileEntity_Translocator extends MetaTileEntity {
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 101);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.TRANSLOCATOR.ID);
   }
 
   @Override

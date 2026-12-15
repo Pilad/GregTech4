@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.energy.storage;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.util.GT_ItemStackUtil;
@@ -100,7 +101,7 @@ public class GT_MetaTileEntity_ChargerBox extends MetaTileEntity {
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 96);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.CHARGER_BOX.ID);
   }
 
   @Override

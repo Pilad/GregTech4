@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.automation;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.util.GT_NetworkUtil;
@@ -73,7 +74,7 @@ public class GT_MetaTileEntity_ElectricSorter extends GT_MetaTileEntity_Electric
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 107);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.ELECTRIC_SORTER.ID);
   }
 
   @Override

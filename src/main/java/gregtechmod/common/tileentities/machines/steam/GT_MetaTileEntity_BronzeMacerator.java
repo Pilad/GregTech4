@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines.steam;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
@@ -22,7 +23,7 @@ public class GT_MetaTileEntity_BronzeMacerator extends GT_MetaTileEntity_BasicMa
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 164);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.BRONZE_MACERATOR.ID);
   }
 
   @Override

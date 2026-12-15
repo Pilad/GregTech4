@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines.basic;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.enums.GT_Items;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
@@ -21,7 +22,7 @@ public class GT_MetaTileEntity_Scanner extends GT_MetaTileEntity_BasicMachine {
   }
 
   public void onRightclick(EntityPlayer aPlayer) {
-    this.getBaseMetaTileEntity().openGUI(aPlayer, 180);
+    this.getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.SCANNER.ID);
   }
 
   public int getElectricTier() {

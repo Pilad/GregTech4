@@ -1,5 +1,6 @@
 package gregtechmod.common;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import cpw.mods.fml.common.network.IGuiHandler;
 import gregtechmod.api.gui.GT_Container_BasicMachine;
 import gregtechmod.api.gui.GT_Container_BasicTank;
@@ -152,203 +153,203 @@ public class GT_GUIHandler implements IGuiHandler {
   @Override
   public Object getServerGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
     TileEntity tTileEntity = world.getTileEntity(x, y, z);
-    if (ID == 0)
+    if (ID == GT_GUIIDs.LEGACY_MACHINE.ID)
       return new GT_ContainerMetaID_Machine(
           player.inventory, (GT_TileEntityMetaID_Machine) tTileEntity);
 
-    if (ID == 6)
+    if (ID == GT_GUIIDs.SONICTRON.ID)
       return new GT_Container_Sonictron(player.inventory, (GT_TileEntity_Sonictron) tTileEntity);
 
-    if (ID == 33)
+    if (ID == GT_GUIIDs.ITEM_DESTRUCTOPACK.ID)
       return new GT_Container_Item_Destructopack(player.inventory, player.getCurrentEquippedItem());
 
-    if (ID == 96) return new GT_Container_1by1(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 97) return new GT_Container_2by2(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 98) return new GT_Container_3by3(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 99) return new GT_Container_4by4(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 100)
+    if (ID == GT_GUIIDs.CHARGER_BOX.ID) return new GT_Container_1by1(player.inventory, (IGregTechTileEntity) tTileEntity);
+    if (ID == GT_GUIIDs.BATTERY_BOX.ID) return new GT_Container_2by2(player.inventory, (IGregTechTileEntity) tTileEntity);
+    if (ID == GT_GUIIDs.BATTERY_CHARGER.ID) return new GT_Container_3by3(player.inventory, (IGregTechTileEntity) tTileEntity);
+    if (ID == GT_GUIIDs.LARGE_CHARGER.ID) return new GT_Container_4by4(player.inventory, (IGregTechTileEntity) tTileEntity);
+    if (ID == GT_GUIIDs.ELECTRIC_AUTO_WORKBENCH.ID)
       return new GT_Container_ElectricAutoWorkbench(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 101)
+    if (ID == GT_GUIIDs.TRANSLOCATOR.ID)
       return new GT_Container_Translocator(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 102)
+    if (ID == GT_GUIIDs.ELECTRIC_BUFFER_SMALL.ID)
       return new GT_Container_ElectricBufferSmall(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 103)
+    if (ID == GT_GUIIDs.ELECTRIC_BUFFER_LARGE.ID)
       return new GT_Container_ElectricBufferLarge(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 104)
+    if (ID == GT_GUIIDs.ADVANCED_TRANSLOCATOR.ID)
       return new GT_Container_AdvancedTranslocator(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 105)
+    if (ID == GT_GUIIDs.ELECTRIC_BUFFER_ADVANCED.ID)
       return new GT_Container_ElectricBufferAdvanced(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 106)
+    if (ID == GT_GUIIDs.ROCK_BREAKER.ID)
       return new GT_Container_RockBreaker(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 107)
+    if (ID == GT_GUIIDs.ELECTRIC_SORTER.ID)
       return new GT_Container_ElectricSorter(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 108)
+    if (ID == GT_GUIIDs.ELECTRIC_ITEM_CLEARER.ID)
       return new GT_Container_ElectricItemClearer(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 109)
+    if (ID == GT_GUIIDs.ELECTROLYZER.ID)
       return new GT_Container_Electrolyzer(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 110)
+    if (ID == GT_GUIIDs.CROP_HARVESTOR.ID)
       return new GT_Container_CropHarvestor(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 111)
+    if (ID == GT_GUIIDs.SCRAPBOXINATOR.ID)
       return new GT_Container_Scrapboxinator(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 112)
+    if (ID == GT_GUIIDs.GRINDER.ID)
       return new GT_Container_Grinder(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 113)
+    if (ID == GT_GUIIDs.BLAST_FURNACE.ID)
       return new GT_Container_BlastFurnace(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 114)
+    if (ID == GT_GUIIDs.QUANTUM_TANK.ID)
       return new GT_Container_BasicTank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 115)
+    if (ID == GT_GUIIDs.IMPLOSION_COMPRESSOR.ID)
       return new GT_Container_ImplosionCompressor(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 116)
+    if (ID == GT_GUIIDs.SAWMILL.ID)
       return new GT_Container_Sawmill(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 117)
+    if (ID == GT_GUIIDs.DIESEL_GENERATOR.ID)
       return new GT_Container_BasicTank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 118)
+    if (ID == GT_GUIIDs.GAS_TURBINE.ID)
       return new GT_Container_BasicTank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 119)
+    if (ID == GT_GUIIDs.THERMAL_GENERATOR.ID)
       return new GT_Container_BasicTank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 120)
+    if (ID == GT_GUIIDs.SEMIFLUID_GENERATOR.ID)
       return new GT_Container_BasicTank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 121)
+    if (ID == GT_GUIIDs.PLASMA_GENERATOR.ID)
       return new GT_Container_BasicTank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 122)
+    if (ID == GT_GUIIDs.VACUUM_FREEZER.ID)
       return new GT_Container_VacuumFreezer(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 123)
+    if (ID == GT_GUIIDs.ELECTRIC_REGULATOR_ADVANCED.ID)
       return new GT_Container_ElectricRegulatorAdvanced(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 124)
+    if (ID == GT_GUIIDs.CHEMICAL_REACTOR.ID)
       return new GT_Container_ChemicalReactor(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 125)
+    if (ID == GT_GUIIDs.MAGIC_ENERGY_CONVERTER.ID)
       return new GT_Container_BasicTank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 126)
+    if (ID == GT_GUIIDs.MAGIC_ENERGY_ABSORBER.ID)
       return new GT_Container_MagicEnergyAbsorber(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 127)
+    if (ID == GT_GUIIDs.DISTILLATION_TOWER.ID)
       return new GT_Container_DistillationTower(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 128)
+    if (ID == GT_GUIIDs.SAFE.ID)
       return new GT_Container_Safe(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 129)
+    if (ID == GT_GUIIDs.ELECTRIC_INVENTORY_MANAGER.ID)
       return new GT_Container_ElectricInventoryManager(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 130)
+    if (ID == GT_GUIIDs.ADVANCED_PUMP.ID)
       return new GT_Container_AdvancedPump(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 131)
+    if (ID == GT_GUIIDs.MACERATOR.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 132)
+    if (ID == GT_GUIIDs.EXTRACTOR.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 133)
+    if (ID == GT_GUIIDs.COMPRESSOR.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 134)
+    if (ID == GT_GUIIDs.RECYCLER.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 135)
+    if (ID == GT_GUIIDs.ELECTRIC_FURNACE.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 136)
+    if (ID == GT_GUIIDs.WIREMILL.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 137)
+    if (ID == GT_GUIIDs.ALLOY_SMELTER.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 138)
+    if (ID == GT_GUIIDs.CANNER.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 139)
+    if (ID == GT_GUIIDs.ELECTRIC_TYPE_SORTER.ID)
       return new GT_Container_ElectricTypeSorter(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 140)
+    if (ID == GT_GUIIDs.BENDER.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 141)
+    if (ID == GT_GUIIDs.ASSEMBLER.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 142)
+    if (ID == GT_GUIIDs.PRINTER.ID)
       return new GT_Container_Printer(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 143)
+    if (ID == GT_GUIIDs.FUSION_COMPUTER.ID)
       return new GT_Container_FusionComputer(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 144)
+    if (ID == GT_GUIIDs.FUSION_INJECTOR.ID)
       return new GT_Container_BasicTank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 145)
+    if (ID == GT_GUIIDs.FUSION_EXTRACTOR.ID)
       return new GT_Container_BasicTank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 146)
+    if (ID == GT_GUIIDs.CENTRIFUGE.ID)
       return new GT_Container_Centrifuge(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 147)
+    if (ID == GT_GUIIDs.REDSTONE_CIRCUIT_BLOCK.ID)
       return new GT_Container_RedstoneCircuitBlock(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 148)
+    if (ID == GT_GUIIDs.MICROWAVE.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 149)
+    if (ID == GT_GUIIDs.PULVERIZER.ID)
       return new UniversalMacerator(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 150)
+    if (ID == GT_GUIIDs.AESU.ID)
       return new GT_Container_AESU_Meta(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 151)
+    if (ID == GT_GUIIDs.IDSU.ID)
       return new GT_Container_IDSU_Meta(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 152)
+    if (ID == GT_GUIIDs.TELEPORTER.ID)
       return new GT_Container_Teleporter(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 153)
+    if (ID == GT_GUIIDs.HATCH_INPUT.ID)
       return new GT_Container_BasicTank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 154)
+    if (ID == GT_GUIIDs.HATCH_OUTPUT.ID)
       return new GT_Container_BasicTank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 155)
+    if (ID == GT_GUIIDs.MAINTENANCE_HATCH.ID)
       return new GT_Container_MaintenanceHatch(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 156)
+    if (ID == GT_GUIIDs.MULTI_MACHINE_1.ID)
       return new GT_Container_MultiMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 157)
+    if (ID == GT_GUIIDs.MULTI_MACHINE_2.ID)
       return new GT_Container_MultiMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
     // free 158
-    if (ID == 159)
+    if (ID == GT_GUIIDs.LATHE.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 160)
+    if (ID == GT_GUIIDs.ADVANCED_CRAFTING_TABLE.ID)
       return new GT_Container_AdvancedWorkbench(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 161)
+    if (ID == GT_GUIIDs.BRONZE_CRAFTING_TABLE.ID)
       return new GT_Container_BronzeWorkbench(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 162)
+    if (ID == GT_GUIIDs.PLATE_CUTTER.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 163)
+    if (ID == GT_GUIIDs.BRONZE_BOILER.ID)
       return new GT_Container_BronzeBoiler(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 164)
+    if (ID == GT_GUIIDs.BRONZE_MACERATOR.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 165)
+    if (ID == GT_GUIIDs.BRONZE_FURNACE.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 166)
+    if (ID == GT_GUIIDs.BRONZE_ALLOY_SMELTER.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 167)
+    if (ID == GT_GUIIDs.BRONZE_STEAM_HAMMER.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 168)
+    if (ID == GT_GUIIDs.BRONZE_COMPRESSOR.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 169)
+    if (ID == GT_GUIIDs.BRONZE_EXTRACTOR.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 170)
+    if (ID == GT_GUIIDs.BRONZE_BLAST_FURNACE.ID)
       return new GT_Container_BronzeBlastFurnace(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 171)
+    if (ID == GT_GUIIDs.STEEL_BOILER.ID)
       return new GT_Container_SteelBoiler(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 172)
+    if (ID == GT_GUIIDs.STEEL_FURNACE.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 173)
+    if (ID == GT_GUIIDs.ELECTRIC_FILTER.ID)
       return new GT_Container_ElectricFilter(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 174)
+    if (ID == GT_GUIIDs.ELECTRIC_TYPE_FILTER.ID)
       return new GT_Container_ElectricTypeFilter(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 175)
+    if (ID == GT_GUIIDs.DIGITAL_TANK.ID)
       return new GT_Container_BasicTank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 176)
+    if (ID == GT_GUIIDs.TRADE_O_MAT_OBJECTS.ID)
       return new GT_Container_TradeOMat_Inventory_Objects(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 177)
+    if (ID == GT_GUIIDs.TRADE_O_MAT_MAIN.ID)
       return new GT_Container_TradeOMat_Main(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 178)
+    if (ID == GT_GUIIDs.TRADE_O_MAT_MONEY.ID)
       return new GT_Container_TradeOMat_Inventory_Money(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 179)
+    if (ID == GT_GUIIDs.TRADE_O_MAT_SETTINGS.ID)
       return new GT_Container_TradeOMat_Settings(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 180)
+    if (ID == GT_GUIIDs.SCANNER.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 181)
+    if (ID == GT_GUIIDs.EXTRUDER.ID)
       return new GT_Container_BasicMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 182)
+    if (ID == GT_GUIIDs.ELECTRIC_RETRIEVER_ADVANCED.ID)
       return new GT_Container_ElectricRetrieverAdvanced(
           player.inventory, (IGregTechTileEntity) tTileEntity);
     return null;
@@ -357,236 +358,236 @@ public class GT_GUIHandler implements IGuiHandler {
   @Override
   public Object getClientGuiElement(int ID, EntityPlayer player, World world, int x, int y, int z) {
     TileEntity tTileEntity = world.getTileEntity(x, y, z);
-    if (ID == 0)
+    if (ID == GT_GUIIDs.LEGACY_MACHINE.ID)
       return new GT_GUIContainerMetaID_Machine(
           player.inventory, (GT_TileEntityMetaID_Machine) tTileEntity, "");
 
-    if (ID == 6)
+    if (ID == GT_GUIIDs.SONICTRON.ID)
       return new GT_GUIContainer_Sonictron(player.inventory, (GT_TileEntity_Sonictron) tTileEntity);
 
-    if (ID == 33)
+    if (ID == GT_GUIIDs.ITEM_DESTRUCTOPACK.ID)
       return new GT_GUIContainer_Destructopack(player.inventory, player.getCurrentEquippedItem());
 
-    if (ID == 96)
+    if (ID == GT_GUIIDs.CHARGER_BOX.ID)
       return new GT_GUIContainer_1by1(player.inventory, (IGregTechTileEntity) tTileEntity, "");
-    if (ID == 97)
+    if (ID == GT_GUIIDs.BATTERY_BOX.ID)
       return new GT_GUIContainer_2by2(player.inventory, (IGregTechTileEntity) tTileEntity, "");
-    if (ID == 98)
+    if (ID == GT_GUIIDs.BATTERY_CHARGER.ID)
       return new GT_GUIContainer_3by3(player.inventory, (IGregTechTileEntity) tTileEntity, "");
-    if (ID == 99)
+    if (ID == GT_GUIIDs.LARGE_CHARGER.ID)
       return new GT_GUIContainer_4by4(player.inventory, (IGregTechTileEntity) tTileEntity, "");
-    if (ID == 100)
+    if (ID == GT_GUIIDs.ELECTRIC_AUTO_WORKBENCH.ID)
       return new GT_GUIContainer_ElectricAutoWorkbench(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 101)
+    if (ID == GT_GUIIDs.TRANSLOCATOR.ID)
       return new GT_GUIContainer_Translocator(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 102)
+    if (ID == GT_GUIIDs.ELECTRIC_BUFFER_SMALL.ID)
       return new GT_GUIContainer_ElectricBufferSmall(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 103)
+    if (ID == GT_GUIIDs.ELECTRIC_BUFFER_LARGE.ID)
       return new GT_GUIContainer_ElectricBufferLarge(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 104)
+    if (ID == GT_GUIIDs.ADVANCED_TRANSLOCATOR.ID)
       return new GT_GUIContainer_AdvancedTranslocator(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 105)
+    if (ID == GT_GUIIDs.ELECTRIC_BUFFER_ADVANCED.ID)
       return new GT_GUIContainer_ElectricBufferAdvanced(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 106)
+    if (ID == GT_GUIIDs.ROCK_BREAKER.ID)
       return new GT_GUIContainer_RockBreaker(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 107)
+    if (ID == GT_GUIIDs.ELECTRIC_SORTER.ID)
       return new GT_GUIContainer_ElectricSorter(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 108)
+    if (ID == GT_GUIIDs.ELECTRIC_ITEM_CLEARER.ID)
       return new GT_GUIContainer_ElectricItemClearer(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 109)
+    if (ID == GT_GUIIDs.ELECTROLYZER.ID)
       return new GT_GUIContainer_Electrolyzer(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 110)
+    if (ID == GT_GUIIDs.CROP_HARVESTOR.ID)
       return new GT_GUIContainer_CropHarvestor(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 111)
+    if (ID == GT_GUIIDs.SCRAPBOXINATOR.ID)
       return new GT_GUIContainer_Scrapboxinator(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 112)
+    if (ID == GT_GUIIDs.GRINDER.ID)
       return new GT_GUIContainer_Grinder(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 113)
+    if (ID == GT_GUIIDs.BLAST_FURNACE.ID)
       return new GT_GUIContainer_BlastFurnace(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 114)
+    if (ID == GT_GUIIDs.QUANTUM_TANK.ID)
       return new GT_GUIContainer_Quantumtank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 115)
+    if (ID == GT_GUIIDs.IMPLOSION_COMPRESSOR.ID)
       return new GT_GUIContainer_ImplosionCompressor(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 116)
+    if (ID == GT_GUIIDs.SAWMILL.ID)
       return new GT_GUIContainer_Sawmill(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 117)
+    if (ID == GT_GUIIDs.DIESEL_GENERATOR.ID)
       return new GT_GUIContainer_DieselGenerator(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 118)
+    if (ID == GT_GUIIDs.GAS_TURBINE.ID)
       return new GT_GUIContainer_GasTurbine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 119)
+    if (ID == GT_GUIIDs.THERMAL_GENERATOR.ID)
       return new GT_GUIContainer_ThermalGenerator(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 120)
+    if (ID == GT_GUIIDs.SEMIFLUID_GENERATOR.ID)
       return new GT_GUIContainer_SemifluidGenerator(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 121)
+    if (ID == GT_GUIIDs.PLASMA_GENERATOR.ID)
       return new GT_GUIContainer_PlasmaGenerator(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 122)
+    if (ID == GT_GUIIDs.VACUUM_FREEZER.ID)
       return new GT_GUIContainer_VacuumFreezer(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 123)
+    if (ID == GT_GUIIDs.ELECTRIC_REGULATOR_ADVANCED.ID)
       return new GT_GUIContainer_ElectricRegulatorAdvanced(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 124)
+    if (ID == GT_GUIIDs.CHEMICAL_REACTOR.ID)
       return new GT_GUIContainer_ChemicalReactor(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 125)
+    if (ID == GT_GUIIDs.MAGIC_ENERGY_CONVERTER.ID)
       return new GT_GUIContainer_MagicEnergyConverter(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 126)
+    if (ID == GT_GUIIDs.MAGIC_ENERGY_ABSORBER.ID)
       return new GT_GUIContainer_MagicEnergyAbsorber(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 127)
+    if (ID == GT_GUIIDs.DISTILLATION_TOWER.ID)
       return new GT_GUIContainer_DistillationTower(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 128)
+    if (ID == GT_GUIIDs.SAFE.ID)
       return new GT_GUIContainer_Safe(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 129)
+    if (ID == GT_GUIIDs.ELECTRIC_INVENTORY_MANAGER.ID)
       return new GT_GUIContainer_ElectricInventoryManager(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 130)
+    if (ID == GT_GUIIDs.ADVANCED_PUMP.ID)
       return new GT_GUIContainer_AdvancedPump(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 131)
+    if (ID == GT_GUIIDs.MACERATOR.ID)
       return new GT_GUIContainer_BasicMachine_Macerator(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "GT_Macerator.name",
           "Macerator.png");
-    if (ID == 132)
+    if (ID == GT_GUIIDs.EXTRACTOR.ID)
       return new GT_GUIContainer_BasicMachine_Extractor(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "GT_Extractor.name",
           "Extractor.png");
-    if (ID == 133)
+    if (ID == GT_GUIIDs.COMPRESSOR.ID)
       return new GT_GUIContainer_BasicMachine_Compressor(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "GT_Compressor.name",
           "Compressor.png");
-    if (ID == 134)
+    if (ID == GT_GUIIDs.RECYCLER.ID)
       return new GT_GUIContainer_BasicMachine(
           player.inventory, (IGregTechTileEntity) tTileEntity, "GT_Recycler.name", "Recycler.png");
-    if (ID == 135)
+    if (ID == GT_GUIIDs.ELECTRIC_FURNACE.ID)
       return new GT_GUIContainer_BasicMachine_E_Furnace(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "GT_E_Furnace.name",
           "E_Furnace.png");
-    if (ID == 136)
+    if (ID == GT_GUIIDs.WIREMILL.ID)
       return new GT_GUIContainer_BasicMachine_Wiremill(
           player.inventory, (IGregTechTileEntity) tTileEntity, "GT_Wiremill.name", "Wiremill.png");
-    if (ID == 137)
+    if (ID == GT_GUIIDs.ALLOY_SMELTER.ID)
       return new GT_GUIContainer_BasicMachine_AlloySmelter(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "GT_AlloySmelter.name",
           "E_Furnace.png");
-    if (ID == 138)
+    if (ID == GT_GUIIDs.CANNER.ID)
       return new GT_GUIContainer_BasicMachine_Canner(
           player.inventory, (IGregTechTileEntity) tTileEntity, "GT_Canner.name", "Canner.png");
-    if (ID == 139)
+    if (ID == GT_GUIIDs.ELECTRIC_TYPE_SORTER.ID)
       return new GT_GUIContainer_ElectricTypeSorter(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 140)
+    if (ID == GT_GUIIDs.BENDER.ID)
       return new GT_GUIContainer_BasicMachine_Bender(
           player.inventory, (IGregTechTileEntity) tTileEntity, "GT_Bender.name", "Bender.png");
-    if (ID == 141)
+    if (ID == GT_GUIIDs.ASSEMBLER.ID)
       return new GT_GUIContainer_BasicMachine_Assembler(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "GT_Assembler.name",
           "Assembler.png");
-    if (ID == 142)
+    if (ID == GT_GUIIDs.PRINTER.ID)
       return new GUI_Printer(
           player.inventory, (IGregTechTileEntity) tTileEntity, "GT_Printer.name", "Printer.png");
-    if (ID == 143)
+    if (ID == GT_GUIIDs.FUSION_COMPUTER.ID)
       return new GT_GUIContainer_FusionComputer(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 144)
+    if (ID == GT_GUIIDs.FUSION_INJECTOR.ID)
       return new GT_GUIContainer_FusionInjector(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 145)
+    if (ID == GT_GUIIDs.FUSION_EXTRACTOR.ID)
       return new GT_GUIContainer_FusionExtractor(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 146)
+    if (ID == GT_GUIIDs.CENTRIFUGE.ID)
       return new GT_GUIContainer_Centrifuge(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 147)
+    if (ID == GT_GUIIDs.REDSTONE_CIRCUIT_BLOCK.ID)
       return new GT_GUIContainer_RedstoneCircuitBlock(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 148)
+    if (ID == GT_GUIIDs.MICROWAVE.ID)
       return new GT_GUIContainer_BasicMachine_E_Furnace(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "GT_Microwave.name",
           "E_Furnace.png");
-    if (ID == 149)
+    if (ID == GT_GUIIDs.PULVERIZER.ID)
       return new GUI_UniversalMacerator(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "GT_Pulverizer.name",
           "UniversalMacerator.png");
-    if (ID == 150)
+    if (ID == GT_GUIIDs.AESU.ID)
       return new GT_GUIContainer_AESU_Meta(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 151)
+    if (ID == GT_GUIIDs.IDSU.ID)
       return new GT_GUIContainer_IDSU_Meta(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 152)
+    if (ID == GT_GUIIDs.TELEPORTER.ID)
       return new GT_GUIContainer_Teleporter(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 153)
+    if (ID == GT_GUIIDs.HATCH_INPUT.ID)
       return new GT_GUIContainer_Hatch_Input(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 154)
+    if (ID == GT_GUIIDs.HATCH_OUTPUT.ID)
       return new GT_GUIContainer_Hatch_Output(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 155)
+    if (ID == GT_GUIIDs.MAINTENANCE_HATCH.ID)
       return new GT_GUIContainer_MaintenanceHatch(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 156)
+    if (ID == GT_GUIIDs.MULTI_MACHINE_1.ID)
       return new GT_GUIContainer_MultiMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 157)
+    if (ID == GT_GUIIDs.MULTI_MACHINE_2.ID)
       return new GT_GUIContainer_MultiMachine(player.inventory, (IGregTechTileEntity) tTileEntity);
     // free 158
-    if (ID == 159)
+    if (ID == GT_GUIIDs.LATHE.ID)
       return new GT_GUIContainer_BasicMachine_Lathe(
           player.inventory, (IGregTechTileEntity) tTileEntity, "GT_Lathe.name", "Lathe.png");
-    if (ID == 160)
+    if (ID == GT_GUIIDs.ADVANCED_CRAFTING_TABLE.ID)
       return new GT_GUIContainer_AdvancedWorkbench(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 161)
+    if (ID == GT_GUIIDs.BRONZE_CRAFTING_TABLE.ID)
       return new GT_GUIContainer_BronzeWorkbench(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 162)
+    if (ID == GT_GUIIDs.PLATE_CUTTER.ID)
       return new GT_GUIContainer_BasicMachine_Cutter(
           player.inventory, (IGregTechTileEntity) tTileEntity, "GT_Cutter.name", "Cutter.png");
-    if (ID == 163)
+    if (ID == GT_GUIIDs.BRONZE_BOILER.ID)
       return new GT_GUIContainer_BronzeBoiler(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 164)
+    if (ID == GT_GUIIDs.BRONZE_MACERATOR.ID)
       return new GT_GUIContainer_BasicMachine(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "GT_BronzeMacerator.name",
           "BronzeMacerator.png");
-    if (ID == 165)
+    if (ID == GT_GUIIDs.BRONZE_FURNACE.ID)
       return new GT_GUIContainer_BasicMachine_E_Furnace(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "GT_BronzeFurnace.name",
           "BronzeFurnace.png");
-    if (ID == 166)
+    if (ID == GT_GUIIDs.BRONZE_ALLOY_SMELTER.ID)
       return new GT_GUIContainer_BasicMachine_AlloySmelter(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "steam_alloy_smelter.gui",
           "BronzeFurnace.png");
-    if (ID == 167)
+    if (ID == GT_GUIIDs.BRONZE_STEAM_HAMMER.ID)
       return new GT_GUIContainer_BasicMachine(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
@@ -594,56 +595,56 @@ public class GT_GUIHandler implements IGuiHandler {
           "BronzeHammer.png",
           (byte) 6,
           (byte) 3);
-    if (ID == 168)
+    if (ID == GT_GUIIDs.BRONZE_COMPRESSOR.ID)
       return new GT_GUIContainer_BasicMachine_Compressor(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "steam_compressor.gui",
           "BronzeCompressor.png");
-    if (ID == 169)
+    if (ID == GT_GUIIDs.BRONZE_EXTRACTOR.ID)
       return new GT_GUIContainer_BasicMachine_Extractor(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "steam_extractor.gui",
           "BronzeExtractor.png");
-    if (ID == 170)
+    if (ID == GT_GUIIDs.BRONZE_BLAST_FURNACE.ID)
       return new GT_GUIContainer_BronzeBlastFurnace(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 171)
+    if (ID == GT_GUIIDs.STEEL_BOILER.ID)
       return new GT_GUIContainer_SteelBoiler(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 172)
+    if (ID == GT_GUIIDs.STEEL_FURNACE.ID)
       return new GT_GUIContainer_BasicMachine_E_Furnace(
           player.inventory,
           (IGregTechTileEntity) tTileEntity,
           "GT_SteelFurnace.name",
           "SteelFurnace.png");
-    if (ID == 173)
+    if (ID == GT_GUIIDs.ELECTRIC_FILTER.ID)
       return new GT_GUIContainer_ElectricFilter(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 174)
+    if (ID == GT_GUIIDs.ELECTRIC_TYPE_FILTER.ID)
       return new GT_GUIContainer_ElectricTypeFilter(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 175)
+    if (ID == GT_GUIIDs.DIGITAL_TANK.ID)
       return new GT_GUIContainer_DigitalTank(player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 176)
+    if (ID == GT_GUIIDs.TRADE_O_MAT_OBJECTS.ID)
       return new GT_GUIContainer_TradeOMat_Inventory_Objects(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 177)
+    if (ID == GT_GUIIDs.TRADE_O_MAT_MAIN.ID)
       return new GT_GUIContainer_TradeOMat_Main(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 178)
+    if (ID == GT_GUIIDs.TRADE_O_MAT_MONEY.ID)
       return new GT_GUIContainer_TradeOMat_Inventory_Money(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 179)
+    if (ID == GT_GUIIDs.TRADE_O_MAT_SETTINGS.ID)
       return new GT_GUIContainer_TradeOMat_Settings(
           player.inventory, (IGregTechTileEntity) tTileEntity);
-    if (ID == 180)
+    if (ID == GT_GUIIDs.SCANNER.ID)
       return new GT_GUIContainer_BasicMachine(
           player.inventory, (IGregTechTileEntity) tTileEntity, "GT_Scanner.name", "Scanner.png");
-    if (ID == 181)
+    if (ID == GT_GUIIDs.EXTRUDER.ID)
       return new GT_GUIContainer_BasicMachine_Extruder(
           player.inventory, (IGregTechTileEntity) tTileEntity, "GT_Extruder.name", "Extruder.png");
-    if (ID == 182)
+    if (ID == GT_GUIIDs.ELECTRIC_RETRIEVER_ADVANCED.ID)
       return new GT_GUIContainer_ElectricRetrieverAdvanced(
           player.inventory, (IGregTechTileEntity) tTileEntity);
 

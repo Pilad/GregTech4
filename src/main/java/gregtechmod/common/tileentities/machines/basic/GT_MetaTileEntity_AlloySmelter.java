@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines.basic;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
@@ -77,7 +78,7 @@ public class GT_MetaTileEntity_AlloySmelter extends GT_MetaTileEntity_BasicMachi
       mHeatingCoilTier = 3;
       return;
     }
-    getBaseMetaTileEntity().openGUI(aPlayer, 137);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.ALLOY_SMELTER.ID);
   }
 
   @Override

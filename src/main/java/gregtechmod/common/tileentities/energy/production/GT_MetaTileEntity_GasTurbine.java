@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.energy.production;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_BasicGenerator;
@@ -29,7 +30,7 @@ public class GT_MetaTileEntity_GasTurbine extends GT_MetaTileEntity_BasicGenerat
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    this.getBaseMetaTileEntity().openGUI(aPlayer, 118);
+    this.getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.GAS_TURBINE.ID);
   }
 
   @Override

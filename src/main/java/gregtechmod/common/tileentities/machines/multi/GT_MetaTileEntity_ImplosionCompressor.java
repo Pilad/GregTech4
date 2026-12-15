@@ -1,4 +1,5 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.common.render.hologram.ImplosionCompressor;
 
 import gregtechmod.api.GregTech_API;
@@ -48,7 +49,7 @@ public class GT_MetaTileEntity_ImplosionCompressor extends BaseMultiWorkable  im
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 115);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.IMPLOSION_COMPRESSOR.ID);
   }
 
   @Override

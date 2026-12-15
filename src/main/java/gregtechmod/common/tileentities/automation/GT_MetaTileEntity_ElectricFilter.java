@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.automation;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.util.GT_ItemStackUtil;
@@ -52,7 +53,7 @@ public class GT_MetaTileEntity_ElectricFilter extends GT_MetaTileEntity_Electric
   }
 
   public void onRightclick(EntityPlayer aPlayer) {
-    this.getBaseMetaTileEntity().openGUI(aPlayer, 173);
+    this.getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.ELECTRIC_FILTER.ID);
   }
 
   public MetaTileEntity newMetaEntity(IGregTechTileEntity aTileEntity) {

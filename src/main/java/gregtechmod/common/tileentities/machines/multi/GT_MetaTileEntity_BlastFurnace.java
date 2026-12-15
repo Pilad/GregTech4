@@ -1,4 +1,5 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.common.render.hologram.BlastFurnace;
 
 import gregtechmod.api.GregTech_API;
@@ -96,7 +97,7 @@ public class GT_MetaTileEntity_BlastFurnace extends BaseMultiWorkable  implement
       }
       return;
     }
-    getBaseMetaTileEntity().openGUI(aPlayer, 113);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.BLAST_FURNACE.ID);
   }
 
   @Override

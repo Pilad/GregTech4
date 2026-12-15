@@ -1,4 +1,5 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.common.render.hologram.Sawmill;
 
 import gregtechmod.api.GregTech_API;
@@ -40,7 +41,7 @@ public class GT_MetaTileEntity_Sawmill extends BaseMultiFluidWorkable  implement
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 116);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.SAWMILL.ID);
   }
 
   @Override

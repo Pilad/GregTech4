@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.automation;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.util.GT_ItemStackUtil;
@@ -58,7 +59,7 @@ public class GT_MetaTileEntity_Scrapboxinator extends GT_MetaTileEntity_Electric
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 111);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.SCRAPBOXINATOR.ID);
   }
 
   public void onPostTick() {

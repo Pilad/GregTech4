@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines.multi;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.interfaces.IHologramProvider;
@@ -97,7 +98,7 @@ public class GT_MetaTileEntity_FusionComputer extends MetaTileEntity implements 
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 143);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.FUSION_COMPUTER.ID);
   }
 
   @Override

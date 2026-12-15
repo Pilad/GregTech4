@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.automation;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.util.GT_PipeUtil;
@@ -52,7 +53,7 @@ public class GT_MetaTileEntity_CropHarvestor extends GT_MetaTileEntity_ElectricB
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 110);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.CROP_HARVESTOR.ID);
   }
 
   @Override

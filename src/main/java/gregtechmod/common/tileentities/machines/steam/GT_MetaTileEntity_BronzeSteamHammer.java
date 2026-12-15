@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines.steam;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
@@ -20,7 +21,7 @@ public class GT_MetaTileEntity_BronzeSteamHammer extends GT_MetaTileEntity_Basic
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 167);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.BRONZE_STEAM_HAMMER.ID);
   }
 
   @Override

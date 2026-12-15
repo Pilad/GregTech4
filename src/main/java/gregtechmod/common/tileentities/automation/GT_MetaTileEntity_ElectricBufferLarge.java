@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.automation;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.util.GT_ItemStackUtil;
@@ -52,7 +53,7 @@ public class GT_MetaTileEntity_ElectricBufferLarge extends GT_MetaTileEntity_Ele
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 103);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.ELECTRIC_BUFFER_LARGE.ID);
   }
 
   @Override

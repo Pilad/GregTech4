@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.storage;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_BasicTank;
@@ -86,7 +87,7 @@ public class GT_MetaTileEntity_AdvancedCraftingTable extends GT_MetaTileEntity_B
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 160);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.ADVANCED_CRAFTING_TABLE.ID);
   }
 
   @Override

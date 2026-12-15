@@ -1,4 +1,5 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.common.render.hologram.Grinder;
 
 import gregtechmod.api.GregTech_API;
@@ -44,7 +45,7 @@ public class GT_MetaTileEntity_Grinder extends BaseMultiFluidWorkable  implement
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 112);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.GRINDER.ID);
   }
 
   @Override

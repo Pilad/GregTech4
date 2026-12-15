@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.storage;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
@@ -143,23 +144,23 @@ public class GT_MetaTileEntity_TradeOMat extends MetaTileEntity {
         switch ((byte)
             ((byte) ((int) (tCoords[0] * 2.0F)) + 2 * (byte) ((int) (tCoords[1] * 2.0F)))) {
           case 0:
-            return this.getBaseMetaTileEntity().openGUI(aPlayer, 176);
+            return this.getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.TRADE_O_MAT_OBJECTS.ID);
           case 1:
           default:
             break;
           case 2:
-            return this.getBaseMetaTileEntity().openGUI(aPlayer, 178);
+            return this.getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.TRADE_O_MAT_MONEY.ID);
           case 3:
-            return this.getBaseMetaTileEntity().openGUI(aPlayer, 179);
+            return this.getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.TRADE_O_MAT_SETTINGS.ID);
         }
       }
 
-      return this.getBaseMetaTileEntity().openGUI(aPlayer, 177);
+      return this.getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.TRADE_O_MAT_MAIN.ID);
     } else if (aSide == this.getBaseMetaTileEntity().getBackFacing()) {
       if (this.getBaseMetaTileEntity()
           .getOwnerName()
           .equalsIgnoreCase(aPlayer.getGameProfile().getName())) {
-        this.getBaseMetaTileEntity().openGUI(aPlayer, 178);
+        this.getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.TRADE_O_MAT_MONEY.ID);
       }
 
       return true;

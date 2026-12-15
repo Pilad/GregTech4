@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.energy.storage;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.GT_Mod;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
@@ -97,7 +98,7 @@ public class GT_MetaTileEntity_IDSU extends MetaTileEntity {
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 151);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.IDSU.ID);
   }
 
   @Override

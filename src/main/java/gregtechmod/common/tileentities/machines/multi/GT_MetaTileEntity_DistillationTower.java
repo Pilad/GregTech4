@@ -1,4 +1,5 @@
 package gregtechmod.common.tileentities.machines.multi;
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.common.render.hologram.DistillationTower;
 
 import gregtechmod.api.GregTech_API;
@@ -36,7 +37,7 @@ public class GT_MetaTileEntity_DistillationTower extends BaseMultiWorkable  impl
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 127);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.DISTILLATION_TOWER.ID);
   }
 
   @Override

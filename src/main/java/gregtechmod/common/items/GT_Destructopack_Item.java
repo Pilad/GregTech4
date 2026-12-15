@@ -1,5 +1,6 @@
 package gregtechmod.common.items;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.items.GT_Generic_Item;
 import net.minecraft.entity.player.EntityPlayer;
@@ -16,7 +17,7 @@ public class GT_Destructopack_Item extends GT_Generic_Item {
 
   @Override
   public ItemStack onItemRightClick(ItemStack aStack, World aWorld, EntityPlayer aPlayer) {
-    aPlayer.openGui(GregTech_API.gregtechmod, 33, aWorld, 0, 0, 0);
+    aPlayer.openGui(GregTech_API.gregtechmod, GT_GUIIDs.ITEM_DESTRUCTOPACK.ID, aWorld, 0, 0, 0);
     return aStack;
   }
 }

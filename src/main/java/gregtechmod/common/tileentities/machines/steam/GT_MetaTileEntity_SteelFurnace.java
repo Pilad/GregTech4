@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines.steam;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_BasicMachine_Steel;
@@ -18,7 +19,7 @@ public class GT_MetaTileEntity_SteelFurnace extends GT_MetaTileEntity_BasicMachi
 
   @Override
   public void onRightclick(EntityPlayer aPlayer) {
-    getBaseMetaTileEntity().openGUI(aPlayer, 172);
+    getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.STEEL_FURNACE.ID);
   }
 
   @Override

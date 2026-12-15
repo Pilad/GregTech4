@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.storage;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_BasicTank;
@@ -30,7 +31,7 @@ public class GT_MetaTileEntity_QuantumTank extends GT_MetaTileEntity_BasicTank {
   }
 
   public void onRightclick(EntityPlayer aPlayer) {
-    this.getBaseMetaTileEntity().openGUI(aPlayer, 114);
+    this.getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.QUANTUM_TANK.ID);
   }
 
   public boolean isAccessAllowed(EntityPlayer aPlayer) {

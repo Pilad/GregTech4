@@ -1,5 +1,6 @@
 package gregtechmod.common.tileentities.machines.basic;
 
+import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.GregTech_API;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
@@ -26,7 +27,7 @@ public class GT_MetaTileEntity_Extruder extends GT_MetaTileEntity_BasicMachine {
   }
 
   public void onRightclick(EntityPlayer aPlayer) {
-    this.getBaseMetaTileEntity().openGUI(aPlayer, 181);
+    this.getBaseMetaTileEntity().openGUI(aPlayer, GT_GUIIDs.EXTRUDER.ID);
   }
 
   public MetaTileEntity newMetaEntity(IGregTechTileEntity aTileEntity) {
