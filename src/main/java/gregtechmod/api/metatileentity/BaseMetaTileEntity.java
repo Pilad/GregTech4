@@ -18,10 +18,12 @@ import gregtechmod.api.util.GT_SoundUtil;
 import gregtechmod.api.util.GT_UpgradeHelper;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.common.covers.GT_Cover_None;
+import gregtechmod.common.items.GT_MetaItem_Component;
 import gregtechmod.common.network.packet.GT_TileEntityPacket;
 import gregtechmod.common.network.GT_NetworkHandler;
 import gregtechmod.common.network.packet.GT_CoverOpenGuiPacket;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -1299,17 +1301,33 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
 
   @Override
   public IIcon[] getTextureLayers(byte aSide, byte aMeta) {
-    if (hasValidMetaTileEntity())
-      return mMetaTileEntity.getTextureLayers(
-          aSide, getFrontFacing(), mActive, getOutputRedstoneSignal(aSide) > 0);
+    if (hasValidMetaTileEntity()) {
+      IIcon[] layers =
+          mMetaTileEntity.getTextureLayers(
+              aSide, getFrontFacing(), mActive, getOutputRedstoneSignal(aSide) > 0);
+      IIcon cover = getCoverTexture(aSide);
+      if (cover != null && layers != null) {
+        IIcon[] result = Arrays.copyOf(layers, layers.length + 1);
+        result[layers.length] = cover;
+        return result;
+      }
+      return layers;
+    }
     return null;
   }
 
   @Override
   public int getTextureLayerColor(byte aSide, byte aMeta, int aLayer) {
-    if (hasValidMetaTileEntity())
+    if (hasValidMetaTileEntity()) {
+      if (getCoverTexture(aSide) != null) {
+        IIcon[] layers =
+            mMetaTileEntity.getTextureLayers(
+                aSide, getFrontFacing(), mActive, getOutputRedstoneSignal(aSide) > 0);
+        if (layers != null && aLayer == layers.length) return GT_Colors.WHITE;
+      }
       return mMetaTileEntity.getHatchOverlayColor(
           aSide, getFrontFacing(), mActive, getOutputRedstoneSignal(aSide) > 0);
+    }
     return GT_Colors.WHITE;
   }
 
@@ -1694,6 +1712,14 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
     return false;
   }
 
+  private void applyTransformerUpgrade(EntityPlayer aPlayer) {
+    if (addTransformerUpgrade()) {
+      GT_SoundUtil.sendSoundToPlayers(
+          worldObj, GregTech_API.sSoundList.get(3), 1.0F, -1, xCoord, yCoord, zCoord);
+      if (!aPlayer.capabilities.isCreativeMode) aPlayer.inventory.getCurrentItem().stackSize--;
+    }
+  }
+
   private boolean tryApplyUpgrade(EntityPlayer aPlayer) {
     if (!isUpgradable() || aPlayer.inventory.getCurrentItem() == null) return false;
 
@@ -1743,26 +1769,43 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
       }
       return true;
     }
-    if (getInputVoltage() < GregTech_API.VOLTAGE_HIGH
-        && getOutputVoltage() * getOutputAmperage() < GregTech_API.VOLTAGE_HIGH) {
-      if (GT_Items.Upgrade_Transformer.isStackEqual(aPlayer.inventory.getCurrentItem())) {
-        if (addTransformerUpgrade()) {
-          GT_SoundUtil.sendSoundToPlayers(
-              worldObj, GregTech_API.sSoundList.get(3), 1.0F, -1, xCoord, yCoord, zCoord);
-          if (!aPlayer.capabilities.isCreativeMode) aPlayer.inventory.getCurrentItem().stackSize--;
-        }
+    ItemStack tUpgrade = aPlayer.inventory.getCurrentItem();
+    int tInputVoltage = getInputVoltage();
+    int tMaxVoltage = Math.max(tInputVoltage, getOutputVoltage());
+    int tOutputVoltage = getOutputVoltage() * getOutputAmperage();
+    if (tInputVoltage < GregTech_API.VOLTAGE_HIGH
+        && tOutputVoltage < GregTech_API.VOLTAGE_HIGH) {
+      if (GT_Items.Upgrade_Transformer.isStackEqual(tUpgrade)) {
+        applyTransformerUpgrade(aPlayer);
         return true;
       }
-    } else {
       if (GT_ItemStackUtil.areStacksEqual(
-          aPlayer.inventory.getCurrentItem(), GregTech_API.getGregTechComponent(27, 1))) {
-        if (addTransformerUpgrade()) {
-          GT_SoundUtil.sendSoundToPlayers(
-              worldObj, GregTech_API.sSoundList.get(3), 1.0F, -1, xCoord, yCoord, zCoord);
-          if (!aPlayer.capabilities.isCreativeMode) aPlayer.inventory.getCurrentItem().stackSize--;
-        }
+              tUpgrade,
+              GregTech_API.getGregTechComponent(
+                  GT_MetaItem_Component.TRANSFORMER_UPGRADE_HV, 1))
+          || GT_ItemStackUtil.areStacksEqual(
+              tUpgrade,
+              GregTech_API.getGregTechComponent(
+                  GT_MetaItem_Component.TRANSFORMER_UPGRADE_EV, 1))) {
         return true;
       }
+    } else if (GT_ItemStackUtil.areStacksEqual(
+        tUpgrade,
+        GregTech_API.getGregTechComponent(GT_MetaItem_Component.TRANSFORMER_UPGRADE_HV, 1))) {
+      if (tInputVoltage < GregTech_API.VOLTAGE_LUDICROUS
+          && tOutputVoltage < GregTech_API.VOLTAGE_LUDICROUS) {
+        applyTransformerUpgrade(aPlayer);
+      }
+      return true;
+    } else if (GT_ItemStackUtil.areStacksEqual(
+        tUpgrade,
+        GregTech_API.getGregTechComponent(GT_MetaItem_Component.TRANSFORMER_UPGRADE_EV, 1))) {
+      if (tMaxVoltage >= GregTech_API.VOLTAGE_LUDICROUS
+          && tMaxVoltage < GregTech_API.VOLTAGE_ULTIMATE
+          && tOutputVoltage < GregTech_API.VOLTAGE_ULTIMATE) {
+        applyTransformerUpgrade(aPlayer);
+      }
+      return true;
     }
     if (GT_Items.Upgrade_Battery.isStackEqual(aPlayer.inventory.getCurrentItem())) {
       if (addBatteryUpgrade(10000, (byte) 1)) {

@@ -2,6 +2,7 @@ package gregtechmod.loaders.postload;
 
 import gregtechmod.GT_Mod;
 import gregtechmod.api.GregTech_API;
+import gregtechmod.common.items.GT_MetaItem_Component;
 import gregtechmod.api.enums.GT_ConfigCategories;
 import gregtechmod.api.enums.GT_Items;
 import gregtechmod.api.enums.Materials;
@@ -111,7 +112,16 @@ public final class AssemblingRecipes {
         .inputs(
             GT_ModHandler.getIC2Item("hvTransformer", 1L),
             GT_ModHandler.getIC2Item("transformerUpgrade", 1L))
-        .output(GregTech_API.getGregTechComponent(27, 1))
+        .output(GregTech_API.getGregTechComponent(GT_MetaItem_Component.TRANSFORMER_UPGRADE_HV, 1))
+        .buildAndRegister();
+    RecipeMaps.ASSEMBLING
+        .factory()
+        .EUt(4)
+        .duration(3200)
+        .inputs(
+            GregTech_API.getGregTechComponent(GT_MetaItem_Component.TRANSFORMER_UPGRADE_HV, 1),
+            GT_ModHandler.getIC2Item("evTransformer", 1L))
+        .output(GregTech_API.getGregTechComponent(GT_MetaItem_Component.TRANSFORMER_UPGRADE_EV, 1))
         .buildAndRegister();
 
     if (GT_Mod.RC_loaded) {

@@ -2,6 +2,7 @@ package gregtechmod.common.covers;
 
 import gregtechmod.common.gui.GT_GUICoverEUMeter;
 import gregtechmod.api.interfaces.ICoverable;
+import gregtechmod.api.metatileentity.BaseMetaTileEntity;
 import gregtechmod.api.util.GT_CoverBehavior;
 import gregtechmod.api.util.GT_NetworkUtil;
 import net.minecraft.entity.player.EntityPlayer;
@@ -84,8 +85,28 @@ public class GT_Cover_EUMeter extends GT_CoverBehavior {
       } else {
         aTileEntity.setOutputRedstoneSignal(aSide, aCoverVariable % 2 == 0 ? (byte) 0 : 15);
       }
+    } else if (aCoverVariable < 14) {
+      long tScaleLong = getCapacityWithBatteries(aTileEntity) / 15L;
+      long tStored = getStoredWithBatteries(aTileEntity);
+      int tSignal = tScaleLong > 0L ? (int) Math.min(15L, tStored / tScaleLong) : 0;
+      aTileEntity.setOutputRedstoneSignal(
+          aSide, (byte) (aCoverVariable % 2 == 0 ? tSignal : 15 - tSignal));
     }
     return aCoverVariable;
+  }
+
+  private static long getStoredWithBatteries(ICoverable aTileEntity) {
+    if (aTileEntity instanceof BaseMetaTileEntity) {
+      return ((BaseMetaTileEntity) aTileEntity).getStored();
+    }
+    return aTileEntity.getStoredEU();
+  }
+
+  private static long getCapacityWithBatteries(ICoverable aTileEntity) {
+    if (aTileEntity instanceof BaseMetaTileEntity) {
+      return ((BaseMetaTileEntity) aTileEntity).getCapacity();
+    }
+    return aTileEntity.getEUCapacity();
   }
 
   @Override
@@ -98,7 +119,7 @@ public class GT_Cover_EUMeter extends GT_CoverBehavior {
       float aX,
       float aY,
       float aZ) {
-    aCoverVariable = (aCoverVariable + 1) % 12;
+    aCoverVariable = (aCoverVariable + 1) % 14;
     GT_NetworkUtil.sendChatToPlayer(
         aPlayer,
         new ChatComponentTranslation("metatileentity.cover.drain.eu_meter." + aCoverVariable));
@@ -159,7 +180,7 @@ public class GT_Cover_EUMeter extends GT_CoverBehavior {
   @Override
   public int getCoverGUIModeCount(
       byte aSide, int aCoverID, int aCoverVariable, gregtechmod.api.interfaces.ICoverable aTileEntity) {
-    return 12;
+    return 14;
   }
 
 

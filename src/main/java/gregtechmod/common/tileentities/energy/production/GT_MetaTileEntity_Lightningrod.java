@@ -1,7 +1,9 @@
 package gregtechmod.common.tileentities.energy.production;
 
+import gregtechmod.api.enums.GT_ConfigCategories;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
+import gregtechmod.api.util.GT_Config;
 import gregtechmod.api.util.GT_ModHandler;
 import net.minecraft.block.Block;
 import net.minecraft.entity.effect.EntityLightningBolt;
@@ -11,6 +13,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
 public class GT_MetaTileEntity_Lightningrod extends MetaTileEntity {
+  public static int sEnergyPerTick = 8192;
 
   public int mOutput = 0;
 
@@ -37,7 +40,13 @@ public class GT_MetaTileEntity_Lightningrod extends MetaTileEntity {
 
   @Override
   public int maxEUOutput() {
-    return 8192;
+    return sEnergyPerTick;
+  }
+
+  @Override
+  public void onConfigLoad(GT_Config aConfig) {
+    sEnergyPerTick =
+        aConfig.get(GT_ConfigCategories.machineconfig, "Lightningrod.EnergyPerTick", 8192);
   }
 
   @Override

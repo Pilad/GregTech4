@@ -6,6 +6,8 @@ import net.minecraft.item.ItemStack;
 public class GT_MetaItem_Component extends GT_MetaItem_Abstract {
 
   public static GT_MetaItem_Abstract instance;
+  public static final int TRANSFORMER_UPGRADE_HV = 27;
+  public static final int TRANSFORMER_UPGRADE_EV = 90;
 
   public GT_MetaItem_Component(String aName) {
     super(aName);

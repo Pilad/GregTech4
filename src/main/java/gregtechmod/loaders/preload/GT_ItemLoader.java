@@ -156,7 +156,10 @@ public class GT_ItemLoader implements Runnable {
     GT_MetaItem_Component.addItem(23, GT_OreDictNames.craftingGrinder, null);
     GT_MetaItem_Component.addItem(25, GT_OreDictNames.craftingPneumaticGenerator, null);
     GT_MetaItem_Component.addItem(26, OrePrefixes.battery.get(Materials.Lithium), null);
-    GT_MetaItem_Component.addItem(27, GT_OreDictNames.craftingHVTUpgrade, null);
+    GT_MetaItem_Component.addItem(
+        GT_MetaItem_Component.TRANSFORMER_UPGRADE_HV, GT_OreDictNames.craftingHVTUpgrade, null);
+    GT_MetaItem_Component.addItem(
+        GT_MetaItem_Component.TRANSFORMER_UPGRADE_EV, GT_OreDictNames.craftingEVTUpgrade, null);
     GT_MetaItem_Component.addItem(28, GT_OreDictNames.craftingEnergyCellUpgrade, null);
     GT_MetaItem_Component.addItem(29, GT_OreDictNames.craftingQuantumChestUpgrade, null);
     GT_MetaItem_Component.addItem(30, GT_OreDictNames.craftingWorkDetector, null);

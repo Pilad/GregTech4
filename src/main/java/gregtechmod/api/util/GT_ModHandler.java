@@ -29,6 +29,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.Container;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
@@ -1752,35 +1753,56 @@ public class GT_ModHandler {
 
   /** Uses a Soldering Iron */
   public static boolean useSolderingIron(ItemStack aStack, EntityLivingBase aPlayer) {
+    return useSolderingIron(aStack, aPlayer, null);
+  }
+
+  /** Uses a Soldering Iron, consuming solder from the player or an external inventory (toolbox). */
+  public static boolean useSolderingIron(
+      ItemStack aStack, EntityLivingBase aPlayer, IInventory aExternalInventory) {
     if (aPlayer == null || aStack == null) return false;
-    if (GT_ItemStackUtil.isItemStackInList(aStack, GregTech_API.sSolderingToolList, true)) {
-      if (aPlayer instanceof EntityPlayer) {
-        EntityPlayer tPlayer = (EntityPlayer) aPlayer;
-        if (tPlayer.capabilities.isCreativeMode) return true;
-        for (int i = 0; i < tPlayer.inventory.mainInventory.length; i++) {
-          if (GT_ItemStackUtil.isItemStackInList(
-              tPlayer.inventory.mainInventory[i], GregTech_API.sSolderingMetalList, true)) {
-            if (damageOrDechargeItem(aStack, 1, 1000, tPlayer)) {
-              if (tPlayer.inventory.mainInventory[i].getItemDamage()
-                  >= tPlayer.inventory.mainInventory[i].getMaxDamage())
-                tPlayer.inventory.mainInventory[i] = null;
-              if (damageOrDechargeItem(tPlayer.inventory.mainInventory[i], 1, 1000, tPlayer)) {
-                if (tPlayer.inventory.mainInventory[i].getItemDamage()
-                    >= tPlayer.inventory.mainInventory[i].getMaxDamage())
-                  tPlayer.inventory.mainInventory[i] = null;
-                if (tPlayer.inventoryContainer != null)
-                  tPlayer.inventoryContainer.detectAndSendChanges();
-                return true;
-              }
-            }
-          }
-        }
+    if (!GT_ItemStackUtil.isItemStackInList(aStack, GregTech_API.sSolderingToolList, true)) {
+      return false;
+    }
+    if (!(aPlayer instanceof EntityPlayer)) {
+      damageOrDechargeItem(aStack, 1, 1000, aPlayer);
+      return true;
+    }
+
+    EntityPlayer player = (EntityPlayer) aPlayer;
+    if (player.capabilities.isCreativeMode) return true;
+    int slot = findSolderingMaterialSlot(player.inventory);
+    IInventory inventory = player.inventory;
+    if (slot < 0 && aExternalInventory != null) {
+      slot = findSolderingMaterialSlot(aExternalInventory);
+      inventory = aExternalInventory;
+    }
+    if (slot < 0) return false;
+
+    if (!damageOrDechargeItem(aStack, 1, 1000, player)) return false;
+    ItemStack solder = inventory.getStackInSlot(slot);
+    if (solder != null) {
+      if (--solder.stackSize <= 0) {
+        inventory.setInventorySlotContents(slot, null);
       } else {
-        damageOrDechargeItem(aStack, 1, 1000, aPlayer);
-        return true;
+        inventory.markDirty();
       }
     }
-    return false;
+    if (inventory == player.inventory && player.inventoryContainer != null) {
+      player.inventoryContainer.detectAndSendChanges();
+    } else {
+      inventory.markDirty();
+    }
+    return true;
+  }
+
+  private static int findSolderingMaterialSlot(IInventory aInventory) {
+    for (int i = 0; i < aInventory.getSizeInventory(); i++) {
+      if (GT_ItemStackUtil.isItemStackInList(
+          aInventory.getStackInSlot(i), GregTech_API.sSolderingMetalList, true)) {
+        return i;
+      }
+    }
+    return -1;
   }
 
   /** Is this an electric Item, which can charge other Items? */

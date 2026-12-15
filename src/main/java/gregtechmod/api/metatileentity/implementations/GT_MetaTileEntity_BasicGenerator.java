@@ -53,6 +53,11 @@ public abstract class GT_MetaTileEntity_BasicGenerator extends BasicFluidWorkabl
   }
 
   @Override
+  public boolean isTransformerUpgradable() {
+    return false;
+  }
+
+  @Override
   public boolean isOutputFacing(byte aSide) {
     return true;
   }

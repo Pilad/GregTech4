@@ -10,7 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
 public class GT_MetaTileEntity_Hatch_Dynamo extends MetaTileEntity {
-  /** Voltage tier used for the block texture: 0 = LV, 1 = MV, 2 = HV, 3 = EV, 4 = IV. */
+  /** Voltage tier used for the block texture: 0 = LV ... 7 = Ultimate. */
   public byte mTier = 0;
 
   public GT_MetaTileEntity_Hatch_Dynamo(int aID, String aName) {
@@ -21,6 +21,11 @@ public class GT_MetaTileEntity_Hatch_Dynamo extends MetaTileEntity {
 
   @Override
   public boolean isTransformerUpgradable() {
+    return true;
+  }
+
+  @Override
+  public boolean isBatteryUpgradable() {
     return true;
   }
 
@@ -103,7 +108,7 @@ public class GT_MetaTileEntity_Hatch_Dynamo extends MetaTileEntity {
   public void onPreTick() {
     if (getBaseMetaTileEntity().isServerSide()) {
       int tier = GT_Utility.getTier(getBaseMetaTileEntity().getOutputVoltage()) - 1;
-      mTier = (byte) Math.max(0, Math.min(4, tier));
+      mTier = (byte) Math.max(0, Math.min(7, tier));
     }
   }
 
@@ -130,8 +135,14 @@ public class GT_MetaTileEntity_Hatch_Dynamo extends MetaTileEntity {
           return 273; // machine_top_hv_out
         case 3:
           return 274; // machine_top_ev_out
-        default:
+        case 4:
           return 311; // IV: high_adv_machine_qev_out
+        case 5:
+          return GT_BlockMetaID_Machine.ICON_ENERGY_OUT_LUDICROUS;
+        case 6:
+          return GT_BlockMetaID_Machine.ICON_ENERGY_OUT_ZPM;
+        default:
+          return GT_BlockMetaID_Machine.ICON_ENERGY_OUT_ULTIMATE;
       }
     }
     if (mTier <= 0) {
@@ -154,7 +165,7 @@ public class GT_MetaTileEntity_Hatch_Dynamo extends MetaTileEntity {
   public int getHatchOverlayColor(
       byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
     return GT_BlockMetaID_Machine.ENERGY_HATCH_OVERLAY_COLORS[
-        Math.max(0, Math.min(4, mTier))];
+        Math.max(0, Math.min(GT_BlockMetaID_Machine.ENERGY_HATCH_OVERLAY_COLORS.length - 1, mTier))];
   }
 
   @Override

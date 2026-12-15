@@ -358,12 +358,12 @@ public class GT_MetaTileEntity_Multi_DieselEngine extends MTEWorkableMultiblock 
 				return false;
 			}
 
-			// Like the large turbines, keep burning the current fuel batch even when the Dynamo
-			// Hatch buffer is full; the excess energy is simply wasted instead of pausing the engine.
-			engine.addEnergyOutput((int) eu);
-
-			leftEU -= eu;
-			progressTime++;
+			// Match the large turbines: only consume the fuel batch while the dynamo can accept
+			// the energy. When the buffer is full, keep the remaining fuel for later.
+			if (engine.addEnergyOutput((int) eu)) {
+				leftEU -= eu;
+				progressTime++;
+			}
 			triggerMachine(true);
 
 			if (leftEU <= 0) {
@@ -371,7 +371,7 @@ public class GT_MetaTileEntity_Multi_DieselEngine extends MTEWorkableMultiblock 
 				return true;
 			}
 
-			return false;
+			return true;
 		}
 
 		/** Consumes the whole batch of fuel for this recipe, multiplied by the batch modifier */

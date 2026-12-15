@@ -28,6 +28,11 @@ public class GT_MetaTileEntity_MachineBox extends GT_MetaTileEntity_BasicTank {
   }
 
   @Override
+  public boolean isTransformingLowEnergy() {
+    return false;
+  }
+
+  @Override
   public boolean isSimpleMachine() {
     return true;
   }

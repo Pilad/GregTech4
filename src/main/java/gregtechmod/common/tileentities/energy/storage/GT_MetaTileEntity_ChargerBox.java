@@ -5,6 +5,7 @@ import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.util.GT_ItemStackUtil;
 import gregtechmod.api.util.GT_ModHandler;
+import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
@@ -211,7 +212,10 @@ public class GT_MetaTileEntity_ChargerBox extends MetaTileEntity {
       if (mTier == 1) return 310;
       if (mTier == 2) return 17;
       if (mTier == 3) return 18;
-      if (mTier >= 4) return 311;
+      if (mTier == 4) return 311;
+      if (mTier == 5) return GT_BlockMetaID_Machine.ICON_ENERGY_OUT_LUDICROUS;
+      if (mTier == 6) return GT_BlockMetaID_Machine.ICON_ENERGY_OUT_ZPM;
+      return GT_BlockMetaID_Machine.ICON_ENERGY_OUT_ULTIMATE;
     }
     if (mTier <= 0) {
       if (aSide == 0) return 32;

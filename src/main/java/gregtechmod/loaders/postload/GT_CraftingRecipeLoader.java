@@ -5057,13 +5057,13 @@ public class GT_CraftingRecipeLoader implements Runnable {
           "GMG",
           "PHP",
           'P',
-          OrePrefixes.plate.get(Materials.StainlessSteel),
+          OrePrefixes.plate.get(Materials.Steel),
           'M',
-          GT_OreDictNames.craftingRawMachineTier02,
+          GregTech_API.getGregTechComponent(35, 1),
           'G',
           OrePrefixes.gearGt.get(Materials.Steel),
           'H',
-          GT_ModHandler.getIC2Item("hvTransformer", 1)
+          GT_ModHandler.getIC2Item("lvTransformer", 1)
         });
     GT_ModHandler.addCraftingRecipe(
         new ItemStack(GregTech_API.sBlockList[1], 1, 95),
@@ -5072,13 +5072,13 @@ public class GT_CraftingRecipeLoader implements Runnable {
           "GMG",
           "PPP",
           'P',
-          OrePrefixes.plate.get(Materials.StainlessSteel),
+          OrePrefixes.plate.get(Materials.Steel),
           'M',
-          GT_OreDictNames.craftingRawMachineTier02,
+          GregTech_API.getGregTechComponent(35, 1),
           'G',
           OrePrefixes.gearGt.get(Materials.Steel),
           'H',
-          GT_ModHandler.getIC2Item("hvTransformer", 1)
+          GT_ModHandler.getIC2Item("lvTransformer", 1)
         });
     GT_ModHandler.addCraftingRecipe(
         new ItemStack(GregTech_API.sBlockList[1], 1, 96),

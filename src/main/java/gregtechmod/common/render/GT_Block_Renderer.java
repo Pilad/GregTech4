@@ -134,24 +134,29 @@ public class GT_Block_Renderer implements ISimpleBlockRenderingHandler {
    * overlays inherit exactly the same color (AO) and brightness fields as the casing underneath.
    */
   private static class OverlayRenderBlocks extends RenderBlocks {
-    private final IIcon[] overlayIcons = new IIcon[6];
-    private final int[] overlayColors = new int[6];
+    private final IIcon[][] overlayIcons = new IIcon[6][];
+    private final int[][] overlayColors = new int[6][];
 
     OverlayRenderBlocks(IBlockAccess aWorld, ITexturesTileEntity aTileEntity) {
       super(aWorld);
       setRenderBounds(0.0D, 0.0D, 0.0D, 1.0D, 1.0D, 1.0D);
       for (byte side = 0; side < 6; side++) {
         IIcon[] layers = aTileEntity.getTextureLayers(side, (byte) 0);
-        if (layers != null && layers.length > 1 && layers[1] != null) {
-          overlayIcons[side] = layers[1];
-          overlayColors[side] = aTileEntity.getTextureLayerColor(side, (byte) 0, 1);
+        if (layers != null && layers.length > 1) {
+          overlayIcons[side] = new IIcon[layers.length - 1];
+          overlayColors[side] = new int[layers.length - 1];
+          for (int layer = 1; layer < layers.length; layer++) {
+            overlayIcons[side][layer - 1] = layers[layer];
+            overlayColors[side][layer - 1] =
+                aTileEntity.getTextureLayerColor(side, (byte) 0, layer);
+          }
         }
       }
     }
 
     private void renderOverlay(Block aBlock, double aX, double aY, double aZ, int aSide) {
-      IIcon icon = overlayIcons[aSide];
-      if (icon == null) return;
+      IIcon[] icons = overlayIcons[aSide];
+      if (icons == null || icons.length == 0) return;
 
       double minX = renderMinX, maxX = renderMaxX;
       double minY = renderMinY, maxY = renderMaxY;
@@ -162,23 +167,6 @@ public class GT_Block_Renderer implements ISimpleBlockRenderingHandler {
           gTR = colorGreenTopRight;
       float bTL = colorBlueTopLeft, bBL = colorBlueBottomLeft, bBR = colorBlueBottomRight,
           bTR = colorBlueTopRight;
-
-      int color = overlayColors[aSide];
-      float tintR = ((color >> 16) & 255) / 255.0F;
-      float tintG = ((color >> 8) & 255) / 255.0F;
-      float tintB = (color & 255) / 255.0F;
-      colorRedTopLeft *= tintR;
-      colorRedBottomLeft *= tintR;
-      colorRedBottomRight *= tintR;
-      colorRedTopRight *= tintR;
-      colorGreenTopLeft *= tintG;
-      colorGreenBottomLeft *= tintG;
-      colorGreenBottomRight *= tintG;
-      colorGreenTopRight *= tintG;
-      colorBlueTopLeft *= tintB;
-      colorBlueBottomLeft *= tintB;
-      colorBlueBottomRight *= tintB;
-      colorBlueTopRight *= tintB;
 
       renderMinX = -0.001D;
       renderMaxX = 1.001D;
@@ -191,27 +179,47 @@ public class GT_Block_Renderer implements ISimpleBlockRenderingHandler {
       GL11.glEnable(GL11.GL_BLEND);
       GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
       GL11.glDisable(GL11.GL_LIGHTING);
-      switch (aSide) {
-        case 0:
-          super.renderFaceYNeg(aBlock, aX, aY, aZ, icon);
-          break;
-        case 1:
-          super.renderFaceYPos(aBlock, aX, aY, aZ, icon);
-          break;
-        case 2:
-          super.renderFaceZNeg(aBlock, aX, aY, aZ, icon);
-          break;
-        case 3:
-          super.renderFaceZPos(aBlock, aX, aY, aZ, icon);
-          break;
-        case 4:
-          super.renderFaceXNeg(aBlock, aX, aY, aZ, icon);
-          break;
-        case 5:
-          super.renderFaceXPos(aBlock, aX, aY, aZ, icon);
-          break;
-        default:
-          break;
+      for (int i = 0; i < icons.length; i++) {
+        IIcon icon = icons[i];
+        if (icon == null) continue;
+        int color = overlayColors[aSide][i];
+        float tintR = ((color >> 16) & 255) / 255.0F;
+        float tintG = ((color >> 8) & 255) / 255.0F;
+        float tintB = (color & 255) / 255.0F;
+        colorRedTopLeft = rTL * tintR;
+        colorRedBottomLeft = rBL * tintR;
+        colorRedBottomRight = rBR * tintR;
+        colorRedTopRight = rTR * tintR;
+        colorGreenTopLeft = gTL * tintG;
+        colorGreenBottomLeft = gBL * tintG;
+        colorGreenBottomRight = gBR * tintG;
+        colorGreenTopRight = gTR * tintG;
+        colorBlueTopLeft = bTL * tintB;
+        colorBlueBottomLeft = bBL * tintB;
+        colorBlueBottomRight = bBR * tintB;
+        colorBlueTopRight = bTR * tintB;
+        switch (aSide) {
+          case 0:
+            super.renderFaceYNeg(aBlock, aX, aY, aZ, icon);
+            break;
+          case 1:
+            super.renderFaceYPos(aBlock, aX, aY, aZ, icon);
+            break;
+          case 2:
+            super.renderFaceZNeg(aBlock, aX, aY, aZ, icon);
+            break;
+          case 3:
+            super.renderFaceZPos(aBlock, aX, aY, aZ, icon);
+            break;
+          case 4:
+            super.renderFaceXNeg(aBlock, aX, aY, aZ, icon);
+            break;
+          case 5:
+            super.renderFaceXPos(aBlock, aX, aY, aZ, icon);
+            break;
+          default:
+            break;
+        }
       }
       GL11.glPopAttrib();
 

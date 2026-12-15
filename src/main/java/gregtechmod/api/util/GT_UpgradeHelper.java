@@ -48,15 +48,16 @@ public class GT_UpgradeHelper {
     return isUpgradable()
         && mTile.mMetaTileEntity.isElectric()
         && mTile.mMetaTileEntity.isTransformerUpgradable()
-        && mTile.getInputVoltage() < GregTech_API.VOLTAGE_INSANE
-        && mTile.getOutputVoltage() * mTile.getOutputAmperage() < GregTech_API.VOLTAGE_INSANE;
+        && mTile.getInputVoltage() < GregTech_API.VOLTAGE_ULTIMATE
+        && mTile.getOutputVoltage() * mTile.getOutputAmperage() < GregTech_API.VOLTAGE_ULTIMATE;
   }
 
   public boolean isBatteryUpgradable(int aStorage, byte aTier) {
+    int voltage = Math.max(mTile.getInputVoltage(), mTile.getOutputVoltage());
     return isUpgradable()
         && mTile.mMetaTileEntity.isElectric()
         && mTile.mMetaTileEntity.isBatteryUpgradable()
-        && GT_Utility.getTier(mTile.getInputVoltage()) >= aTier
+        && GT_Utility.getTier(voltage) >= aTier
         && aStorage + mTile.getEUCapacity() > 0;
   }
 

@@ -52,7 +52,7 @@ import net.minecraftforge.fluids.Fluid;
 
 public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugableBlock {
   public static IIcon mIcons[] = new IIcon[420];
-  public static IIcon[] mHatchOverlays = new IIcon[14];
+  public static IIcon[] mHatchOverlays = new IIcon[15];
   public static IIcon mShutterCoverIcon;
   public static final int HATCH_OVERLAY_INPUT_FLUID = 0;
   public static final int HATCH_OVERLAY_OUTPUT_FLUID = 1;
@@ -68,9 +68,26 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
   public static final int HATCH_OVERLAY_CONTROLLER_FIRE = 11;
   public static final int HATCH_OVERLAY_THERMAL_BOILER_GLASS = 12;
   public static final int HATCH_OVERLAY_THERMAL_BOILER_GLASS_ACTIVE = 13;
-  /** GT5 energy overlay tints for LV, MV, HV, EV and IV. */
+  public static final int HATCH_OVERLAY_DUCTTAPE = 14;
+
+  /** Icon indices for energy hatch tiers above IV (Ludicrous, ZPM, Ultimate). */
+  public static final int ICON_ENERGY_OUT_LUDICROUS = 414;
+  public static final int ICON_ENERGY_OUT_ZPM = 415;
+  public static final int ICON_ENERGY_OUT_ULTIMATE = 416;
+  public static final int ICON_ENERGY_IN_LUDICROUS = 417;
+  public static final int ICON_ENERGY_IN_ZPM = 418;
+  public static final int ICON_ENERGY_IN_ULTIMATE = 419;
+
+  /** GT5 energy overlay tints for LV, MV, HV, EV, IV and the tiers above. */
   public static final int[] ENERGY_HATCH_OVERLAY_COLORS = {
-    GT_Colors.ENERGY_LV, GT_Colors.ENERGY_MV, GT_Colors.ENERGY_HV, GT_Colors.ENERGY_EV, GT_Colors.ENERGY_IV
+    GT_Colors.ENERGY_LV,
+    GT_Colors.ENERGY_MV,
+    GT_Colors.ENERGY_HV,
+    GT_Colors.ENERGY_EV,
+    GT_Colors.ENERGY_IV,
+    GT_Colors.ENERGY_LUDICROUS,
+    GT_Colors.ENERGY_ZPM,
+    GT_Colors.ENERGY_ULTIMATE
   };
 
   public GT_BlockMetaID_Machine() {
@@ -124,6 +141,8 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
     mHatchOverlays[HATCH_OVERLAY_THERMAL_BOILER_GLASS_ACTIVE] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + "overlays/thermalboiler_glass_orange");
+    mHatchOverlays[HATCH_OVERLAY_DUCTTAPE] =
+        aIconRegister.registerIcon(GregTech_API.TEXTURE_PATH_BLOCK + "overlays/OVERLAY_DUCTTAPE");
     mShutterCoverIcon =
         aIconRegister.registerIcon(GregTech_API.TEXTURE_PATH_BLOCK + "overlays/shutter_cover");
 
@@ -790,6 +809,24 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
     mIcons[311] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/high_adv_machine_qev_out");
+    mIcons[ICON_ENERGY_OUT_LUDICROUS] =
+        aIconRegister.registerIcon(
+            GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/machine_top_ludicrous_out");
+    mIcons[ICON_ENERGY_OUT_ZPM] =
+        aIconRegister.registerIcon(
+            GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/machine_top_zpm_out");
+    mIcons[ICON_ENERGY_OUT_ULTIMATE] =
+        aIconRegister.registerIcon(
+            GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/machine_top_ultimate_out");
+    mIcons[ICON_ENERGY_IN_LUDICROUS] =
+        aIconRegister.registerIcon(
+            GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/machine_top_ludicrous_in");
+    mIcons[ICON_ENERGY_IN_ZPM] =
+        aIconRegister.registerIcon(
+            GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/machine_top_zpm_in");
+    mIcons[ICON_ENERGY_IN_ULTIMATE] =
+        aIconRegister.registerIcon(
+            GregTech_API.TEXTURE_PATH_BLOCK + getUnlocalizedName() + "/machine_top_ultimate_in");
 
     mIcons[29] =
         aIconRegister.registerIcon(
@@ -2045,13 +2082,24 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
   }
 
   @Override
-  public boolean isBlockSolid(IBlockAccess aWorld, int aX, int aY, int aZ, int side) {
-    ForgeDirection aSide = ForgeDirection.getOrientation(side);
+  public boolean isSideSolid(
+      IBlockAccess aWorld, int aX, int aY, int aZ, ForgeDirection aSide) {
     if (aWorld.getBlockMetadata(aX, aY, aZ) == 0) return true;
     TileEntity tTileEntity = aWorld.getTileEntity(aX, aY, aZ);
-    if (tTileEntity != null && tTileEntity instanceof ICoverable)
+    if (tTileEntity instanceof BaseMetaTileEntity) return true;
+    if (tTileEntity instanceof BaseMetaPipeEntity
+        && (((BaseMetaPipeEntity) tTileEntity).mConnections & 0xFFFFFFC0) != 0) {
+      return true;
+    }
+    if (tTileEntity instanceof ICoverable) {
       return ((ICoverable) tTileEntity).getCoverIDAtSide((byte) aSide.ordinal()) != 0;
+    }
     return false;
+  }
+
+  @Override
+  public boolean isBlockSolid(IBlockAccess aWorld, int aX, int aY, int aZ, int side) {
+    return isSideSolid(aWorld, aX, aY, aZ, ForgeDirection.getOrientation(side));
   }
 
   @Override

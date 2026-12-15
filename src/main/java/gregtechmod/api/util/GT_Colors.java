@@ -23,4 +23,7 @@ public final class GT_Colors {
   public static final int ENERGY_HV = 0xFFFF1E;
   public static final int ENERGY_EV = 0x808080;
   public static final int ENERGY_IV = 0xF0F0F5;
+  public static final int ENERGY_LUDICROUS = 0xFF80FF;
+  public static final int ENERGY_ZPM = 0xAA00AA;
+  public static final int ENERGY_ULTIMATE = 0xFF0000;
 }

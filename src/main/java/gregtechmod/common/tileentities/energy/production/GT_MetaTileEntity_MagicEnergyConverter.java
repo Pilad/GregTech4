@@ -1,16 +1,19 @@
 package gregtechmod.common.tileentities.energy.production;
 
+import gregtechmod.api.enums.GT_ConfigCategories;
 import gregtechmod.api.enums.GT_GUIIDs;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_BasicGenerator;
 import gregtechmod.api.recipe.RecipeMap;
+import gregtechmod.api.util.GT_Config;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
 public class GT_MetaTileEntity_MagicEnergyConverter extends GT_MetaTileEntity_BasicGenerator {
+  public static int sEnergyPerTick = 24;
 
   public GT_MetaTileEntity_MagicEnergyConverter(
       int aID, String aName, RecipeMap<?> recipeMap, int efficiency) {
@@ -28,7 +31,14 @@ public class GT_MetaTileEntity_MagicEnergyConverter extends GT_MetaTileEntity_Ba
 
   @Override
   public int maxEUOutput() {
-    return this.getBaseMetaTileEntity().isAllowedToWork() ? 24 : 0;
+    return this.getBaseMetaTileEntity().isAllowedToWork() ? sEnergyPerTick : 0;
+  }
+
+  @Override
+  public void onConfigLoad(GT_Config aConfig) {
+    sEnergyPerTick =
+        aConfig.get(
+            GT_ConfigCategories.machineconfig, "MagicEnergyConverter.EnergyPerTick", 24);
   }
 
   @Override
