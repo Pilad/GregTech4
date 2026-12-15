@@ -688,6 +688,7 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
     this.receiveMetaTileEntityData(
         data.getShort("mID"),
         data.getIntArray("mCoverSides"),
+        data.getIntArray("mCoverData"),
         data.getByte("oTextureData"),
         data.getByte("oUpdateData"),
         data.getByte("oRedstoneData"),
@@ -699,6 +700,7 @@ public class BaseMetaTileEntity extends BaseTileEntity implements IGregTechTileE
     NBTTagCompound data = new NBTTagCompound();
     data.setShort("mID", mID);
     data.setIntArray("mCoverSides", mCovers.getCoverSides());
+    data.setIntArray("mCoverData", mCovers.getCoverData());
     data.setByte(
         "oTextureData",
         oTextureData =
