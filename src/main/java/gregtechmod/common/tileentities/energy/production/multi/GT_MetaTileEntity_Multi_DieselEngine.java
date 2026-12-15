@@ -12,6 +12,7 @@ import gregtechmod.api.interfaces.IHologramProvider;
 import gregtechmod.api.interfaces.IMetaTileEntity;
 import gregtechmod.api.interfaces.IRecipeWorkable;
 import gregtechmod.api.metatileentity.MetaTileEntity;
+import gregtechmod.api.metatileentity.BaseMetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_Hatch_Dynamo;
 import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_Hatch_Input;
 import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_Hatch_Maintenance;
@@ -23,6 +24,7 @@ import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.api.util.InfoBuilder;
 import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
+import gregtechmod.common.blocks.GT_BlockMetaID_Block;
 import gregtechmod.common.recipe.RecipeMaps;
 import gregtechmod.common.recipe.logic.GeneratorRecipeLogic;
 
@@ -77,6 +79,55 @@ public class GT_MetaTileEntity_Multi_DieselEngine extends MTEWorkableMultiblock 
 	}
 
 	@Override
+	public byte getCasingCode() {
+		return (byte) (HULL_META - 12); // reinforced casing, matching the engine hull
+	}
+
+	@Override
+	public IIcon[] getTextureLayers(
+			byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+		IIcon casing = null;
+		if (getBaseMetaTileEntity() instanceof BaseMetaTileEntity) {
+			BaseMetaTileEntity baseTile = (BaseMetaTileEntity) getBaseMetaTileEntity();
+			if (baseTile.getWorld() != null) {
+				casing =
+						GT_BlockMetaID_Block.getConnectedCasingIcon(
+								baseTile.getWorld(),
+								baseTile.getXCoord(),
+								baseTile.getYCoord(),
+								baseTile.getZCoord(),
+								aSide,
+								HULL_META);
+			}
+		}
+		if (casing == null) casing = GT_BlockMetaID_Block.mIcons[HULL_META];
+		if (aSide != aFacing) return new IIcon[] {casing};
+		IIcon overlay =
+				aActive
+						? GT_BlockMetaID_Machine.mHatchOverlays[
+								GT_BlockMetaID_Machine.HATCH_OVERLAY_CONTROLLER_SCREEN_ACTIVE]
+						: GT_BlockMetaID_Machine.mHatchOverlays[
+								GT_BlockMetaID_Machine.HATCH_OVERLAY_CONTROLLER_SCREEN_INACTIVE];
+		return overlay == null ? new IIcon[] {casing} : new IIcon[] {casing, overlay};
+	}
+
+	@Override
+	public int getTextureIndex(byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+		if (aSide == aFacing) return aActive ? 69 : 68;
+		return super.getTextureIndex(aSide, aFacing, aActive, aRedstone);
+	}
+
+	@Override
+	public void onPostTick() {
+		super.onPostTick();
+		if (getBaseMetaTileEntity().isServerSide()) {
+			// Keep the controller screen green whenever the structure is assembled, like the
+			// Coke Oven controller. The synced active flag drives the screen overlay.
+			getBaseMetaTileEntity().setActive(structComplete);
+		}
+	}
+
+	@Override
 	protected void initRecipeLogic(RecipeMap<?> map) {
 		recipeLogic = new DieselEngineLogic(this::efficiencyPercent, map, this);
 	}
@@ -108,7 +159,10 @@ public class GT_MetaTileEntity_Multi_DieselEngine extends MTEWorkableMultiblock 
 		// the Dynamo Hatch closes the back plate of the engine and takes its power
 		TileEntity dynamo = getBaseMetaTileEntity().getTileEntityAtSideAndDistance(back, 3);
 		if (!isDynamoHatch(dynamo)) return false;
-		mDynamoHatches.add((GT_MetaTileEntity_Hatch_Dynamo)((IGregTechTileEntity) dynamo).getMetaTileEntity());
+		GT_MetaTileEntity_Hatch_Dynamo dynamoHatch =
+				(GT_MetaTileEntity_Hatch_Dynamo)((IGregTechTileEntity) dynamo).getMetaTileEntity();
+		mDynamoHatches.add(dynamoHatch);
+		dynamoHatch.updateTexture(HULL_META);
 
 		// a second engine of the same kind, facing the same direction, would share hull blocks with this one
 		for (byte side = 2; side < 6; side++) {
@@ -140,6 +194,7 @@ public class GT_MetaTileEntity_Multi_DieselEngine extends MTEWorkableMultiblock 
 		if (aTileEntity == null) return false;
 		IMetaTileEntity mte = aTileEntity.getMetaTileEntity();
 		if (mte == null) return false;
+		if (mte instanceof MetaTileEntity) ((MetaTileEntity) mte).updateTexture(HULL_META);
 
 		if (mte instanceof GT_MetaTileEntity_Hatch_Input) {
 			return mInputHatches.add((GT_MetaTileEntity_Hatch_Input) mte);
@@ -168,14 +223,6 @@ public class GT_MetaTileEntity_Multi_DieselEngine extends MTEWorkableMultiblock 
 		if (!(aTileEntity instanceof IGregTechTileEntity)) return false;
 		IMetaTileEntity mte = ((IGregTechTileEntity) aTileEntity).getMetaTileEntity();
 		return mte instanceof GT_MetaTileEntity_Hatch_Dynamo;
-	}
-
-	@Override
-	public IIcon getTextureIcon(byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
-		if (aSide == aFacing) {
-			return aActive ? GT_BlockMetaID_Machine.mIcons[303] : GT_BlockMetaID_Machine.mIcons[302];
-		}
-		return null;
 	}
 
 	@Override
@@ -310,11 +357,9 @@ public class GT_MetaTileEntity_Multi_DieselEngine extends MTEWorkableMultiblock 
 				return false;
 			}
 
-			if (!engine.addEnergyOutput((int) eu)) {
-				// Dynamo Hatches cannot take the power right now, so the engine just waits for the grid
-				triggerMachine(false);
-				return false;
-			}
+			// Like the large turbines, keep burning the current fuel batch even when the Dynamo
+			// Hatch buffer is full; the excess energy is simply wasted instead of pausing the engine.
+			engine.addEnergyOutput((int) eu);
 
 			leftEU -= eu;
 			progressTime++;

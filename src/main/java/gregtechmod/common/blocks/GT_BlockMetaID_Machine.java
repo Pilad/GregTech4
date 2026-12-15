@@ -49,7 +49,7 @@ import net.minecraftforge.fluids.Fluid;
 
 public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugableBlock {
   public static IIcon mIcons[] = new IIcon[420];
-  public static IIcon[] mHatchOverlays = new IIcon[12];
+  public static IIcon[] mHatchOverlays = new IIcon[14];
   public static final int HATCH_OVERLAY_INPUT_FLUID = 0;
   public static final int HATCH_OVERLAY_OUTPUT_FLUID = 1;
   public static final int HATCH_OVERLAY_INPUT_ITEM = 2;
@@ -62,6 +62,8 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
   public static final int HATCH_OVERLAY_CONTROLLER_SCREEN_INACTIVE = 9;
   public static final int HATCH_OVERLAY_CONTROLLER_CONNECTOR = 10;
   public static final int HATCH_OVERLAY_CONTROLLER_FIRE = 11;
+  public static final int HATCH_OVERLAY_THERMAL_BOILER_GLASS = 12;
+  public static final int HATCH_OVERLAY_THERMAL_BOILER_GLASS_ACTIVE = 13;
   /** GT5 energy overlay tints for LV, MV, HV, EV and IV. */
   public static final int[] ENERGY_HATCH_OVERLAY_COLORS = {
     0xDCDCDC, 0xFF6400, 0xFFFF1E, 0x808080, 0xF0F0F5
@@ -112,6 +114,12 @@ public class GT_BlockMetaID_Machine extends BlockContainer implements IDebugable
     mHatchOverlays[HATCH_OVERLAY_CONTROLLER_FIRE] =
         aIconRegister.registerIcon(
             GregTech_API.TEXTURE_PATH_BLOCK + "overlays/controller_fire");
+    mHatchOverlays[HATCH_OVERLAY_THERMAL_BOILER_GLASS] =
+        aIconRegister.registerIcon(
+            GregTech_API.TEXTURE_PATH_BLOCK + "overlays/thermalboiler_glass");
+    mHatchOverlays[HATCH_OVERLAY_THERMAL_BOILER_GLASS_ACTIVE] =
+        aIconRegister.registerIcon(
+            GregTech_API.TEXTURE_PATH_BLOCK + "overlays/thermalboiler_glass_orange");
 
     mIcons[0] =
         aIconRegister.registerIcon(

@@ -5,6 +5,8 @@ import gregtechmod.api.enums.GT_Items;
 import gregtechmod.api.interfaces.IGregTechTileEntity;
 import gregtechmod.api.interfaces.IMetaTileEntity;
 import gregtechmod.api.interfaces.IRecipeWorkable;
+import gregtechmod.api.metatileentity.BaseMetaTileEntity;
+import gregtechmod.api.metatileentity.MetaTileEntity;
 import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_Hatch_Dynamo;
 import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_Hatch_Input;
 import gregtechmod.api.metatileentity.implementations.GT_MetaTileEntity_Hatch_Maintenance;
@@ -19,6 +21,7 @@ import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.GT_Utility;
 import gregtechmod.api.util.InfoBuilder;
 import gregtechmod.api.util.ItemStackKey;
+import gregtechmod.common.blocks.GT_BlockMetaID_Block;
 import gregtechmod.common.recipe.logic.GeneratorRecipeLogic;
 import java.lang.ref.WeakReference;
 import java.util.HashMap;
@@ -31,6 +34,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.IIcon;
 import net.minecraftforge.fluids.FluidStack;
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -90,6 +94,35 @@ public abstract class AbstractTurbine extends MTEWorkableMultiblock {
 
   protected abstract Pair<Block, Integer> getHull();
 
+  @Override
+  public byte getCasingCode() {
+    return (byte) (getHull().getValue() - 12);
+  }
+
+  @Override
+  public IIcon[] getTextureLayers(
+      byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+    // The controller front uses the existing 3x3 turbine rotor artwork via getTextureIcon.
+    if (aSide == aFacing) return null;
+    int meta = getHull().getValue();
+    IIcon casing = null;
+    if (getBaseMetaTileEntity() instanceof BaseMetaTileEntity) {
+      BaseMetaTileEntity baseTile = (BaseMetaTileEntity) getBaseMetaTileEntity();
+      if (baseTile.getWorld() != null) {
+        casing =
+            GT_BlockMetaID_Block.getConnectedCasingIcon(
+                baseTile.getWorld(),
+                baseTile.getXCoord(),
+                baseTile.getYCoord(),
+                baseTile.getZCoord(),
+                aSide,
+                meta);
+      }
+    }
+    if (casing == null) casing = GT_BlockMetaID_Block.mIcons[meta];
+    return new IIcon[] {casing};
+  }
+
   /** Called right after resources was consumed */
   protected void onRecipeUpdateTick() {
     int newEfficiency =
@@ -132,9 +165,11 @@ public abstract class AbstractTurbine extends MTEWorkableMultiblock {
         if (((IGregTechTileEntity) tTileEntity).getMetaTileEntity() != null)
           if (((IGregTechTileEntity) tTileEntity).getMetaTileEntity()
               instanceof GT_MetaTileEntity_Hatch_Dynamo) {
-            mDynamoHatches.add(
+            GT_MetaTileEntity_Hatch_Dynamo dynamo =
                 (GT_MetaTileEntity_Hatch_Dynamo)
-                    ((IGregTechTileEntity) tTileEntity).getMetaTileEntity());
+                    ((IGregTechTileEntity) tTileEntity).getMetaTileEntity();
+            mDynamoHatches.add(dynamo);
+            dynamo.updateTexture(getHull().getValue());
           } else {
             return false;
           }
@@ -183,6 +218,8 @@ public abstract class AbstractTurbine extends MTEWorkableMultiblock {
                       && tTileEntity instanceof IGregTechTileEntity
                       && ((IGregTechTileEntity) tTileEntity).getMetaTileEntity() != null) {
                     IMetaTileEntity mte = ((IGregTechTileEntity) tTileEntity).getMetaTileEntity();
+                    if (mte instanceof MetaTileEntity)
+                      ((MetaTileEntity) mte).updateTexture(hull.getValue());
                     if (mte instanceof GT_MetaTileEntity_Hatch_Maintenance) {
                       maintenanceHatch =
                           new WeakReference<>((GT_MetaTileEntity_Hatch_Maintenance) mte);

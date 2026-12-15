@@ -22,6 +22,9 @@ import gregtechmod.api.util.GT_ModHandler;
 import gregtechmod.api.util.GT_MultiblockTooltipBuilder;
 import gregtechmod.api.util.GT_OreDictUnificator;
 import gregtechmod.api.util.InfoBuilder;
+import gregtechmod.api.metatileentity.BaseMetaTileEntity;
+import gregtechmod.common.blocks.GT_BlockMetaID_Block;
+import gregtechmod.common.blocks.GT_BlockMetaID_Machine;
 import gregtechmod.common.recipe.RecipeMaps;
 import gregtechmod.common.recipe.logic.GeneratorRecipeLogic;
 import java.lang.ref.WeakReference;
@@ -32,6 +35,7 @@ import java.util.function.IntSupplier;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.IIcon;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
@@ -58,6 +62,39 @@ public class GT_MetaTileEntity_Multi_ThermalBoiler extends MTEWorkableMultiblock
 
   public GT_MetaTileEntity_Multi_ThermalBoiler() {
     super(RecipeMaps.THERMAL_BOILER);
+  }
+
+  @Override
+  public byte getCasingCode() {
+    return 2; // reinforced casing
+  }
+
+  @Override
+  public IIcon[] getTextureLayers(
+      byte aSide, byte aFacing, boolean aActive, boolean aRedstone) {
+    IIcon casing = null;
+    if (getBaseMetaTileEntity() instanceof BaseMetaTileEntity) {
+      BaseMetaTileEntity baseTile = (BaseMetaTileEntity) getBaseMetaTileEntity();
+      if (baseTile.getWorld() != null) {
+        casing =
+            GT_BlockMetaID_Block.getConnectedCasingIcon(
+                baseTile.getWorld(),
+                baseTile.getXCoord(),
+                baseTile.getYCoord(),
+                baseTile.getZCoord(),
+                aSide,
+                14);
+      }
+    }
+    if (casing == null) casing = GT_BlockMetaID_Block.mIcons[14];
+    if (aSide != aFacing) return new IIcon[] {casing};
+    IIcon overlay =
+        aActive
+            ? GT_BlockMetaID_Machine.mHatchOverlays[
+                GT_BlockMetaID_Machine.HATCH_OVERLAY_THERMAL_BOILER_GLASS_ACTIVE]
+            : GT_BlockMetaID_Machine.mHatchOverlays[
+                GT_BlockMetaID_Machine.HATCH_OVERLAY_THERMAL_BOILER_GLASS];
+    return overlay == null ? new IIcon[] {casing} : new IIcon[] {casing, overlay};
   }
 
   @Override
@@ -130,6 +167,7 @@ public class GT_MetaTileEntity_Multi_ThermalBoiler extends MTEWorkableMultiblock
         if (tTileEntity != null && tTileEntity instanceof IGregTechTileEntity) {
           IMetaTileEntity mte = ((IGregTechTileEntity) tTileEntity).getMetaTileEntity();
           if (mte != null) {
+            if (mte instanceof MetaTileEntity) ((MetaTileEntity) mte).updateTexture(14);
             if (mte instanceof GT_MetaTileEntity_Hatch_Maintenance) {
               maintenanceHatch = new WeakReference<>((GT_MetaTileEntity_Hatch_Maintenance) mte);
             } else if (mte instanceof GT_MetaTileEntity_Hatch_Input) {
@@ -174,6 +212,7 @@ public class GT_MetaTileEntity_Multi_ThermalBoiler extends MTEWorkableMultiblock
                   if (tTileEntity != null && tTileEntity instanceof IGregTechTileEntity) {
                     IMetaTileEntity mte = ((IGregTechTileEntity) tTileEntity).getMetaTileEntity();
                     if (mte != null) {
+                      if (mte instanceof MetaTileEntity) ((MetaTileEntity) mte).updateTexture(14);
                       if (mte instanceof GT_MetaTileEntity_Hatch_Maintenance) {
                         maintenanceHatch =
                             new WeakReference<>((GT_MetaTileEntity_Hatch_Maintenance) mte);
