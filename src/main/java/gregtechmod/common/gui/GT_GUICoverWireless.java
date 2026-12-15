@@ -27,7 +27,11 @@ public class GT_GUICoverWireless extends GT_GUICover {
   @Override
   protected void drawExtras(int mouseX, int mouseY, float partialTicks) {
     super.drawExtras(mouseX, mouseY, partialTicks);
-    fontRendererObj.drawString("Frequency", START_X + 4 * SPACE_X, 4 + START_Y, GT_Colors.DARK_GRAY);
+    fontRendererObj.drawString(
+        translate("cover.gui.label.frequency"),
+        START_X + 4 * SPACE_X,
+        4 + START_Y,
+        GT_Colors.DARK_GRAY);
     if (field != null) field.drawTextBox();
   }
 

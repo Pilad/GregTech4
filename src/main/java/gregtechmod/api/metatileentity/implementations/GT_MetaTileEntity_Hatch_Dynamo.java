@@ -110,12 +110,12 @@ public class GT_MetaTileEntity_Hatch_Dynamo extends MetaTileEntity {
   @Override
   public void onValueUpdate(byte aValue) {
     super.onValueUpdate(aValue);
-    mTier = (byte) ((aValue >> 3) & 7);
+    mTier = unpackTier(aValue);
   }
 
   @Override
   public byte getUpdateData() {
-    return (byte) ((mTier & 7) << 3 | (mCasingCode & 3));
+    return packTierAndCasing(mTier, mCasingCode);
   }
 
   @Override

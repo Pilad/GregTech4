@@ -11,6 +11,7 @@ import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiTextField;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.StatCollector;
 
 /**
  * Generic cover configuration screen. It is intentionally simple: covers with a fixed number of
@@ -48,21 +49,33 @@ public class GT_GUICoverConfig extends GuiScreen {
     int cx = width / 2;
     int y = height / 2 + 34;
     if (modeCount > 1) {
-      buttonList.add(new GuiButton(0, cx - 110, y, 60, 20, "Previous"));
-      buttonList.add(new GuiButton(1, cx + 50, y, 60, 20, "Next"));
+      buttonList.add(
+          new GuiButton(0, cx - 110, y, 60, 20, StatCollector.translateToLocal("cover.gui.label.previous")));
+      buttonList.add(
+          new GuiButton(1, cx + 50, y, 60, 20, StatCollector.translateToLocal("cover.gui.label.next")));
     } else if (modeCount < 0) {
       field = new GuiTextField(fontRendererObj, cx - 50, height / 2, 100, 18);
       field.setMaxStringLength(11);
       field.setText(String.valueOf(coverData));
       field.setFocused(true);
-      buttonList.add(new GuiButton(2, cx - 40, y, 80, 20, "Apply"));
+      buttonList.add(
+          new GuiButton(2, cx - 40, y, 80, 20, StatCollector.translateToLocal("cover.gui.label.apply")));
     }
-    buttonList.add(new GuiButton(3, cx - 30, height / 2 + 62, 60, 20, "Close"));
+    buttonList.add(
+        new GuiButton(
+            3,
+            cx - 30,
+            height / 2 + 62,
+            60,
+            20,
+            StatCollector.translateToLocal("cover.gui.label.close")));
   }
 
   private String displayName() {
     ItemStack stack = tile.getCoverItemAtSide(side);
-    return stack == null ? "Cover" : stack.getDisplayName();
+    return stack == null
+        ? StatCollector.translateToLocal("cover.gui.label.cover")
+        : stack.getDisplayName();
   }
 
   @Override
@@ -72,8 +85,10 @@ public class GT_GUICoverConfig extends GuiScreen {
     drawCenteredString(fontRendererObj, displayName(), width / 2, height / 2 - 72, GT_Colors.WHITE);
     String mode =
         modeCount > 1
-            ? "Mode: " + coverData
-            : modeCount < 0 ? "Channel / value:" : "Value: " + coverData;
+            ? StatCollector.translateToLocalFormatted("cover.gui.label.mode", coverData)
+            : modeCount < 0
+                ? StatCollector.translateToLocal("cover.gui.label.channel_value")
+                : StatCollector.translateToLocalFormatted("cover.gui.label.value", coverData);
     drawCenteredString(fontRendererObj, mode, width / 2, height / 2 - 52, GT_Colors.LIGHT_GRAY);
     if (cover != null) {
       String description = cover.getDescription(side, coverID, coverData, tile);

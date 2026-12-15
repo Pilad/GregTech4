@@ -13,6 +13,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
 public class GT_MetaTileEntity_Hatch_Maintenance extends MetaTileEntity {
+  private static final int DUCT_TAPE_BIT = 4;
 
   public boolean mDuctTape = false,
       mWrench = false,
@@ -79,13 +80,13 @@ public class GT_MetaTileEntity_Hatch_Maintenance extends MetaTileEntity {
 
   @Override
   public void onValueUpdate(byte aValue) {
-    mDuctTape = ((aValue & 4) != 0);
-    mCasingCode = (byte) (aValue & 3);
+    super.onValueUpdate(aValue);
+    mDuctTape = (aValue & DUCT_TAPE_BIT) != 0;
   }
 
   @Override
   public byte getUpdateData() {
-    return (byte) ((mDuctTape ? 1 : 0) << 2 | (mCasingCode & 3));
+    return (byte) ((mDuctTape ? DUCT_TAPE_BIT : 0) | (mCasingCode & CASING_CODE_MASK));
   }
 
   @Override

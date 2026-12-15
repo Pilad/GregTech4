@@ -34,11 +34,20 @@ public class GT_GUICoverControlsWork extends GT_GUICover {
   protected void drawExtras(int mouseX, int mouseY, float partialTicks) {
     super.drawExtras(mouseX, mouseY, partialTicks);
     fontRendererObj.drawString(
-        "Enable with Redstone", START_X + 2 * SPACE_X, 4 + START_Y, GT_Colors.DARK_GRAY);
+        translate("cover.gui.label.enable_with_redstone"),
+        START_X + 2 * SPACE_X,
+        4 + START_Y,
+        GT_Colors.DARK_GRAY);
     fontRendererObj.drawString(
-        "Disable with Redstone", START_X + 2 * SPACE_X, 4 + START_Y + SPACE_Y, GT_Colors.DARK_GRAY);
+        translate("cover.gui.label.disable_with_redstone"),
+        START_X + 2 * SPACE_X,
+        4 + START_Y + SPACE_Y,
+        GT_Colors.DARK_GRAY);
     fontRendererObj.drawString(
-        "Disable machine", START_X + 2 * SPACE_X, 4 + START_Y + 2 * SPACE_Y, GT_Colors.DARK_GRAY);
+        translate("cover.gui.label.disable_machine"),
+        START_X + 2 * SPACE_X,
+        4 + START_Y + 2 * SPACE_Y,
+        GT_Colors.DARK_GRAY);
   }
 
   @Override

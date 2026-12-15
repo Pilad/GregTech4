@@ -45,9 +45,21 @@ public class GT_GUICoverTransfer extends GT_GUICover {
   @Override
   protected void drawExtras(int mouseX, int mouseY, float partialTicks) {
     super.drawExtras(mouseX, mouseY, partialTicks);
-    fontRendererObj.drawString("Import/Export", START_X + 3 * SPACE_X, 3 + START_Y, GT_Colors.DARK_GRAY);
-    fontRendererObj.drawString("Conditional", START_X + 3 * SPACE_X, 3 + START_Y + SPACE_Y, GT_Colors.DARK_GRAY);
-    fontRendererObj.drawString("Enable Input", START_X + 3 * SPACE_X, 3 + START_Y + 2 * SPACE_Y, GT_Colors.DARK_GRAY);
+    fontRendererObj.drawString(
+        translate("cover.gui.label.import_export"),
+        START_X + 3 * SPACE_X,
+        3 + START_Y,
+        GT_Colors.DARK_GRAY);
+    fontRendererObj.drawString(
+        translate("cover.gui.label.conditional"),
+        START_X + 3 * SPACE_X,
+        3 + START_Y + SPACE_Y,
+        GT_Colors.DARK_GRAY);
+    fontRendererObj.drawString(
+        translate("cover.gui.label.enable_input"),
+        START_X + 3 * SPACE_X,
+        3 + START_Y + 2 * SPACE_Y,
+        GT_Colors.DARK_GRAY);
   }
 
   @Override

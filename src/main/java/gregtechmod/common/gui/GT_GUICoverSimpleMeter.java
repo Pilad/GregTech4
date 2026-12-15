@@ -31,7 +31,10 @@ public class GT_GUICoverSimpleMeter extends GT_GUICover {
   protected void drawExtras(int mouseX, int mouseY, float partialTicks) {
     super.drawExtras(mouseX, mouseY, partialTicks);
     fontRendererObj.drawString(
-        coverData == 0 ? "Normal" : "Inverted",
+        translate(
+            coverData == 0
+                ? "cover.gui.label.normal"
+                : "cover.gui.label.inverted"),
         START_X + SPACE_X,
         4 + START_Y,
         GT_Colors.DARK_GRAY);

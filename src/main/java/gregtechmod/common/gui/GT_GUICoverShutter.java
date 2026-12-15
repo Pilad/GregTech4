@@ -9,13 +9,6 @@ import net.minecraft.client.gui.GuiButton;
 /** GT5-style four-mode Shutter GUI. */
 @SideOnly(Side.CLIENT)
 public class GT_GUICoverShutter extends GT_GUICover {
-  private static final String[] LABELS = {
-    "Open if work enabled",
-    "Open if work disabled",
-    "Only Output allowed",
-    "Only Input allowed"
-  };
-
   public GT_GUICoverShutter(ICoverable aTile, byte aSide) {
     super(aTile, aSide);
   }
@@ -53,7 +46,10 @@ public class GT_GUICoverShutter extends GT_GUICover {
     super.drawExtras(mouseX, mouseY, partialTicks);
     for (int i = 0; i < 4; i++) {
       fontRendererObj.drawString(
-          LABELS[i], START_X + SPACE_X + 3, 4 + START_Y + i * SPACE_Y, GT_Colors.DARK_GRAY);
+          translate("cover.gui.tooltip.shutter_" + shutterKey(i)),
+          START_X + SPACE_X + 3,
+          4 + START_Y + i * SPACE_Y,
+          GT_Colors.DARK_GRAY);
     }
   }
 

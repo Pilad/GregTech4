@@ -48,6 +48,10 @@ public abstract class MetaTileEntity implements IMetaTileEntity {
    */
   protected byte mCasingCode = 0;
 
+  protected static final int CASING_CODE_MASK = 3;
+  protected static final int TIER_MASK = 7;
+  protected static final int TIER_SHIFT = 3;
+
   @Override
   public byte getTileEntityBaseType() {
     return 0;
@@ -163,6 +167,18 @@ public abstract class MetaTileEntity implements IMetaTileEntity {
 
   protected void loadCasingData(NBTTagCompound aNBT) {
     mCasingCode = aNBT.getByte("mCasingCode");
+  }
+
+  protected static byte packTierAndCasing(int aTier, int aCasingCode) {
+    return (byte) (((aTier & TIER_MASK) << TIER_SHIFT) | (aCasingCode & CASING_CODE_MASK));
+  }
+
+  protected static byte unpackTier(byte aValue) {
+    return (byte) ((aValue >> TIER_SHIFT) & TIER_MASK);
+  }
+
+  protected static byte unpackCasing(byte aValue) {
+    return (byte) (aValue & CASING_CODE_MASK);
   }
 
   @Override
@@ -283,12 +299,12 @@ public abstract class MetaTileEntity implements IMetaTileEntity {
 
   @Override
   public void onValueUpdate(byte aValue) {
-    mCasingCode = (byte) (aValue & 3);
+    mCasingCode = unpackCasing(aValue);
   }
 
   @Override
   public byte getUpdateData() {
-    return (byte) (mCasingCode & 3);
+    return (byte) (mCasingCode & CASING_CODE_MASK);
   }
 
   @Override

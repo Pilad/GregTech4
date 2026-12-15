@@ -35,12 +35,18 @@ public class GT_GUICoverDoesWork extends GT_GUICover {
   protected void drawExtras(int mouseX, int mouseY, float partialTicks) {
     super.drawExtras(mouseX, mouseY, partialTicks);
     fontRendererObj.drawString(
-        (coverData & 0x2) > 0 ? "Machine idle" : "Recipe progress",
+        translate(
+            (coverData & 0x2) > 0
+                ? "cover.gui.label.machine_idle"
+                : "cover.gui.label.recipe_progress"),
         START_X + 3 * SPACE_X,
         4 + START_Y,
         GT_Colors.DARK_GRAY);
     fontRendererObj.drawString(
-        (coverData & 0x1) > 0 ? "Inverted" : "Normal",
+        translate(
+            (coverData & 0x1) > 0
+                ? "cover.gui.label.inverted"
+                : "cover.gui.label.normal"),
         START_X + 3 * SPACE_X,
         4 + START_Y + SPACE_Y,
         GT_Colors.DARK_GRAY);

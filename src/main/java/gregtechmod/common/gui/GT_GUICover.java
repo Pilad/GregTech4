@@ -46,7 +46,7 @@ public abstract class GT_GUICover extends GuiScreen {
     cover = aTile.getCoverBehaviorAtSide(aSide);
     coverData = aTile.getCoverDataAtSide(aSide);
     ItemStack stack = aTile.getCoverItemAtSide(aSide);
-    header = stack == null ? "Cover" : stack.getDisplayName();
+    header = stack == null ? translate("cover.gui.label.cover") : stack.getDisplayName();
   }
 
   @Override
@@ -132,5 +132,13 @@ public abstract class GT_GUICover extends GuiScreen {
             side,
             coverID,
             coverData));
+  }
+
+  protected String translate(String key) {
+    return StatCollector.translateToLocal(key);
+  }
+
+  protected String translate(String key, Object... args) {
+    return StatCollector.translateToLocalFormatted(key, args);
   }
 }
